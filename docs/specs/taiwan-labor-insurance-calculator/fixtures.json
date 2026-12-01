@@ -1,0 +1,587 @@
+{
+  "schemaVersion": 1,
+  "specId": "spec-taiwan-labor-insurance-calculator-20261130",
+  "slug": "taiwan-labor-insurance-calculator",
+  "productChecks": "NOT_RUN",
+  "cases": [
+    {
+      "id": "grade1-full-month",
+      "kind": "core",
+      "purpose": "第 1 級全月，逐項四捨五入（勞工 738 元、單位 2,582 元）",
+      "input": {
+        "monthlySalary": "29500",
+        "insuredDays": "30",
+        "employmentInsurance": true
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "grade": 1,
+          "gradeSalaryMin": 1,
+          "gradeSalaryMax": 29500,
+          "insuredSalary": 29500,
+          "insuredDays": 30,
+          "employmentInsurance": true,
+          "ordinary": {
+            "employee": 679,
+            "employer": 2375,
+            "government": 339
+          },
+          "employment": {
+            "employee": 59,
+            "employer": 207,
+            "government": 30
+          },
+          "employeeTotal": 738,
+          "employerTotal": 2582,
+          "governmentTotal": 369,
+          "totalPremium": 3689
+        }
+      }
+    },
+    {
+      "id": "grade2-mid",
+      "kind": "core",
+      "purpose": "月薪 30,000 元落入第 2 級",
+      "input": {
+        "monthlySalary": "30000",
+        "insuredDays": "30",
+        "employmentInsurance": true
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "grade": 2,
+          "gradeSalaryMin": 29501,
+          "gradeSalaryMax": 30300,
+          "insuredSalary": 30300,
+          "insuredDays": 30,
+          "employmentInsurance": true,
+          "ordinary": {
+            "employee": 697,
+            "employer": 2439,
+            "government": 348
+          },
+          "employment": {
+            "employee": 61,
+            "employer": 212,
+            "government": 30
+          },
+          "employeeTotal": 758,
+          "employerTotal": 2651,
+          "governmentTotal": 378,
+          "totalPremium": 3787
+        }
+      }
+    },
+    {
+      "id": "grade3-boundary",
+      "kind": "core",
+      "purpose": "月薪 30,301 元跨入第 3 級",
+      "input": {
+        "monthlySalary": "30301",
+        "insuredDays": "30",
+        "employmentInsurance": true
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "grade": 3,
+          "gradeSalaryMin": 30301,
+          "gradeSalaryMax": 31800,
+          "insuredSalary": 31800,
+          "insuredDays": 30,
+          "employmentInsurance": true,
+          "ordinary": {
+            "employee": 731,
+            "employer": 2560,
+            "government": 366
+          },
+          "employment": {
+            "employee": 64,
+            "employer": 223,
+            "government": 32
+          },
+          "employeeTotal": 795,
+          "employerTotal": 2783,
+          "governmentTotal": 398,
+          "totalPremium": 3976
+        }
+      }
+    },
+    {
+      "id": "grade6-exact",
+      "kind": "core",
+      "purpose": "月薪恰等於第 6 級投保薪資 36,300 元",
+      "input": {
+        "monthlySalary": "36300",
+        "insuredDays": "30",
+        "employmentInsurance": true
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "grade": 6,
+          "gradeSalaryMin": 34801,
+          "gradeSalaryMax": 36300,
+          "insuredSalary": 36300,
+          "insuredDays": 30,
+          "employmentInsurance": true,
+          "ordinary": {
+            "employee": 835,
+            "employer": 2922,
+            "government": 417
+          },
+          "employment": {
+            "employee": 73,
+            "employer": 254,
+            "government": 36
+          },
+          "employeeTotal": 908,
+          "employerTotal": 3176,
+          "governmentTotal": 453,
+          "totalPremium": 4537
+        }
+      }
+    },
+    {
+      "id": "grade10-exact",
+      "kind": "core",
+      "purpose": "月薪恰等於第 10 級投保薪資 43,900 元",
+      "input": {
+        "monthlySalary": "43900",
+        "insuredDays": "30",
+        "employmentInsurance": true
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "grade": 10,
+          "gradeSalaryMin": 42001,
+          "gradeSalaryMax": 43900,
+          "insuredSalary": 43900,
+          "insuredDays": 30,
+          "employmentInsurance": true,
+          "ordinary": {
+            "employee": 1010,
+            "employer": 3534,
+            "government": 505
+          },
+          "employment": {
+            "employee": 88,
+            "employer": 307,
+            "government": 44
+          },
+          "employeeTotal": 1098,
+          "employerTotal": 3841,
+          "governmentTotal": 549,
+          "totalPremium": 5488
+        }
+      }
+    },
+    {
+      "id": "grade11-cap",
+      "kind": "core",
+      "purpose": "月薪 100,000 元以第 11 級 45,800 元為上限",
+      "input": {
+        "monthlySalary": "100000",
+        "insuredDays": "30",
+        "employmentInsurance": true
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "grade": 11,
+          "gradeSalaryMin": 43901,
+          "gradeSalaryMax": null,
+          "insuredSalary": 45800,
+          "insuredDays": 30,
+          "employmentInsurance": true,
+          "ordinary": {
+            "employee": 1053,
+            "employer": 3687,
+            "government": 527
+          },
+          "employment": {
+            "employee": 92,
+            "employer": 321,
+            "government": 46
+          },
+          "employeeTotal": 1145,
+          "employerTotal": 4008,
+          "governmentTotal": 573,
+          "totalPremium": 5726
+        }
+      }
+    },
+    {
+      "id": "below-minimum-floor",
+      "kind": "core",
+      "purpose": "月薪 25,000 元仍以第 1 級 29,500 元投保",
+      "input": {
+        "monthlySalary": "25000",
+        "insuredDays": "30",
+        "employmentInsurance": true
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "grade": 1,
+          "gradeSalaryMin": 1,
+          "gradeSalaryMax": 29500,
+          "insuredSalary": 29500,
+          "insuredDays": 30,
+          "employmentInsurance": true,
+          "ordinary": {
+            "employee": 679,
+            "employer": 2375,
+            "government": 339
+          },
+          "employment": {
+            "employee": 59,
+            "employer": 207,
+            "government": 30
+          },
+          "employeeTotal": 738,
+          "employerTotal": 2582,
+          "governmentTotal": 369,
+          "totalPremium": 3689
+        }
+      }
+    },
+    {
+      "id": "prorated-15-days",
+      "kind": "core",
+      "purpose": "投保 15 日按日比例",
+      "input": {
+        "monthlySalary": "29500",
+        "insuredDays": "15",
+        "employmentInsurance": true
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "grade": 1,
+          "gradeSalaryMin": 1,
+          "gradeSalaryMax": 29500,
+          "insuredSalary": 29500,
+          "insuredDays": 15,
+          "employmentInsurance": true,
+          "ordinary": {
+            "employee": 339,
+            "employer": 1187,
+            "government": 170
+          },
+          "employment": {
+            "employee": 30,
+            "employer": 103,
+            "government": 15
+          },
+          "employeeTotal": 369,
+          "employerTotal": 1290,
+          "governmentTotal": 185,
+          "totalPremium": 1844
+        }
+      }
+    },
+    {
+      "id": "prorated-1-day",
+      "kind": "core",
+      "purpose": "投保 1 日按日比例",
+      "input": {
+        "monthlySalary": "29500",
+        "insuredDays": "1",
+        "employmentInsurance": true
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "grade": 1,
+          "gradeSalaryMin": 1,
+          "gradeSalaryMax": 29500,
+          "insuredSalary": 29500,
+          "insuredDays": 1,
+          "employmentInsurance": true,
+          "ordinary": {
+            "employee": 23,
+            "employer": 79,
+            "government": 11
+          },
+          "employment": {
+            "employee": 2,
+            "employer": 7,
+            "government": 1
+          },
+          "employeeTotal": 25,
+          "employerTotal": 86,
+          "governmentTotal": 12,
+          "totalPremium": 123
+        }
+      }
+    },
+    {
+      "id": "ordinary-only",
+      "kind": "core",
+      "purpose": "不參加就業保險，僅普通事故 11.5%",
+      "input": {
+        "monthlySalary": "38200",
+        "insuredDays": "30",
+        "employmentInsurance": false
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "grade": 7,
+          "gradeSalaryMin": 36301,
+          "gradeSalaryMax": 38200,
+          "insuredSalary": 38200,
+          "insuredDays": 30,
+          "employmentInsurance": false,
+          "ordinary": {
+            "employee": 879,
+            "employer": 3075,
+            "government": 439
+          },
+          "employment": {
+            "employee": 0,
+            "employer": 0,
+            "government": 0
+          },
+          "employeeTotal": 879,
+          "employerTotal": 3075,
+          "governmentTotal": 439,
+          "totalPremium": 4393
+        }
+      }
+    },
+    {
+      "id": "salary-empty",
+      "kind": "core",
+      "purpose": "月薪資總額空白",
+      "input": {
+        "monthlySalary": "",
+        "insuredDays": "30",
+        "employmentInsurance": true
+      },
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "EMPTY",
+          "field": "monthlySalary",
+          "row": null
+        }
+      }
+    },
+    {
+      "id": "salary-decimal",
+      "kind": "core",
+      "purpose": "月薪資總額含小數",
+      "input": {
+        "monthlySalary": "30000.5",
+        "insuredDays": "30",
+        "employmentInsurance": true
+      },
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "INTEGER_FORMAT",
+          "field": "monthlySalary",
+          "row": null
+        }
+      }
+    },
+    {
+      "id": "salary-zero",
+      "kind": "core",
+      "purpose": "月薪資總額為 0",
+      "input": {
+        "monthlySalary": "0",
+        "insuredDays": "30",
+        "employmentInsurance": true
+      },
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "RANGE",
+          "field": "monthlySalary",
+          "row": null
+        }
+      }
+    },
+    {
+      "id": "days-out-of-range",
+      "kind": "core",
+      "purpose": "投保日數 31 日",
+      "input": {
+        "monthlySalary": "29500",
+        "insuredDays": "31",
+        "employmentInsurance": true
+      },
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "RANGE",
+          "field": "insuredDays",
+          "row": null
+        }
+      }
+    },
+    {
+      "id": "state-dirty-error",
+      "kind": "controller",
+      "purpose": "先產出真結果，再改為無效輸入，舊結果及所有下載立即失效。",
+      "input": {
+        "initial": {
+          "monthlySalary": "29500",
+          "insuredDays": "30",
+          "employmentInsurance": true
+        },
+        "edit": {
+          "monthlySalary": "29500",
+          "insuredDays": "31",
+          "employmentInsurance": true
+        }
+      },
+      "expected": {
+        "afterRun": {
+          "state": "success",
+          "reportAvailable": true
+        },
+        "afterEdit": {
+          "state": "dirty",
+          "reportAvailable": false
+        },
+        "afterRerun": {
+          "state": "error",
+          "reportAvailable": false,
+          "error": {
+            "code": "RANGE",
+            "field": "insuredDays",
+            "row": null
+          }
+        }
+      }
+    },
+    {
+      "id": "state-cancel-late",
+      "kind": "controller",
+      "purpose": "延遲成功後取消，舊回傳不能復活，重設回預設值。",
+      "input": {
+        "draft": {
+          "monthlySalary": "29500",
+          "insuredDays": "30",
+          "employmentInsurance": true
+        },
+        "lateResult": {
+          "grade": 1,
+          "gradeSalaryMin": 1,
+          "gradeSalaryMax": 29500,
+          "insuredSalary": 29500,
+          "insuredDays": 30,
+          "employmentInsurance": true,
+          "ordinary": {
+            "employee": 679,
+            "employer": 2375,
+            "government": 339
+          },
+          "employment": {
+            "employee": 59,
+            "employer": 207,
+            "government": 30
+          },
+          "employeeTotal": 738,
+          "employerTotal": 2582,
+          "governmentTotal": 369,
+          "totalPremium": 3689
+        }
+      },
+      "expected": {
+        "whilePending": {
+          "state": "busy",
+          "reportAvailable": false
+        },
+        "afterCancel": {
+          "state": "cancelled",
+          "reportAvailable": false,
+          "draft": {
+            "monthlySalary": "29500",
+            "insuredDays": "30",
+            "employmentInsurance": true
+          }
+        },
+        "afterLateResult": {
+          "state": "cancelled",
+          "reportAvailable": false
+        },
+        "afterReset": {
+          "state": "empty",
+          "reportAvailable": false,
+          "draft": {
+            "monthlySalary": "29500",
+            "insuredDays": "30",
+            "employmentInsurance": true
+          }
+        }
+      }
+    },
+    {
+      "id": "state-replace-late",
+      "kind": "controller",
+      "purpose": "新工作失敗後收到上一份工作的成功，保留目前錯誤。",
+      "input": {
+        "olderDraft": {
+          "monthlySalary": "29500",
+          "insuredDays": "30",
+          "employmentInsurance": true
+        },
+        "newerDraft": {
+          "monthlySalary": "29500",
+          "insuredDays": "31",
+          "employmentInsurance": true
+        },
+        "olderLateResult": {
+          "grade": 1,
+          "gradeSalaryMin": 1,
+          "gradeSalaryMax": 29500,
+          "insuredSalary": 29500,
+          "insuredDays": 30,
+          "employmentInsurance": true,
+          "ordinary": {
+            "employee": 679,
+            "employer": 2375,
+            "government": 339
+          },
+          "employment": {
+            "employee": 59,
+            "employer": 207,
+            "government": 30
+          },
+          "employeeTotal": 738,
+          "employerTotal": 2582,
+          "governmentTotal": 369,
+          "totalPremium": 3689
+        }
+      },
+      "expected": {
+        "afterNewerResult": {
+          "state": "error",
+          "reportAvailable": false,
+          "error": {
+            "code": "RANGE",
+            "field": "insuredDays",
+            "row": null
+          }
+        },
+        "afterOlderLateResult": {
+          "state": "error",
+          "reportAvailable": false,
+          "error": {
+            "code": "RANGE",
+            "field": "insuredDays",
+            "row": null
+          }
+        }
+      }
+    }
+  ]
+}
