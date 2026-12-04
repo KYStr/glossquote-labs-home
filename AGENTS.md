@@ -74,3 +74,6 @@ The user explicitly removed the requirement to wait for original author chats. F
 
 Run5 規格維護限核心固定的四十個既有 ID。依 [協作命令](docs/COORDINATION-COMMANDS.md#run5-規格維護映射) 登記新映射任務，保留原作者與原任務，讓未參與製作的 reviewer 檢查固定候選的八節。只有固定 primary 可套用已獨審接受的映射。規格回到 draft，由獨立 reviewer 對套用後版本確認 readiness；後續產品沿用規格的九個必要產品面向。
 
+## Local and cloud oversight
+
+The primary coordinates local and cloud proposals, reviews fixed candidates, and records independently reviewed specifications promptly. Follow the [shared oversight goal](docs/LOCAL-CLOUD-OVERSIGHT-GOAL.md) and the current repair, source and claim rules above.
