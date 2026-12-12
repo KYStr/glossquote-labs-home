@@ -37,3 +37,7 @@
 - RH = 100 恆等已代數驗證：ln(1) = 0 ⇒ γ = aT/(b+T) ⇒ Td = bγ/(a − γ) = T。
 - 錯誤案例（rh-zero、rh-over-100、temp-over-range、temp-format、rh-empty、temp-input-limit）依釘版驗證順序逐案手核：容量 → UNICODE → EMPTY → DECIMAL_FORMAT → RANGE、欄位順序 temperature 先行。
 - 產品交驗、Chrome/Edge、正式 HTTPS/SEO、Network/Storage、原生對話及部署皆 NOT_RUN，分數 null。未固定候選或未獨評前不計 ready。
+
+
+## 主統籌修訂補註
+保留原作者自查範圍。新版 20 筆核心、3 筆狀態，新增 saturated-rounding-boundary。飽和時 12.95°C 必須先取原溫再捨入至 13.0°C。待獨立複驗。
