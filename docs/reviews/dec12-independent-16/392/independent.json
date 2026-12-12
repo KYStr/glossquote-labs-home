@@ -1,0 +1,93 @@
+{
+  "taskId": "labs-unix-timestamp-converter-spec-20261121",
+  "candidate": {
+    "repository": "KYStr/glossquote-labs-home",
+    "commit": "0e19c6f42716eebdb1245486f94dc65af8cdbe4b",
+    "path": "docs/specs/unix-timestamp-converter/SPEC.md"
+  },
+  "reviewer": "local-codex:01a26923-d0ca-7123-a51d-30a8f03c8661",
+  "ackOperation": "dec12-ack-review-01a26923-d0ca-7123",
+  "prNumber": 392,
+  "pr": {
+    "state": "open",
+    "draft": true,
+    "head": "0e19c6f42716eebdb1245486f94dc65af8cdbe4b",
+    "base": "19020c56fcd393806e52fd4d12374de4f5bfdb73",
+    "repo": "KYStr/glossquote-labs-home",
+    "files": 4,
+    "updated": "2026-11-21T10:01:12Z"
+  },
+  "reviewEvidenceOnly": true,
+  "registryWritten": false,
+  "verdict": "revision",
+  "requiredChecksComplete": true,
+  "rubricComplete": true,
+  "aspects": [
+    {
+      "id": "goal",
+      "score": 94,
+      "evidence": "SPEC.md L7 起。秒與毫秒雙向轉換，固定 UTC 和台北對照。"
+    },
+    {
+      "id": "scope",
+      "score": 94,
+      "evidence": "SPEC.md L16 起。自動單位、九時區與自訂格式，排除閏秒。"
+    },
+    {
+      "id": "userFlow",
+      "score": 93,
+      "evidence": "SPEC.md L32 起。重設清空時間戳，自動模式有灰區，重疊取較早。"
+    },
+    {
+      "id": "inputsOutputs",
+      "score": 77,
+      "evidence": "SPEC.md L54 起。UTC 合法最大值轉台北會超出固定四位年份。"
+    },
+    {
+      "id": "implementation",
+      "score": 93,
+      "evidence": "SPEC.md L95 起。以整數毫秒及兩個 fold 反向比對，驗重疊、缺時段及負數。"
+    },
+    {
+      "id": "acceptance",
+      "score": 84,
+      "evidence": "SPEC.md L104 起。九項要求日期及時間戳端點，未處理輸出時區跨年界。"
+    },
+    {
+      "id": "tests",
+      "score": 84,
+      "evidence": "SPEC.md L120 起。9 成功、5 錯誤、3 狀態及 9 份報告吻合，含紐約夏令時兩種情境。"
+    },
+    {
+      "id": "handoff",
+      "score": 81,
+      "evidence": "SPEC.md L165 起。§8 寫「主頁基線 [固定 README](https://github.com/KYStr/glossquote-labs-home/blob/6263e103/README.md)」，與已確認的首頁基線不符。"
+    }
+  ],
+  "defect": "§4 輸入 timestamp=\"253402300799999\" 並指定 milliseconds。UTC 為 9999-12-31 23:59:59.999，必要的 +08:00 列已到 10000-01-01，無法輸出 YYYY。明定跨界列的 RANGE 與 field 或增加擴充年格式，補上下界轉換與負小數的 timestampSeconds。 §8 對照 registry.baseline.homepage.commit，應將首頁固定為 26525d5f6380915ea95dde879dec769442db0d95 的 README.md，另列工作分支或即時提交。",
+  "nonblocking": "",
+  "files": {
+    "docs/specs/unix-timestamp-converter/AUTHOR-CHECK.md": {
+      "blob": "cec92697436ba527cefd93373bd43b5752c6c43f",
+      "bytes": 6565,
+      "sha256": "c2e29ba589519aa88f88d967e0abbeb825bff84670592306da289ba7fae593ac"
+    },
+    "docs/specs/unix-timestamp-converter/BRIEF.md": {
+      "blob": "3232fd39410eb4cff0d0ddf65d387f2537a8fcfb",
+      "bytes": 1222,
+      "sha256": "bed42053e8bf7fb636206c1e75904700c59701fdb2a0d80111fd3aa3bda9237a"
+    },
+    "docs/specs/unix-timestamp-converter/SPEC.md": {
+      "blob": "773e2b5b0edf5439fc99885fe1a42ed287b7583f",
+      "bytes": 23736,
+      "sha256": "0a96aa81d39280b8ab7bf63e35c9b435e902d07210844b641eaeb483a6ba3cdf"
+    },
+    "docs/specs/unix-timestamp-converter/fixtures.json": {
+      "blob": "aa1c0e5d082e4e36997d2f066f5ff7e8ffb7951d",
+      "bytes": 12207,
+      "sha256": "390c38ed95bcc6f28ee32c385b229cf170d220ebded8e032ef4491aea19b59b3"
+    }
+  },
+  "command": "python -B -X utf8 diff7.py",
+  "fixtureCount": 17
+}
