@@ -54,11 +54,11 @@ MVP 必做：單次計算，輸入氣溫（°C）與相對濕度（%），輸出
 - 計算（釘版，IEEE-754 double、`Math.log`／`Math.exp`，中間不捨入）：
   - 常數 a = 17.27、b = 237.7、es0 = 6.112 hPa、絕對濕度常數 216.7（由水氣氣體常數 Rv = 461.5 J/(kg·K) 導出：10⁵/461.5 ≈ 216.7 g·K/(m³·hPa)）。
   - γ = ln(RH/100) + aT/(b+T)
-  - 露點 Td = bγ/(a − γ)（°C）
+  - 露點：RH = 100 時直接指定 Td = T，避免浮點反算跨越捨入邊界。其餘情況 Td = bγ/(a − γ)（°C）
   - 飽和水氣壓 es = 6.112 × exp(aT/(b+T))（hPa）；實際水氣壓 e = es × RH/100（hPa）
   - 絕對濕度 AH = 216.7 × e/(273.15 + T)（g/m³），與露點共用同一組釘版 es，不混用其他常數組的公式。
 - 捨入（釘版）：每個輸出只在最後捨入一次，r(x) = floor(x × 10 + 0.5)/10（1 位小數，含負數同規則）。套用到 dewPointC 與 absoluteHumidityGm3。
-- RH = 100 恆等：ln(1) = 0 使 Td 在精確算術下恰等於 T（fixtures `saturated-exact`、`endpoint-hot-saturated` 釘版此行為，捨入後露點即氣溫）。
+- RH = 100 恆等：ln(1) = 0 使 Td 在精確算術下恰等於 T（fixtures `saturated-exact`、`endpoint-hot-saturated` 釘版此行為，顯示露點為 r(T)）。
 - 舒適度分級（釘版）：依**捨入後**的 dewPointC 查表，下限含、上限不含；分級表彙整自公開氣象舒適分級（門檻 10/13/16/18/21/24 在多個公開來源一致），逐字釘版如下，不隨版本漂移。
 
 | 分級 ID | 露點（°C） | 繁中標籤 | English label |
@@ -101,11 +101,12 @@ MVP 必做：單次計算，輸入氣溫（°C）與相對濕度（%），輸出
 
 ## tests
 
-驗收輸入見 [fixtures.json](fixtures.json)。19 個字面核心案例與 3 個 controller 案例。對每個 expected 深度比對，下載用獨立序列化驗 bytes 和 SHA-256。不得用產品程式產生 expected。
+驗收輸入見 [fixtures.json](fixtures.json)。20 個字面核心案例與 3 個 controller 案例。對每個 expected 深度比對，下載用獨立序列化驗 bytes 和 SHA-256。不得用產品程式產生 expected。
 
 | 案例 ID | 驗證行為 |
 | --- | --- |
 | `typical-room` | 一般室內，範例與預設輸入 |
+| `saturated-rounding-boundary` | 飽和時 12.95°C 必須先取原溫再捨入至 13.0°C |
 | `saturated-exact` | RH 100%，露點恰等於氣溫 |
 | `comfortable-room` | 舒適級（10–13） |
 | `mostly-comfortable` | 大致舒適級（13–16） |
@@ -143,7 +144,7 @@ MVP 必做：單次計算，輸入氣溫（°C）與相對濕度（%），輸出
 兩語靜態內容與正式 gate（目前 NOT_RUN）
 
 - 繁中 lang=zh-Hant，H1「露點計算機」，title「露點計算機｜Gloss Tools」，description「輸入氣溫與相對濕度，用 Magnus 公式算出露點溫度、絕對濕度（g/m³）與舒適度分級。」。英文 lang=en，H1 “Dew Point Calculator”，title “Dew Point Calculator | Gloss Tools”，description “Calculate the dew point, absolute humidity and comfort band from air temperature and relative humidity with the Magnus formula.”。兩頁靜態呈現操作、限制、FAQ。全部狀態及錯誤使用對等本地化訊息。
-- FAQ。相對濕度 100% 時露點等於氣溫嗎？是，本工具釘版公式在 RH = 100% 時露點恰等於氣溫。 / Does the dew point equal the air temperature at 100% RH? Yes — with the pinned formula the two are exactly equal at 100% RH.
+- FAQ。濕度 100% 時露點等於氣溫嗎？是。原值等於氣溫，顯示至一位小數，分級使用顯示值。 / Does dew point equal air temperature at 100% humidity? Yes. The raw values are equal. The displayed dew point is rounded to one decimal place and determines the comfort band.
 - FAQ。0 °C 以下算的是霜點嗎？不是，本工具全程用水面 Magnus 公式，0 °C 以下得到的是過冷水露點，不是霜點。 / Is the below-zero result a frost point? No — the over-water Magnus form is used throughout, so below 0 °C the result is the dew point over supercooled water, not the frost point.
 - FAQ。露點和相對濕度差在哪？露點直接表示空氣含水量；相對濕度還取決於氣溫，同樣 70% 在不同氣溫下含水量差很多。 / How does dew point differ from relative humidity? The dew point measures the actual water content of the air; relative humidity also depends on temperature, so the same 70% can mean very different amounts of water.
 - 候選 /index.html、/en/index.html 帶 robots meta 與 X-Robots-Tag noindex,nofollow。無 production canonical、hreflang 或 sitemap。語言連結只帶路徑。
