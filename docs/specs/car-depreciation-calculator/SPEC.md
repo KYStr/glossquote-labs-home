@@ -109,7 +109,7 @@ MVP 必做：三種折舊模型（定率遞減 `declining`、直線法 `straight
 
 ## tests
 
-驗收輸入見 [fixtures.json](fixtures.json)。14 個字面核心案例與 3 個 controller 案例。對每個 expected 深度比對，下載用獨立序列化驗 bytes 和 SHA-256。不得用產品程式產生 expected。
+驗收輸入見 [fixtures.json](fixtures.json)。15 個字面核心案例與 3 個 controller 案例。對每個 expected 深度比對，下載用獨立序列化驗 bytes 和 SHA-256。不得用產品程式產生 expected。
 
 | 案例 ID | 驗證行為 |
 | --- | --- |
@@ -126,6 +126,7 @@ MVP 必做：三種折舊模型（定率遞減 `declining`、直線法 `straight
 | `salvage-half-cap` | 殘值下限 50% 上限邊界、第一年即達下限 |
 | `price-zero-range` | 購入價 0 → RANGE |
 | `rate-format-error` | 費率三位小數 → DECIMAL_FORMAT |
+| `table-unused-row-range` | 兩年、第三列 95，拒絕並回 RANGE、tableRates、row=3 |
 | `table-row-range` | 費率表第二行 95 → RANGE 帶 row=2 |
 | `state-dirty-error` | 先產出真結果，再改為無效輸入，舊結果及所有下載立即失效。 |
 | `state-cancel-late` | 延遲成功後取消，舊回傳不能復活，重設回預設值。 |
