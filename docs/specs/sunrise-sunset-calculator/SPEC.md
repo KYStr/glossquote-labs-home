@@ -34,7 +34,7 @@
 - 欄位或說明「緯度、經度（東經為正）/ Latitude and longitude (east is positive)」
 - 欄位或說明「UTC 偏移 / UTC offset」
 - 「計算日出日落 / Calculate sunrise & sunset」是主要操作。「載入範例 / Load example」填入 [fixtures.json](fixtures.json) 第一個案例，明示範例並等待手動執行。
-- 「日出、太陽正午、日落與日長 / Sunrise, solar noon, sunset and day length」先摘要再列細節。正常狀態列三個時刻與日長；時刻落在輸入日期的前一日或次一日時，時刻旁標示「（前一日）/ (previous day)」或「（次一日）/ (next day)」。極晝／極夜狀態只顯示狀態說明，不顯示時刻。成功才顯示「下載報告 / Download report」。文字可手動選取。結果區下方常駐精度說明（見 tests 兩語內容）。
+- 「日出、太陽正午、日落與日長 / Sunrise, solar noon, sunset and day length」先摘要再列細節。正常狀態列三個時刻與日長；每個非零日期位移在時刻旁標示帶符號日數，例如「+2 日 / +2 days」或「−1 日 / −1 day」。極晝／極夜狀態只顯示狀態說明，不顯示時刻。成功才顯示「下載報告 / Download report」。文字可手動選取。結果區下方常駐精度說明（見 tests 兩語內容）。
 
 | 狀態 | 操作與結果 |
 | --- | --- |
