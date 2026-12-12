@@ -647,16 +647,16 @@ acceptance.
 
 ## 7. Tests and fixtures
 
-`fixtures.json` contains three groups:
+`fixtures.json` is a flat array. Select records by kind. Serialization is a separate test assertion.
 
-- `coreCases`: literal input → exact expected core return value (success
+- `kind="core"` (24 cases): literal input → exact expected core return value (success
   object or error object). Expectations are derived by hand from §3–§4 and
   independently recalculated (see `AUTHOR-CHECK.md`); they are never copied
   from an implementation's output.
-- `controllerCases`: the three standard async cases below, driven through
+- `kind="controller"`: the three standard async cases below, driven through
   the fake Worker.
 - `serialization`: the canonical report bytes for the `cooper-basic` result
-  are pinned implicitly by the §3 serialization rules; the core test asserts
+  are UTF-8 bytes of `{"classification":null,"distanceMeters":2400,"test":"cooper12","vo2max":42.4}` plus exactly one LF, without BOM. Assert
   the exact expected string.
 
 ### Controller cases
@@ -672,7 +672,7 @@ deliver them out of order. The controller must satisfy:
    B's result shown.
 3. `state-replace-late`: submit draft A, then edit and submit draft B;
    deliver B's reply → success with B's result; deliver A's late reply →
-   ignored, B's result and success state unchanged.
+   ignored, B's result and success state unchanged. Load at sequence 1, submit A (2400 m) at 2, edit B (2800 m) at 3, submit B at 4. Both final checkpoints keep sequence 4, result 51.3 and an available report.
 
 ### Case inventory (core)
 

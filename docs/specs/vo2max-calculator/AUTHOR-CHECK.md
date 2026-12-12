@@ -79,7 +79,7 @@ mile-excellent／very-poor／poor 0.500（值恰在 1 位小數上）、mile-max
 - schema-extra-key：多出 `weightKg` 鍵 → `SCHEMA`（field null）。
 - controller 三案沿用範本形狀：dirty-error（成功 → 改成 `10001` → 本地
   `RANGE`）、cancel-late（舊回覆不得覆蓋已編輯草稿，其後第二筆提交取
-  2800 m → 51.3）、replace-late（本地錯誤狀態不得被舊的成功回覆取代）。
+  2800 m → 51.3）、replace-late（主統籌修正：2800 m 成功後，2400 m 的舊回覆不得覆蓋序號 4、51.3 與可下載報告）。
 
 ## 3. 與概念備註的落差與決策（皆已寫入 SPEC）
 
