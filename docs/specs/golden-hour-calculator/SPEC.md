@@ -34,7 +34,7 @@
 - 欄位或說明「緯度、經度（東經為正）/ Latitude and longitude (east is positive)」
 - 欄位或說明「UTC 偏移 / UTC offset」
 - 「計算黃金時刻 / Calculate golden hour」是主要操作。「載入範例 / Load example」填入 [fixtures.json](fixtures.json) 第一個案例，明示範例並等待手動執行。
-- 「日出、太陽正午、日落、日長與四個攝影時段 / Sunrise, solar noon, sunset, day length and the four photography windows」先摘要再列細節。正常狀態列三個時刻、日長、正午仰角，以及上午／傍晚黃金時刻與上午／傍晚藍調時刻各含起訖與時長；不存在的時段顯示原因文字（見 tests 兩語內容），不顯示時刻。時刻落在輸入日期的前一日或次一日時，時刻旁標示「（前一日）/ (previous day)」或「（次一日）/ (next day)」。極晝／極夜狀態只顯示狀態說明，不顯示時刻。成功才顯示「下載報告 / Download report」。文字可手動選取。結果區下方常駐精度說明（見 tests 兩語內容）。
+- 「日出、太陽正午、日落、日長與四個攝影時段 / Sunrise, solar noon, sunset, day length and the four photography windows」先摘要再列細節。正常狀態列三個時刻、日長、正午仰角，以及上午／傍晚黃金時刻與上午／傍晚藍調時刻各含起訖與時長；不存在的時段顯示原因文字（見 tests 兩語內容），不顯示時刻。每個非零日期位移在時刻旁標示帶符號日數，例如「+2 日 / +2 days」或「−1 日 / −1 day」。極晝／極夜狀態只顯示狀態說明，不顯示時刻。成功才顯示「下載報告 / Download report」。文字可手動選取。結果區下方常駐精度說明（見 tests 兩語內容）。
 
 | 狀態 | 操作與結果 |
 | --- | --- |
@@ -81,7 +81,7 @@
 5. φ = 緯度徑度。cosHa = cos(90.833°) / (cosφ × cos decl) − tanφ × tan decl。天頂角常數固定 90.833°（已含大氣折射與太陽視半徑，依 NOAA）。
 6. cosHa > 1 → 狀態 POLAR_NIGHT；cosHa < −1 → 狀態 POLAR_DAY。此二狀態下 sunrise、solarNoon、sunset、三個 dayOffset、dayLengthMinutes、dayLength 皆為 null，只回 status、noonElevation、utcOffsetMinutes、四個 null 時段與 windowStatus。
 7. 否則 haDeg = arccos(cosHa) 換為度（0–180）。UTC 分鐘：sunrise = 720 − 4 × (longitude + haDeg) − eqtime；solarNoon = 720 − 4 × longitude − eqtime；sunset = 720 − 4 × (longitude − haDeg) − eqtime。經度東正西負。
-8. 當地未捨入分鐘 = UTC 分鐘 + utcOffset 分鐘。每個時刻：rounded = floor(raw + 0.5)；dayOffset = floor(rounded / 1440)（數學 floor，恆為 −1、0、1 之一）；顯示分鐘 = rounded − 1440 × dayOffset（0–1439），格式 HH:MM 兩位補零。
+8. 當地未捨入分鐘 = UTC 分鐘 + utcOffset 分鐘。每個時刻：rounded = floor(raw + 0.5)；dayOffset = floor(rounded / 1440)（數學 floor，保留有號整數，不截限為前後一天）；顯示分鐘 = rounded − 1440 × dayOffset（0–1439），格式 HH:MM 兩位補零。
 9. dayLengthMinutes = floor((sunset 當地未捨入分鐘 − sunrise 當地未捨入分鐘) + 0.5)，即由未捨入值算，不由已顯示時刻相減。dayLength 字串為「H:MM」：小時不補零、分鐘兩位。
 10. 正午仰角 noonElevation（度）= 90 − |latitude − decl°|，其中 decl° 為步驟 4 的赤緯換為度。顯示取 1 位小數：floor(x × 10 + 0.5) / 10。POLAR_DAY 與 POLAR_NIGHT 亦照算照回（極夜時為負值）。
 11. 對每個目標仰角 α ∈ {+6°, −4°, −6°}：cosHα = (sinα − sinφ × sin decl) / (cosφ × cos decl)。cosHα > 1 → 太陽當日最高不到 α（無交點）；cosHα < −1 → 太陽當日最低仍在 α 之上（無交點）；否則 Hα = arccos(cosHα) 換為度（0–180），上午 UTC 分鐘 = solarNoon UTC 分鐘 − 4 × Hα，下午 UTC 分鐘 = solarNoon UTC 分鐘 + 4 × Hα。仰角為幾何仰角，不另加大氣折射修正（只有日出日落的天頂角 90.833° 含折射，見步驟 5）。
@@ -90,7 +90,7 @@
     - blueMorning = [t(−6°) 上午，t(−4°) 上午]；blueEvening = [t(−4°) 下午，t(−6°) 下午]。
     - 某窗的低界仰角（黃金 −4°、藍調 −6°）無交點 → 該窗為 null，windowStatus 為 SUN_NEVER_LOW；低界有交點而高界仰角（黃金 +6°、藍調 −4°）無交點 → 該窗為 null，windowStatus 為 SUN_NEVER_HIGH；兩界皆無交點時以低界為準，回 SUN_NEVER_LOW；兩界皆有交點 → windowStatus 為 OK。POLAR_DAY 時四窗皆 SUN_NEVER_LOW；POLAR_NIGHT 時四窗皆 SUN_NEVER_HIGH。
     - 性質：同一 γ、同一 decl 下，上午與傍晚的同名時段對太陽正午對稱，durationMinutes 必然相等；實作者不得分別捨入起訖後再相減（見步驟 12 首句）。
-13. 結果物件固定欄位：`{status, sunrise, sunriseDayOffset, solarNoon, solarNoonDayOffset, sunset, sunsetDayOffset, dayLengthMinutes, dayLength, utcOffsetMinutes, noonElevation, goldenMorning, goldenEvening, blueMorning, blueEvening, windowStatus}`。其中 goldenMorning、goldenEvening、blueMorning、blueEvening 各為 null 或 `{start, startDayOffset, end, endDayOffset, durationMinutes}`；windowStatus 為 `{goldenMorning, goldenEvening, blueMorning, blueEvening}`，每值為 `OK`、`SUN_NEVER_LOW`、`SUN_NEVER_HIGH` 之一。status 為 `NORMAL`、`POLAR_DAY`、`POLAR_NIGHT` 之一。機器值不隨 locale 改；dayOffset 是相對於輸入 date 的日曆日位移，UI 據此標示前一日／次一日。
+13. 結果物件固定欄位：`{status, sunrise, sunriseDayOffset, solarNoon, solarNoonDayOffset, sunset, sunsetDayOffset, dayLengthMinutes, dayLength, utcOffsetMinutes, noonElevation, goldenMorning, goldenEvening, blueMorning, blueEvening, windowStatus}`。其中 goldenMorning、goldenEvening、blueMorning、blueEvening 各為 null 或 `{start, startDayOffset, end, endDayOffset, durationMinutes}`；windowStatus 為 `{goldenMorning, goldenEvening, blueMorning, blueEvening}`，每值為 `OK`、`SUN_NEVER_LOW`、`SUN_NEVER_HIGH` 之一。status 為 `NORMAL`、`POLAR_DAY`、`POLAR_NIGHT` 之一。機器值不隨 locale 改；dayOffset 是相對於輸入 date 的日曆日位移，UI 對每個非零位移顯示帶符號天數，如「+2 日 / +2 days」或「−1 日 / −1 day」，適用所有時刻及時段端點。下載保留原整數。
 
 固定下載 `golden-hour-report.json`。內容為 result 的 compact JSON、object own keys 按 UTF-16 code units 升序遞迴排列，array 順序不改，末尾一個 LF、UTF-8 無 BOM。字串用 JSON 字面轉義，不呼叫輸入的 toJSON。報告上限 2,097,152 bytes，超過 OUTPUT_LIMIT 並停用所有產物。
 
@@ -121,7 +121,7 @@
 
 ## tests
 
-驗收輸入見 [fixtures.json](fixtures.json)。16 個字面核心案例與 3 個 controller 案例。對每個 expected 深度比對，下載用獨立序列化驗 bytes 和 SHA-256。不得用產品程式產生 expected；fixtures 的時刻值由本文作者依 NOAA 公布式與 PhotoPills 仰角定義以兩份獨立 scratch 實作推導，並以 astral 3.2（獨立 Meeus 算法、同一 PhotoPills 定義）交叉核對（見 AUTHOR-CHECK.md）。
+驗收輸入見 [fixtures.json](fixtures.json)。19 個字面核心案例與 3 個 controller 案例。對每個 expected 深度比對，下載用獨立序列化驗 bytes 和 SHA-256。不得用產品程式產生 expected；fixtures 的時刻值由本文作者依 NOAA 公布式與 PhotoPills 仰角定義以兩份獨立 scratch 實作推導，並以 astral 3.2（獨立 Meeus 算法、同一 PhotoPills 定義）交叉核對（見 AUTHOR-CHECK.md）。
 
 | 案例 ID | 驗證行為 |
 | --- | --- |
@@ -141,6 +141,9 @@
 | `invalid-calendar-date` | 2026-02-30 不存在，DATE_FORMAT |
 | `latitude-out-of-range` | 緯度 89.95 文法合法但超出 ±89.9，RANGE |
 | `offset-not-quarter-hour` | 偏移 +08:10 非 15 分鐘步階，OFFSET_FORMAT |
+| `west-date-line` | 跨日位移與未捨入日長 |
+| `east-date-line` | 跨日位移與未捨入日長 |
+| `active-multiday` | 四窗皆存在，黃金傍晚跨日 |
 | `state-dirty-error` | 先產出真結果，再改為無效輸入，舊結果及所有下載立即失效。 |
 | `state-cancel-late` | 延遲成功後取消，舊回傳不能復活，重設回預設值。 |
 | `state-replace-late` | 新工作失敗後收到上一份工作的成功，保留目前錯誤。 |
@@ -177,7 +180,7 @@
 
 ## handoff
 
-本份交付文件。固定保存 [SPEC.md](SPEC.md)、[BRIEF.md](BRIEF.md)、[fixtures.json](fixtures.json) 及 [AUTHOR-CHECK.md](AUTHOR-CHECK.md)，registry document 指向實際 GitHub commit。規格任務由主代理登記（本文作者不執行登記）。主頁基線 [固定 README](https://github.com/KYStr/glossquote-labs-home/blob/a4724e30/README.md)。開工與送審前重讀遠端規則、registry、基線和既有 owner，檢查新增範圍。
+本份交付文件。固定保存 [SPEC.md](SPEC.md)、[BRIEF.md](BRIEF.md)、[fixtures.json](fixtures.json) 及 [AUTHOR-CHECK.md](AUTHOR-CHECK.md)，registry document 指向實際 GitHub commit。規格任務由主代理登記（本文作者不執行登記）。主頁基線 [固定 README](https://github.com/KYStr/glossquote-labs-home/blob/26525d5f6380915ea95dde879dec769442db0d95/README.md)。修訂前候選 `7c7fd00a0a4e2f655a0807a737ac48832011d4c1`。開工與送審前重讀遠端規則、registry、基線和既有 owner，檢查新增範圍。
 
 非作者 reviewer 核對同一固定文件候選的八節及字面案例，保存 evidence。八節皆實核才可 mark-spec-ready。產品檢查獨立。缺陷交原作者修訂，重審新 head。
 

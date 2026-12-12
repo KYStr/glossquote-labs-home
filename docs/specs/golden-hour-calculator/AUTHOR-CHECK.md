@@ -44,3 +44,9 @@
   7. 輸入欄位、文法、驗證順序、錯誤碼、捨入規則、dayOffset 語義、報告檔名與 canonical JSON 規則，全部沿用日出日落規格的釘版（步驟 1–9 逐字相同），只在步驟 10–13 加入正午仰角與仰角時段。
 
 - 產品交驗、Chrome/Edge、正式 HTTPS/SEO、Network/Storage、原生對話及部署皆 NOT_RUN，分數 null。未固定候選或未獨評前不計 ready。
+
+
+## 主統籌修訂（原自查僅限舊版）
+Retain signed multi-day offsets across the date line。新增 west-date-line, east-date-line，共 21 案，待獨審，未驗產品。
+
+再補 active-multiday，共 19 核心及 3 狀態。
