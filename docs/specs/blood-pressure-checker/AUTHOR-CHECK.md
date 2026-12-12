@@ -46,3 +46,5 @@
 
 ## 主統籌修訂紀錄（原自查保留）
 Align report advice, disclaimers and input error precedence。新增 short-decimal，12.5 未超限，拒絕小數 INTEGER_FORMAT。現有 18 筆核心（含錯誤）及 3 筆狀態。固定首頁基線。原自查雜湊不適用新版，產品與醫療來源未驗，待獨審。
+
+複核修訂以本段為準。120.5 的首錯為 INPUT_LIMIT，12.5 才是 INTEGER_FORMAT。晚回成功以固定草稿和釘版表獨立建立。 核心含錯誤共 18 筆，另 3 筆狀態。

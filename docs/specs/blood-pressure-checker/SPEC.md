@@ -151,6 +151,8 @@
 | `state-cancel-late` | 延遲成功後取消，舊回傳不能復活，重設回預設值。 |
 | `state-replace-late` | 新工作失敗後收到上一份工作的成功，保留目前錯誤。 |
 
+lateResult、olderLateResult 為假 Worker 的注入值，非額外輸入欄。依固定 draft 135/75（stage1）及 olderDraft 118/76（normal）分別用 §5 表逐字組成成功回覆，含兩語提醒與聲明，不呼叫產品產生預期。
+
 狀態測例使用可控制完成時間的假 Worker。state-dirty-error 先 run initial，再 edit 成 edit 並重新執行。state-cancel-late 先 run draft、在回傳前取消、注入舊世代 lateResult，最後重設。state-replace-late 先掛起 olderDraft，再以 newerDraft 啟動新工作，先令新工作出錯，再注入舊世代 olderLateResult。每個 expected checkpoint 分別檢查畫面與下載。
 
 另測合法上限、剛好超限、錯型別、額外欄、單獨 surrogate、惡意字串、快速改值及晚到訊息。驗證 SBP=40、300、301、DBP=20、200、201、DBP=SBP（合法）、DBP=SBP+1（跨欄錯誤）、空字串 EMPTY、非數字 INTEGER_FORMAT。所有已接受的結果皆與釘版表一致；危象邊界 180/120 與 181/120、180/121 皆有區分。
