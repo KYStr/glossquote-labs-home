@@ -35,7 +35,7 @@ async function listFiles(dir) {
 
 const srcFiles = await listFiles(join(root, 'public'));
 for (const file of srcFiles) {
-  const rel = relative(join(root, 'public'), file);
+  const rel = relative(join(root, 'public'), file).replaceAll("\\", "/");
   const gen = join(distDir, rel);
   try {
     const a = createHash('sha256').update(await readFile(file)).digest('hex');
