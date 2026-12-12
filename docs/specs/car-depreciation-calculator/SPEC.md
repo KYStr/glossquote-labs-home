@@ -119,6 +119,7 @@ MVP 必做：三種折舊模型（定率遞減 `declining`、直線法 `straight
 | `floor-hit-declining` | 高費率中途碰到殘值下限、floored 標記與達下限後折舊歸零 |
 | `rounding-chain-pinned` | 小額連續捨入：捨入鏈結果 12，閉合式會給 11，釘版取鏈 |
 | `years-zero` | 年數 0：空逐年表、估值＝購入價 |
+| `table-half-used` | 費率列多於年數時仍驗證全部列，只使用年限內的費率 |
 | `table-repeat-last` | 費率行數少於年數，最後一行費率重複套用 |
 | `straight-floor-before-life` | 直線法在攤提期滿當年恰達下限、之後兩年停留下限 |
 | `rate-zero` | 費率 0：估值不變、折舊 0 |
