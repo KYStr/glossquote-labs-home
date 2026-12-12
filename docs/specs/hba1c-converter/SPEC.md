@@ -48,7 +48,7 @@
 
 ## inputsOutputs
 
-核心 `run(input)` 為同步純資料轉換。參數含下列確切欄位的普通物件，只讀 own data。未知、缺欄、錯型別、accessor 皆 SCHEMA，field,row=null。JSON fixture 即介面。textarea 以 DOM 的 LF 值為準。明示檔案欄才處理原始 bytes。
+核心 `run(input)` 為同步純資料轉換。參數含下列確切欄位的普通物件，只讀 own data。先拒絕非普通物件、未知欄位或 accessor，SCHEMA、field,row=null。再優先依第 1 步檢查 unit（含缺欄與錯型別），SCHEMA、field=unit、row=null。其餘缺欄或錯型別為 SCHEMA、field,row=null。JSON fixture 即介面。textarea 以 DOM 的 LF 值為準。明示檔案欄才處理原始 bytes。
 
 - `input` 為 `{value, unit}`。`value` 為 ASCII 十進小數字串：1–3 位整數位、可選小數點加 1–2 位小數，不含空白／符號／千分位逗號／指數，raw 最多 8 單元。`unit` 為四枚舉之一：`a1c-percent`、`ifcc`、`eag-mgdl`、`eag-mmoll`。
 - 預設 `{"value":"7","unit":"a1c-percent"}`。
@@ -127,7 +127,7 @@ canonical 量為未捨入的 A1c%（NGSP/DCCT）。所有輸出皆由 canonical 
 
 ## tests
 
-驗收輸入見 [fixtures.json](fixtures.json)。11 個字面核心案例、3 個錯誤案例與 3 個 controller 案例。對每個 expected 深度比對，下載用獨立序列化驗 bytes 和 SHA-256。不得用產品程式產生 expected。
+驗收輸入見 [fixtures.json](fixtures.json)。11 個字面核心案例、5 個錯誤案例與 3 個 controller 案例。對每個 expected 深度比對，下載用獨立序列化驗 bytes 和 SHA-256。不得用產品程式產生 expected。
 
 | 案例 ID | 驗證行為 |
 | --- | --- |
@@ -145,6 +145,8 @@ canonical 量為未捨入的 A1c%（NGSP/DCCT）。所有輸出皆由 canonical 
 | `value-comma` | 逗號小數 NUMBER_FORMAT |
 | `unit-invalid` | 非法單位 SCHEMA |
 | `between-cutoffs` | 6.45 未捨入分級，介於 5.7 與 6.5 之間 |
+| `unit-missing` | 缺少單位 SCHEMA、field=unit |
+| `unit-number` | 單位為數字 SCHEMA、field=unit |
 | `state-dirty-error` | 先產出真結果，再改為無效輸入，舊結果及所有下載立即失效。 |
 | `state-cancel-late` | 延遲成功後取消，舊回傳不能復活，重設回預設值。 |
 | `state-replace-late` | 新工作失敗後收到上一份工作的成功，保留目前錯誤。 |

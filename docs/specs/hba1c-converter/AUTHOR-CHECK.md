@@ -48,3 +48,5 @@
 
 ## 主統籌修訂紀錄（原自查保留）
 Define continuous unrounded bands and retain published conversion coefficients。新增 between-cutoffs，6.45 未捨入分級，介於 5.7 與 6.5 之間。現有 14 筆核心（含錯誤）及 3 筆狀態。固定首頁基線。原自查雜湊不適用新版，產品與醫療來源未驗，待獨審。
+
+複核修訂以本段為準。6.45 以未捨入區間判定。缺 unit 或 unit 非字串均回 SCHEMA、field=unit。 核心含錯誤共 16 筆，另 3 筆狀態。
