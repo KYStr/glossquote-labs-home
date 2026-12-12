@@ -1,0 +1,629 @@
+{
+  "schemaVersion": 1,
+  "specId": "spec-dividend-yield-calculator-20261130",
+  "slug": "dividend-yield-calculator",
+  "productChecks": "NOT_RUN",
+  "cases": [
+    {
+      "id": "basic-cash",
+      "kind": "core",
+      "purpose": "基本現金殖利率與配發率，選填欄預設",
+      "input": {
+        "pricePerShare": "50",
+        "cashDividendPerShare": "2.5",
+        "stockDividendPerShare": "",
+        "parValuePerShare": "",
+        "eps": "5"
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "pricePerShare": "50",
+          "cashDividendPerShare": "2.5",
+          "stockDividendPerShare": "0",
+          "parValuePerShare": "10",
+          "eps": "5",
+          "cashYieldPercent": "5.00",
+          "stockYieldPercent": "0.00",
+          "totalYieldPercent": "5.00",
+          "stockSharesPerShare": "0.0000",
+          "stockSharesPer1000Shares": "0.00",
+          "cashPayoutPercent": "50.00",
+          "totalPayoutPercent": "50.00",
+          "payoutStatus": "OK",
+          "disclaimerZh": "本工具僅依輸入數字計算殖利率與配發率，不構成投資建議、證券推薦或收益保證；股利可能調整或取消，投資前請查閱公司公告與公開資訊觀測站資料。",
+          "disclaimerEn": "This tool only calculates yields and payout ratios from the numbers you enter. It is not investment advice, a securities recommendation, or a guarantee of returns; dividends may be changed or cancelled, so check company announcements and Market Observation Post System filings before investing."
+        }
+      }
+    },
+    {
+      "id": "stock-only",
+      "kind": "core",
+      "purpose": "僅股票股利，配股股數與 EPS 未填",
+      "input": {
+        "pricePerShare": "100",
+        "cashDividendPerShare": "0",
+        "stockDividendPerShare": "1",
+        "parValuePerShare": "",
+        "eps": ""
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "pricePerShare": "100",
+          "cashDividendPerShare": "0",
+          "stockDividendPerShare": "1",
+          "parValuePerShare": "10",
+          "eps": null,
+          "cashYieldPercent": "0.00",
+          "stockYieldPercent": "10.00",
+          "totalYieldPercent": "10.00",
+          "stockSharesPerShare": "0.1000",
+          "stockSharesPer1000Shares": "100.00",
+          "cashPayoutPercent": null,
+          "totalPayoutPercent": null,
+          "payoutStatus": "EPS_OMITTED",
+          "disclaimerZh": "本工具僅依輸入數字計算殖利率與配發率，不構成投資建議、證券推薦或收益保證；股利可能調整或取消，投資前請查閱公司公告與公開資訊觀測站資料。",
+          "disclaimerEn": "This tool only calculates yields and payout ratios from the numbers you enter. It is not investment advice, a securities recommendation, or a guarantee of returns; dividends may be changed or cancelled, so check company announcements and Market Observation Post System filings before investing."
+        }
+      }
+    },
+    {
+      "id": "combined",
+      "kind": "core",
+      "purpose": "現金加股票合計殖利率與合計配發率",
+      "input": {
+        "pricePerShare": "80",
+        "cashDividendPerShare": "4",
+        "stockDividendPerShare": "0.5",
+        "parValuePerShare": "",
+        "eps": "8"
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "pricePerShare": "80",
+          "cashDividendPerShare": "4",
+          "stockDividendPerShare": "0.5",
+          "parValuePerShare": "10",
+          "eps": "8",
+          "cashYieldPercent": "5.00",
+          "stockYieldPercent": "5.00",
+          "totalYieldPercent": "10.00",
+          "stockSharesPerShare": "0.0500",
+          "stockSharesPer1000Shares": "50.00",
+          "cashPayoutPercent": "50.00",
+          "totalPayoutPercent": "56.25",
+          "payoutStatus": "OK",
+          "disclaimerZh": "本工具僅依輸入數字計算殖利率與配發率，不構成投資建議、證券推薦或收益保證；股利可能調整或取消，投資前請查閱公司公告與公開資訊觀測站資料。",
+          "disclaimerEn": "This tool only calculates yields and payout ratios from the numbers you enter. It is not investment advice, a securities recommendation, or a guarantee of returns; dividends may be changed or cancelled, so check company announcements and Market Observation Post System filings before investing."
+        }
+      }
+    },
+    {
+      "id": "half-up-boundary",
+      "kind": "core",
+      "purpose": "3.125% half-up 進位為 3.13",
+      "input": {
+        "pricePerShare": "32",
+        "cashDividendPerShare": "1",
+        "stockDividendPerShare": "",
+        "parValuePerShare": "",
+        "eps": ""
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "pricePerShare": "32",
+          "cashDividendPerShare": "1",
+          "stockDividendPerShare": "0",
+          "parValuePerShare": "10",
+          "eps": null,
+          "cashYieldPercent": "3.13",
+          "stockYieldPercent": "0.00",
+          "totalYieldPercent": "3.13",
+          "stockSharesPerShare": "0.0000",
+          "stockSharesPer1000Shares": "0.00",
+          "cashPayoutPercent": null,
+          "totalPayoutPercent": null,
+          "payoutStatus": "EPS_OMITTED",
+          "disclaimerZh": "本工具僅依輸入數字計算殖利率與配發率，不構成投資建議、證券推薦或收益保證；股利可能調整或取消，投資前請查閱公司公告與公開資訊觀測站資料。",
+          "disclaimerEn": "This tool only calculates yields and payout ratios from the numbers you enter. It is not investment advice, a securities recommendation, or a guarantee of returns; dividends may be changed or cancelled, so check company announcements and Market Observation Post System filings before investing."
+        }
+      }
+    },
+    {
+      "id": "flexible-par",
+      "kind": "core",
+      "purpose": "彈性面額 1 元的配股換算",
+      "input": {
+        "pricePerShare": "20",
+        "cashDividendPerShare": "0.5",
+        "stockDividendPerShare": "0.1",
+        "parValuePerShare": "1",
+        "eps": "2"
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "pricePerShare": "20",
+          "cashDividendPerShare": "0.5",
+          "stockDividendPerShare": "0.1",
+          "parValuePerShare": "1",
+          "eps": "2",
+          "cashYieldPercent": "2.50",
+          "stockYieldPercent": "10.00",
+          "totalYieldPercent": "12.50",
+          "stockSharesPerShare": "0.1000",
+          "stockSharesPer1000Shares": "100.00",
+          "cashPayoutPercent": "25.00",
+          "totalPayoutPercent": "30.00",
+          "payoutStatus": "OK",
+          "disclaimerZh": "本工具僅依輸入數字計算殖利率與配發率，不構成投資建議、證券推薦或收益保證；股利可能調整或取消，投資前請查閱公司公告與公開資訊觀測站資料。",
+          "disclaimerEn": "This tool only calculates yields and payout ratios from the numbers you enter. It is not investment advice, a securities recommendation, or a guarantee of returns; dividends may be changed or cancelled, so check company announcements and Market Observation Post System filings before investing."
+        }
+      }
+    },
+    {
+      "id": "payout-over-100",
+      "kind": "core",
+      "purpose": "配發率超過 100 不截斷",
+      "input": {
+        "pricePerShare": "60",
+        "cashDividendPerShare": "6",
+        "stockDividendPerShare": "",
+        "parValuePerShare": "",
+        "eps": "5"
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "pricePerShare": "60",
+          "cashDividendPerShare": "6",
+          "stockDividendPerShare": "0",
+          "parValuePerShare": "10",
+          "eps": "5",
+          "cashYieldPercent": "10.00",
+          "stockYieldPercent": "0.00",
+          "totalYieldPercent": "10.00",
+          "stockSharesPerShare": "0.0000",
+          "stockSharesPer1000Shares": "0.00",
+          "cashPayoutPercent": "120.00",
+          "totalPayoutPercent": "120.00",
+          "payoutStatus": "OK",
+          "disclaimerZh": "本工具僅依輸入數字計算殖利率與配發率，不構成投資建議、證券推薦或收益保證；股利可能調整或取消，投資前請查閱公司公告與公開資訊觀測站資料。",
+          "disclaimerEn": "This tool only calculates yields and payout ratios from the numbers you enter. It is not investment advice, a securities recommendation, or a guarantee of returns; dividends may be changed or cancelled, so check company announcements and Market Observation Post System filings before investing."
+        }
+      }
+    },
+    {
+      "id": "eps-not-positive",
+      "kind": "core",
+      "purpose": "EPS 為負時配發率為 null",
+      "input": {
+        "pricePerShare": "10",
+        "cashDividendPerShare": "1",
+        "stockDividendPerShare": "0.5",
+        "parValuePerShare": "",
+        "eps": "-2"
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "pricePerShare": "10",
+          "cashDividendPerShare": "1",
+          "stockDividendPerShare": "0.5",
+          "parValuePerShare": "10",
+          "eps": "-2",
+          "cashYieldPercent": "10.00",
+          "stockYieldPercent": "5.00",
+          "totalYieldPercent": "15.00",
+          "stockSharesPerShare": "0.0500",
+          "stockSharesPer1000Shares": "50.00",
+          "cashPayoutPercent": null,
+          "totalPayoutPercent": null,
+          "payoutStatus": "EPS_NOT_POSITIVE",
+          "disclaimerZh": "本工具僅依輸入數字計算殖利率與配發率，不構成投資建議、證券推薦或收益保證；股利可能調整或取消，投資前請查閱公司公告與公開資訊觀測站資料。",
+          "disclaimerEn": "This tool only calculates yields and payout ratios from the numbers you enter. It is not investment advice, a securities recommendation, or a guarantee of returns; dividends may be changed or cancelled, so check company announcements and Market Observation Post System filings before investing."
+        }
+      }
+    },
+    {
+      "id": "zero-dividends",
+      "kind": "core",
+      "purpose": "零股利全零輸出",
+      "input": {
+        "pricePerShare": "10",
+        "cashDividendPerShare": "0",
+        "stockDividendPerShare": "0",
+        "parValuePerShare": "",
+        "eps": "3"
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "pricePerShare": "10",
+          "cashDividendPerShare": "0",
+          "stockDividendPerShare": "0",
+          "parValuePerShare": "10",
+          "eps": "3",
+          "cashYieldPercent": "0.00",
+          "stockYieldPercent": "0.00",
+          "totalYieldPercent": "0.00",
+          "stockSharesPerShare": "0.0000",
+          "stockSharesPer1000Shares": "0.00",
+          "cashPayoutPercent": "0.00",
+          "totalPayoutPercent": "0.00",
+          "payoutStatus": "OK",
+          "disclaimerZh": "本工具僅依輸入數字計算殖利率與配發率，不構成投資建議、證券推薦或收益保證；股利可能調整或取消，投資前請查閱公司公告與公開資訊觀測站資料。",
+          "disclaimerEn": "This tool only calculates yields and payout ratios from the numbers you enter. It is not investment advice, a securities recommendation, or a guarantee of returns; dividends may be changed or cancelled, so check company announcements and Market Observation Post System filings before investing."
+        }
+      }
+    },
+    {
+      "id": "total-unrounded",
+      "kind": "core",
+      "purpose": "合計由未捨入值計算，與分項捨入和差 0.01",
+      "input": {
+        "pricePerShare": "10000",
+        "cashDividendPerShare": "100.49",
+        "stockDividendPerShare": "10.049",
+        "parValuePerShare": "1000",
+        "eps": ""
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "pricePerShare": "10000",
+          "cashDividendPerShare": "100.49",
+          "stockDividendPerShare": "10.049",
+          "parValuePerShare": "1000",
+          "eps": null,
+          "cashYieldPercent": "1.00",
+          "stockYieldPercent": "1.00",
+          "totalYieldPercent": "2.01",
+          "stockSharesPerShare": "0.0100",
+          "stockSharesPer1000Shares": "10.05",
+          "cashPayoutPercent": null,
+          "totalPayoutPercent": null,
+          "payoutStatus": "EPS_OMITTED",
+          "disclaimerZh": "本工具僅依輸入數字計算殖利率與配發率，不構成投資建議、證券推薦或收益保證；股利可能調整或取消，投資前請查閱公司公告與公開資訊觀測站資料。",
+          "disclaimerEn": "This tool only calculates yields and payout ratios from the numbers you enter. It is not investment advice, a securities recommendation, or a guarantee of returns; dividends may be changed or cancelled, so check company announcements and Market Observation Post System filings before investing."
+        }
+      }
+    },
+    {
+      "id": "small-values",
+      "kind": "core",
+      "purpose": "小數值與小股價",
+      "input": {
+        "pricePerShare": "0.5",
+        "cashDividendPerShare": "0.05",
+        "stockDividendPerShare": "0.01",
+        "parValuePerShare": "",
+        "eps": "0.2"
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "pricePerShare": "0.5",
+          "cashDividendPerShare": "0.05",
+          "stockDividendPerShare": "0.01",
+          "parValuePerShare": "10",
+          "eps": "0.2",
+          "cashYieldPercent": "10.00",
+          "stockYieldPercent": "0.10",
+          "totalYieldPercent": "10.10",
+          "stockSharesPerShare": "0.0010",
+          "stockSharesPer1000Shares": "1.00",
+          "cashPayoutPercent": "25.00",
+          "totalPayoutPercent": "30.00",
+          "payoutStatus": "OK",
+          "disclaimerZh": "本工具僅依輸入數字計算殖利率與配發率，不構成投資建議、證券推薦或收益保證；股利可能調整或取消，投資前請查閱公司公告與公開資訊觀測站資料。",
+          "disclaimerEn": "This tool only calculates yields and payout ratios from the numbers you enter. It is not investment advice, a securities recommendation, or a guarantee of returns; dividends may be changed or cancelled, so check company announcements and Market Observation Post System filings before investing."
+        }
+      }
+    },
+    {
+      "id": "price-zero",
+      "kind": "core",
+      "purpose": "股價 0 為 RANGE",
+      "input": {
+        "pricePerShare": "0",
+        "cashDividendPerShare": "1",
+        "stockDividendPerShare": "",
+        "parValuePerShare": "",
+        "eps": ""
+      },
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "RANGE",
+          "field": "pricePerShare",
+          "row": null
+        }
+      }
+    },
+    {
+      "id": "price-empty",
+      "kind": "core",
+      "purpose": "股價空為 EMPTY",
+      "input": {
+        "pricePerShare": "",
+        "cashDividendPerShare": "1",
+        "stockDividendPerShare": "",
+        "parValuePerShare": "",
+        "eps": ""
+      },
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "EMPTY",
+          "field": "pricePerShare",
+          "row": null
+        }
+      }
+    },
+    {
+      "id": "cash-negative",
+      "kind": "core",
+      "purpose": "現金股利負號為 DECIMAL_FORMAT",
+      "input": {
+        "pricePerShare": "50",
+        "cashDividendPerShare": "-1",
+        "stockDividendPerShare": "",
+        "parValuePerShare": "",
+        "eps": ""
+      },
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "DECIMAL_FORMAT",
+          "field": "cashDividendPerShare",
+          "row": null
+        }
+      }
+    },
+    {
+      "id": "stock-too-precise",
+      "kind": "core",
+      "purpose": "股票股利 5 位小數為 DECIMAL_FORMAT",
+      "input": {
+        "pricePerShare": "50",
+        "cashDividendPerShare": "1",
+        "stockDividendPerShare": "1.23456",
+        "parValuePerShare": "",
+        "eps": ""
+      },
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "DECIMAL_FORMAT",
+          "field": "stockDividendPerShare",
+          "row": null
+        }
+      }
+    },
+    {
+      "id": "par-zero",
+      "kind": "core",
+      "purpose": "面額 0 為 RANGE",
+      "input": {
+        "pricePerShare": "50",
+        "cashDividendPerShare": "1",
+        "stockDividendPerShare": "",
+        "parValuePerShare": "0",
+        "eps": ""
+      },
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "RANGE",
+          "field": "parValuePerShare",
+          "row": null
+        }
+      }
+    },
+    {
+      "id": "eps-format",
+      "kind": "core",
+      "purpose": "EPS 非數字為 DECIMAL_FORMAT",
+      "input": {
+        "pricePerShare": "50",
+        "cashDividendPerShare": "1",
+        "stockDividendPerShare": "",
+        "parValuePerShare": "",
+        "eps": "abc"
+      },
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "DECIMAL_FORMAT",
+          "field": "eps",
+          "row": null
+        }
+      }
+    },
+    {
+      "id": "input-limit",
+      "kind": "core",
+      "purpose": "17 字元欄位先 INPUT_LIMIT",
+      "input": {
+        "pricePerShare": "12345678901234567",
+        "cashDividendPerShare": "1",
+        "stockDividendPerShare": "",
+        "parValuePerShare": "",
+        "eps": ""
+      },
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "INPUT_LIMIT",
+          "field": "pricePerShare",
+          "row": null
+        }
+      }
+    },
+    {
+      "id": "state-dirty-error",
+      "kind": "controller",
+      "purpose": "先產出真結果，再改為無效輸入，舊結果及所有下載立即失效。",
+      "input": {
+        "initial": {
+          "pricePerShare": "50",
+          "cashDividendPerShare": "2.5",
+          "stockDividendPerShare": "",
+          "parValuePerShare": "",
+          "eps": "5"
+        },
+        "edit": {
+          "pricePerShare": "0",
+          "cashDividendPerShare": "1",
+          "stockDividendPerShare": "",
+          "parValuePerShare": "",
+          "eps": ""
+        }
+      },
+      "expected": {
+        "afterRun": {
+          "state": "success",
+          "reportAvailable": true
+        },
+        "afterEdit": {
+          "state": "dirty",
+          "reportAvailable": false
+        },
+        "afterRerun": {
+          "state": "error",
+          "reportAvailable": false,
+          "error": {
+            "code": "RANGE",
+            "field": "pricePerShare",
+            "row": null
+          }
+        }
+      }
+    },
+    {
+      "id": "state-cancel-late",
+      "kind": "controller",
+      "purpose": "延遲成功後取消，舊回傳不能復活，重設回預設值。",
+      "input": {
+        "draft": {
+          "pricePerShare": "50",
+          "cashDividendPerShare": "2.5",
+          "stockDividendPerShare": "",
+          "parValuePerShare": "",
+          "eps": "5"
+        },
+        "lateResult": {
+          "pricePerShare": "50",
+          "cashDividendPerShare": "2.5",
+          "stockDividendPerShare": "0",
+          "parValuePerShare": "10",
+          "eps": "5",
+          "cashYieldPercent": "5.00",
+          "stockYieldPercent": "0.00",
+          "totalYieldPercent": "5.00",
+          "stockSharesPerShare": "0.0000",
+          "stockSharesPer1000Shares": "0.00",
+          "cashPayoutPercent": "50.00",
+          "totalPayoutPercent": "50.00",
+          "payoutStatus": "OK",
+          "disclaimerZh": "本工具僅依輸入數字計算殖利率與配發率，不構成投資建議、證券推薦或收益保證；股利可能調整或取消，投資前請查閱公司公告與公開資訊觀測站資料。",
+          "disclaimerEn": "This tool only calculates yields and payout ratios from the numbers you enter. It is not investment advice, a securities recommendation, or a guarantee of returns; dividends may be changed or cancelled, so check company announcements and Market Observation Post System filings before investing."
+        }
+      },
+      "expected": {
+        "whilePending": {
+          "state": "busy",
+          "reportAvailable": false
+        },
+        "afterCancel": {
+          "state": "cancelled",
+          "reportAvailable": false,
+          "draft": {
+            "pricePerShare": "50",
+            "cashDividendPerShare": "2.5",
+            "stockDividendPerShare": "",
+            "parValuePerShare": "",
+            "eps": "5"
+          }
+        },
+        "afterLateResult": {
+          "state": "cancelled",
+          "reportAvailable": false
+        },
+        "afterReset": {
+          "state": "empty",
+          "reportAvailable": false,
+          "draft": {
+            "pricePerShare": "",
+            "cashDividendPerShare": "",
+            "stockDividendPerShare": "",
+            "parValuePerShare": "10",
+            "eps": ""
+          }
+        }
+      }
+    },
+    {
+      "id": "state-replace-late",
+      "kind": "controller",
+      "purpose": "新工作失敗後收到上一份工作的成功，保留目前錯誤。",
+      "input": {
+        "olderDraft": {
+          "pricePerShare": "50",
+          "cashDividendPerShare": "2.5",
+          "stockDividendPerShare": "",
+          "parValuePerShare": "",
+          "eps": "5"
+        },
+        "newerDraft": {
+          "pricePerShare": "0",
+          "cashDividendPerShare": "1",
+          "stockDividendPerShare": "",
+          "parValuePerShare": "",
+          "eps": ""
+        },
+        "olderLateResult": {
+          "pricePerShare": "50",
+          "cashDividendPerShare": "2.5",
+          "stockDividendPerShare": "0",
+          "parValuePerShare": "10",
+          "eps": "5",
+          "cashYieldPercent": "5.00",
+          "stockYieldPercent": "0.00",
+          "totalYieldPercent": "5.00",
+          "stockSharesPerShare": "0.0000",
+          "stockSharesPer1000Shares": "0.00",
+          "cashPayoutPercent": "50.00",
+          "totalPayoutPercent": "50.00",
+          "payoutStatus": "OK",
+          "disclaimerZh": "本工具僅依輸入數字計算殖利率與配發率，不構成投資建議、證券推薦或收益保證；股利可能調整或取消，投資前請查閱公司公告與公開資訊觀測站資料。",
+          "disclaimerEn": "This tool only calculates yields and payout ratios from the numbers you enter. It is not investment advice, a securities recommendation, or a guarantee of returns; dividends may be changed or cancelled, so check company announcements and Market Observation Post System filings before investing."
+        }
+      },
+      "expected": {
+        "afterNewerResult": {
+          "state": "error",
+          "reportAvailable": false,
+          "error": {
+            "code": "RANGE",
+            "field": "pricePerShare",
+            "row": null
+          }
+        },
+        "afterOlderLateResult": {
+          "state": "error",
+          "reportAvailable": false,
+          "error": {
+            "code": "RANGE",
+            "field": "pricePerShare",
+            "row": null
+          }
+        }
+      }
+    }
+  ]
+}
