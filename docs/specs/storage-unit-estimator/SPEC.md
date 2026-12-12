@@ -58,8 +58,8 @@
 先容量、再 surrogate、再該欄文法，跨欄和逐列順序依下文。未另外指明時容量 INPUT_LIMIT、缺內容 EMPTY、超列 ROW_LIMIT、不成對 surrogate UNICODE、非法枚舉 ENUM。整份失敗回 `{ok:false,error:{code,field,row}}`，field 為欄位名或 null，row 為明示 1-based 來源列／操作序號或 null。成功僅為 `{ok:true,result}`。資源或 Worker 失敗用固定 INTERNAL/WORKER_ERROR，不回傳堆疊。
 
 1. 驗證列數，再依列順逐列驗證，列內依 itemId、quantity、lengthCm、widthCm、heightCm 順序。raw 超限 INPUT_LIMIT、文法 INTEGER_FORMAT、範圍 RANGE、枚舉 ENUM，field 即上述欄名，row 為該列 1-based 列號。
-2. 逐列體積 unitVolumeM3：釘版品項取體積表字面值（2 位小數 m³）；自訂列 unitVolumeM3 = lengthCm × widthCm × heightCm / 1,000,000 m³，再 half-up 到 2 位小數。列體積 rowVolumeM3 = unitVolumeM3 × quantity。
-3. 總體積 totalM3 = 各列 rowVolumeM3 之和（以 0.01 m³ 為單位的整數精確加總，無浮點）。
+2. 逐列體積 unitVolumeM3：釘版品項取體積表字面值（2 位小數 m³）；自訂列 unitVolumeM3 = lengthCm × widthCm × heightCm / 1,000,000 m³，保留精確值。列體積 rowVolumeM3 = unitVolumeM3 × quantity。
+3. 總體積 totalM3 = 各列 rowVolumeM3 之和（以 1 cm³ 為單位的整數精確加總，無浮點）。
 4. 預留 allowanceM3 = totalM3 × 25%，需要體積 requiredM3 = totalM3 × 1.25（精確有理數；顯示時才 half-up 到 2 位小數）。
 5. 推薦單位：取單位尺寸表（見 implementation）中容量 capacityM3 最小且 ≥ 未捨入 requiredM3 者；比較用未捨入的 requiredM3 對 2 位小數的釘版容量字面值。無一檔符合時推薦最大檔 10×30，fits=false。
 6. 間數 unitsNeeded：fits 時為 1；超量時為 ceil(requiredM3 / 最大檔容量)，以精確有理數計。
@@ -114,7 +114,7 @@
   換算以 1 ft＝0.3048 m（精確）、高 8 ft＝2.4384 m 計：地板面積＝長×寬，容量＝地板面積×高；坪＝m² × 121/400（1 坪＝400/121 m²）；全部 half-up 到 2 位小數。不含 5×15 等中間尺寸：六檔已覆蓋常見需求，維持單一確定推薦。
 
 - 25% 預留：走道與堆疊空隙的固定經驗係數（requiredM3＝totalM3 × 1.25），不是實測裝載效率；SPEC 明示為固定規則，實際可堆疊程度依物品形狀而異。
-- 數值運算：最終體積計算不得用二進位浮點直接乘除；以 0.01 m³ 為單位的整數（BigInt）或等價有理數運算。顯示捨入一律 half-up（0.5 向上），僅在顯示時捨入；單位推薦比較以未捨入的 requiredM3 為準。
+- 數值運算：最終體積計算不得用二進位浮點直接乘除；以 1 cm³ 為單位的整數（BigInt）或等價有理數運算。顯示捨入一律 half-up（0.5 向上），僅在顯示時捨入；單位推薦比較以未捨入的 requiredM3 為準。
 - 工作開始先使舊結果失效並遞增世代號。Node 建置時從固定 source bytes 嵌入純核心及固定訊息處理器，頁面載入後從該固定字串建立 module Worker Blob URL。禁止使用者內容參與程式、eval、new Function 或動態 import。測試 import 同一份核心。
 - Worker 每次只收目前快照及世代號。取消、換來源、重設、替換或 pagehide 時 terminate 並釋放結果及 URL。只收目前世代且 busy 的結果。成功後也停止 Worker。bfcache 回來重設。不能取消的 File.arrayBuffer 晚到也丟棄。明確點下載才建 Blob URL，30 秒內撤銷，結果失效即提早撤銷。
 - 表格與預覽用 textContent/value。輸入不當標記、style、selector、href、src 或檔名。禁 fetch、XHR、WebSocket、beacon、analytics、遠端字型、上傳、帳號、剪貼簿、持久 storage、service worker。工作內容不進 URL、history、console、日誌或執行證據。離頁丟棄引用，無安全抹除承諾。
@@ -138,7 +138,7 @@
 
 ## tests
 
-驗收輸入見 [fixtures.json](fixtures.json)。13 個字面核心案例（含 5 個錯誤案例）與 3 個 controller 案例。對每個 expected 深度比對，下載用獨立序列化驗 bytes 和 SHA-256。不得用產品程式產生 expected。
+驗收輸入見 [fixtures.json](fixtures.json)。14 個字面核心案例（含 5 個錯誤案例）與 3 個 controller 案例。對每個 expected 深度比對，下載用獨立序列化驗 bytes 和 SHA-256。不得用產品程式產生 expected。
 
 | 案例 ID | 驗證行為 |
 | --- | --- |
@@ -146,7 +146,7 @@
 | `one-bedroom` | 一房清單 8.57 m³ 需 10.71 m³，推薦 5×10，佔用率 94.5% |
 | `just-under-5x5` | 需要體積 5.65 m³ 恰在 5×5 容量 5.66 之下，佔用率 99.8% |
 | `just-over-5x5` | 多一隻小箱，需要體積 5.73 m³ 超出 5×5，升檔 5×10 |
-| `custom-item` | 自訂 120×60×80 cm＝0.58 m³ 計入總體積 |
+| `custom-item` | 自訂 120×60×80 cm 以 0.576 m³ 累加，單件顯示 0.58 |
 | `two-bedroom` | 兩房清單 14.13 m³ 需 17.66 m³，推薦 10×10 |
 | `overflow-largest` | 需要體積 77.25 m³ 超出最大檔，建議 2 間 10×30，fits=false |
 | `single-box` | 最小輸入 1 隻小箱，0.06 m³ 需 0.08 m³ |
@@ -155,13 +155,14 @@
 | `error-qty-decimal` | 數量小數，INTEGER_FORMAT |
 | `error-too-many-rows` | 31 列，ROW_LIMIT |
 | `error-custom-missing-dims` | 自訂列缺長度，EMPTY |
+| `small-batch` | 99 件各 0.001 m³，精確合計 0.099，需求 0.12375 |
 | `state-dirty-error` | 先產出真結果，再改為無效輸入，舊結果及所有下載立即失效。 |
 | `state-cancel-late` | 延遲成功後取消，舊回傳不能復活，重設回預設值。 |
 | `state-replace-late` | 新工作失敗後收到上一份工作的成功，保留目前錯誤。 |
 
 狀態測例使用可控制完成時間的假 Worker。state-dirty-error 先 run initial，再 edit 成 edit 並重新執行。state-cancel-late 先 run draft、在回傳前取消、注入舊世代 lateResult，最後重設。state-replace-late 先掛起 olderDraft，再以 newerDraft 啟動新工作，先令新工作出錯，再注入舊世代 olderLateResult。每個 expected checkpoint 分別檢查畫面與下載。
 
-另測合法上限、剛好超限、錯型別、額外欄、單獨 surrogate、惡意字串、快速改值及晚到訊息。驗證列數 30／31、數量 1／99／100、自訂尺寸 1／300／301 cm、需要體積恰等於容量與恰高 0.01 m³、重複品項列各自計入。所有已接受的 requiredM3 皆為 totalM3 × 1.25；推薦單位皆為容量 ≥ requiredM3 的最小檔（超量時除外）；unitsNeeded × capacityM3 ≥ requiredM3。
+另測合法上限、剛好超限、錯型別、額外欄、單獨 surrogate、惡意字串、快速改值及晚到訊息。驗證列數 30／31、數量 1／99／100、自訂尺寸 1／300／301 cm、需要體積恰等於容量與恰高 0.01 m³、重複品項列各自計入。以下不變量均用未捨入值驗證，不能反推自顯示字串。所有已接受的 requiredM3 皆為 totalM3 × 1.25；推薦單位皆為容量 ≥ requiredM3 的最小檔（超量時除外）；unitsNeeded × capacityM3 ≥ requiredM3。
 
 候選 gate（均 NOT_RUN）
 
@@ -182,7 +183,7 @@
 
 ## handoff
 
-本份交付文件。固定保存 [SPEC.md](SPEC.md)、[BRIEF.md](BRIEF.md)、[fixtures.json](fixtures.json) 及 [AUTHOR-CHECK.md](AUTHOR-CHECK.md)，registry document 指向實際 GitHub commit。主頁基線以開工時讀回的遠端 `codex/initial-publication` head 為準。開工與送審前重讀遠端規則、registry、基線和既有 owner，檢查新增範圍。
+本份交付文件。固定保存 [SPEC.md](SPEC.md)、[BRIEF.md](BRIEF.md)、[fixtures.json](fixtures.json) 及 [AUTHOR-CHECK.md](AUTHOR-CHECK.md)，registry document 指向實際 GitHub commit。主頁基線 [固定 README](https://github.com/KYStr/glossquote-labs-home/blob/26525d5f6380915ea95dde879dec769442db0d95/README.md)。修訂前候選 `34b2ea5fa6065fe0883e87dae6961f19c80de22f`。開工與送審前重讀遠端規則、registry、基線和既有 owner，檢查新增範圍。
 
 非作者 reviewer 核對同一固定文件候選的八節及字面案例，保存 evidence。八節皆實核才可 mark-spec-ready。產品檢查獨立。缺陷交原作者修訂，重審新 head。
 
