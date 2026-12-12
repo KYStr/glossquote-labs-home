@@ -48,3 +48,5 @@
 
 ## 主統籌修訂（原自查僅限舊版）
 Retain signed multi-day offsets across the date line。新增 west-date-line, east-date-line，共 21 案，待獨審，未驗產品。
+
+再補 active-multiday，共 19 核心及 3 狀態。

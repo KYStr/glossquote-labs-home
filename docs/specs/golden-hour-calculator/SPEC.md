@@ -34,7 +34,7 @@
 - 欄位或說明「緯度、經度（東經為正）/ Latitude and longitude (east is positive)」
 - 欄位或說明「UTC 偏移 / UTC offset」
 - 「計算黃金時刻 / Calculate golden hour」是主要操作。「載入範例 / Load example」填入 [fixtures.json](fixtures.json) 第一個案例，明示範例並等待手動執行。
-- 「日出、太陽正午、日落、日長與四個攝影時段 / Sunrise, solar noon, sunset, day length and the four photography windows」先摘要再列細節。正常狀態列三個時刻、日長、正午仰角，以及上午／傍晚黃金時刻與上午／傍晚藍調時刻各含起訖與時長；不存在的時段顯示原因文字（見 tests 兩語內容），不顯示時刻。時刻落在輸入日期的前一日或次一日時，時刻旁標示「（前一日）/ (previous day)」或「（次一日）/ (next day)」。極晝／極夜狀態只顯示狀態說明，不顯示時刻。成功才顯示「下載報告 / Download report」。文字可手動選取。結果區下方常駐精度說明（見 tests 兩語內容）。
+- 「日出、太陽正午、日落、日長與四個攝影時段 / Sunrise, solar noon, sunset, day length and the four photography windows」先摘要再列細節。正常狀態列三個時刻、日長、正午仰角，以及上午／傍晚黃金時刻與上午／傍晚藍調時刻各含起訖與時長；不存在的時段顯示原因文字（見 tests 兩語內容），不顯示時刻。每個非零日期位移在時刻旁標示帶符號日數，例如「+2 日 / +2 days」或「−1 日 / −1 day」。極晝／極夜狀態只顯示狀態說明，不顯示時刻。成功才顯示「下載報告 / Download report」。文字可手動選取。結果區下方常駐精度說明（見 tests 兩語內容）。
 
 | 狀態 | 操作與結果 |
 | --- | --- |
@@ -121,7 +121,7 @@
 
 ## tests
 
-驗收輸入見 [fixtures.json](fixtures.json)。18 個字面核心案例與 3 個 controller 案例。對每個 expected 深度比對，下載用獨立序列化驗 bytes 和 SHA-256。不得用產品程式產生 expected；fixtures 的時刻值由本文作者依 NOAA 公布式與 PhotoPills 仰角定義以兩份獨立 scratch 實作推導，並以 astral 3.2（獨立 Meeus 算法、同一 PhotoPills 定義）交叉核對（見 AUTHOR-CHECK.md）。
+驗收輸入見 [fixtures.json](fixtures.json)。19 個字面核心案例與 3 個 controller 案例。對每個 expected 深度比對，下載用獨立序列化驗 bytes 和 SHA-256。不得用產品程式產生 expected；fixtures 的時刻值由本文作者依 NOAA 公布式與 PhotoPills 仰角定義以兩份獨立 scratch 實作推導，並以 astral 3.2（獨立 Meeus 算法、同一 PhotoPills 定義）交叉核對（見 AUTHOR-CHECK.md）。
 
 | 案例 ID | 驗證行為 |
 | --- | --- |
@@ -143,6 +143,7 @@
 | `offset-not-quarter-hour` | 偏移 +08:10 非 15 分鐘步階，OFFSET_FORMAT |
 | `west-date-line` | 跨日位移與未捨入日長 |
 | `east-date-line` | 跨日位移與未捨入日長 |
+| `active-multiday` | 四窗皆存在，黃金傍晚跨日 |
 | `state-dirty-error` | 先產出真結果，再改為無效輸入，舊結果及所有下載立即失效。 |
 | `state-cancel-late` | 延遲成功後取消，舊回傳不能復活，重設回預設值。 |
 | `state-replace-late` | 新工作失敗後收到上一份工作的成功，保留目前錯誤。 |
