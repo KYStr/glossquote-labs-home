@@ -46,7 +46,7 @@ MVP：距離 km ＋ 爬升 m（＋選填下降 m 與下降類型）→ Naismith'
 
 ## inputsOutputs
 
-核心 `run(input)` 為同步純資料轉換。參數含下列確切欄位的普通物件，只讀 own data。未知、缺欄、錯型別、accessor 皆 SCHEMA，field,row=null。JSON fixture 即介面。textarea 以 DOM 的 LF 值為準。明示檔案欄才處理原始 bytes。
+核心 `run(input)` 為同步純資料轉換。參數含下列確切欄位的普通物件，只讀 own data。必填 distanceKm、ascentM，選填 descentM、descentType 可各自或同時省略。未知欄、缺必填欄、錯型別、accessor 皆 SCHEMA，field,row=null。JSON fixture 即介面。textarea 以 DOM 的 LF 值為準。明示檔案欄才處理原始 bytes。
 
 - 欄位順序即驗證順序：distanceKm、ascentM、descentM、descentType。raw 每欄最多 16 個 code units，超限 INPUT_LIMIT。
 - distanceKm：必填十進字串，格式 `^\d+(\.\d{1,2})?$`（ASCII 數字、可選一位小數點後 1–2 位；無空白／符號／指數／千分位逗號），否則 DECIMAL_FORMAT；範圍 0.1–200 km（含端點），否則 RANGE。空字串 EMPTY。
@@ -100,7 +100,7 @@ MVP：距離 km ＋ 爬升 m（＋選填下降 m 與下降類型）→ Naismith'
 
 ## tests
 
-驗收輸入見 [fixtures.json](fixtures.json)。16 個字面核心案例與 3 個 controller 案例。對每個 expected 深度比對，下載用獨立序列化驗 bytes 和 SHA-256。不得用產品程式產生 expected。
+驗收輸入見 [fixtures.json](fixtures.json)。18 個字面核心案例與 3 個 controller 案例。對每個 expected 深度比對，下載用獨立序列化驗 bytes 和 SHA-256。不得用產品程式產生 expected。
 
 | 案例 ID | 驗證行為 |
 | --- | --- |
@@ -120,6 +120,8 @@ MVP：距離 km ＋ 爬升 m（＋選填下降 m 與下降類型）→ Naismith'
 | `distance-zero` | 距離 0 低於下限 |
 | `ascent-decimal` | 爬升不接受小數 |
 | `descent-type-unknown` | 下降類型不在枚舉內 |
+| `omit-descent` | 同時省略兩個下降欄，等同 0 與 none |
+| `missing-ascent` | 缺少必填 ascentM |
 | `state-dirty-error` | 先產出真結果，再改為無效輸入，舊結果及所有下載立即失效。 |
 | `state-cancel-late` | 延遲成功後取消，舊回傳不能復活，重設回預設值。 |
 | `state-replace-late` | 新工作失敗後收到上一份工作的成功，保留目前錯誤。 |
@@ -146,7 +148,7 @@ MVP：距離 km ＋ 爬升 m（＋選填下降 m 與下降類型）→ Naismith'
 
 ## handoff
 
-本份交付文件。固定保存 [SPEC.md](SPEC.md)、[BRIEF.md](BRIEF.md)、[fixtures.json](fixtures.json) 及 [AUTHOR-CHECK.md](AUTHOR-CHECK.md)，registry document 指向實際 GitHub commit。主頁基線 [固定 README](https://github.com/KYStr/glossquote-labs-home/blob/c8ca5fd3bdfd3322891e58e42d710cc2ca4fe33a/README.md)。開工與送審前重讀遠端規則、registry、基線和既有 owner，檢查新增範圍。
+本份交付文件。固定保存 [SPEC.md](SPEC.md)、[BRIEF.md](BRIEF.md)、[fixtures.json](fixtures.json) 及 [AUTHOR-CHECK.md](AUTHOR-CHECK.md)，registry document 指向實際 GitHub commit。主頁基線 [固定 README](https://github.com/KYStr/glossquote-labs-home/blob/26525d5f6380915ea95dde879dec769442db0d95/README.md)。原文件參照版本 `c8ca5fd3bdfd3322891e58e42d710cc2ca4fe33a`。開工與送審前重讀遠端規則、registry、基線和既有 owner，檢查新增範圍。
 
 非作者 reviewer 核對同一固定文件候選的八節及字面案例，保存 evidence。八節皆實核才可 mark-spec-ready。產品檢查獨立。缺陷交原作者修訂，重審新 head。
 
