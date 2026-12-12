@@ -37,3 +37,7 @@
 - 欄位順序、驗證順序、錯誤碼（INPUT_LIMIT / EMPTY / INTEGER_FORMAT / DECIMAL_FORMAT / STEP / RANGE / ENUM）、預設值、報告檔名 `party-supply-report.json` 與 canonical JSON 形狀均已在 SPEC 釘版。
 - 雙語：全部 UI 標籤、錯誤與 FAQ 均有 zh-Hant + en 對譯；FAQ 三條已寫進 SPEC tests 節。
 - 產品交驗、Chrome/Edge、正式 HTTPS/SEO、Network/Storage、原生對話及部署皆 NOT_RUN，分數 null。未固定候選或未獨評前不計 ready。
+
+
+## 主統籌修訂（原自查僅限舊版）
+Cover late responses after failure and clarify duration steps。新增 state-replace-late，共 16 案，待獨審，未驗產品。
