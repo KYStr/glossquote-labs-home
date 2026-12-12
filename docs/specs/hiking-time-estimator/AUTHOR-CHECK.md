@@ -39,3 +39,7 @@
 - `totalMinutes` 由精確總時間 half-up 捨入；三個 1 位小數分段值各自捨入，相加未必等於 `totalMinutes`，SPEC 已明示以 `totalMinutes`／`totalDisplay` 為準。
 - `maximum-bounds` 總時間 62:13，`totalDisplay` 的小時數可超過 24，SPEC 已釘版。
 - `gentle-descent-floor-at-zero` 的配速以取下限後的總時間（0）計算，得 0.0，SPEC 已釘版。
+
+
+## 主統籌修訂（原自查僅限舊版）
+Distinguish optional descent from required ascent。新增 omit-descent, missing-ascent，共 21 案，待獨審，未驗產品。
