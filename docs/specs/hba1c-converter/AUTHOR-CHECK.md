@@ -44,3 +44,7 @@
 ## 未驗項
 
 - 產品交驗、Chrome/Edge、正式 HTTPS/SEO、Network/Storage、原生對話及部署皆 NOT_RUN，分數 null。未固定候選或未獨評前不計 ready。
+
+
+## 主統籌修訂紀錄（原自查保留）
+Define continuous unrounded bands and retain published conversion coefficients。新增 between-cutoffs，6.45 未捨入分級，介於 5.7 與 6.5 之間。現有 14 筆核心（含錯誤）及 3 筆狀態。固定首頁基線。原自查雜湊不適用新版，產品與醫療來源未驗，待獨審。

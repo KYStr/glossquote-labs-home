@@ -98,12 +98,12 @@ canonical 量為未捨入的 A1c%（NGSP/DCCT）。所有輸出皆由 canonical 
 | 方向 | 公式 | 來源 |
 | --- | --- | --- |
 | A1c% → eAG mg/dL | eAG = 28.7 × A1c − 46.7 | Nathan et al., ADAG Study, Diabetes Care 2008;31:1473–1478（R²=0.84，n=507）；ADA 採用，見 ADA eAG/A1C Conversion Calculator |
-| A1c% → eAG mmol/L | eAG = 1.5944 × A1c − 2.594 | 同上論文 Table 1 註腳的 mmol/L 迴歸式（即 mg/dL 式 ÷18） |
+| A1c% → eAG mmol/L | eAG = 1.5944 × A1c − 2.594 | 同上論文 Table 1 註腳的 mmol/L 迴歸式（近似 mg/dL 式 ÷18，固定使用表列係數，不以除法替代） |
 | A1c% ↔ IFCC mmol/mol | IFCC = (A1c% − 2.15) × 10.929；A1c% = IFCC ÷ 10.929 + 2.15 | NGSP/IFCC 主方程式（master equation） |
 | eAG mg/dL → A1c% | A1c = (eAG + 46.7) ÷ 28.7 | 上列第一式的代數反函數 |
 | eAG mmol/L → A1c% | A1c = (eAG + 2.594) ÷ 1.5944 | 上列第二式的代數反函數 |
 
-分級帶（ADA Standards of Care 診斷切點）：A1c <5.7% 正常（normal）；5.7–6.4% 糖尿病前期（prediabetes）；≥6.5% 糖尿病範圍（diabetes-range）。ADA 另建議多數非懷孕成人以 A1c <7.0% 為一般目標，個人目標由醫師決定；該目標只出現在 FAQ，不進入結果物件。
+分級帶（ADA Standards of Care 診斷切點）：A1c <5.7% 正常（normal）；5.7% ≤ 未捨入 A1c < 6.5% 糖尿病前期（prediabetes）；≥6.5% 糖尿病範圍（diabetes-range）。ADA 另建議多數非懷孕成人以 A1c <7.0% 為一般目標，個人目標由醫師決定；該目標只出現在 FAQ，不進入結果物件。
 
 捨入：只在顯示時捨入，採十進位 ROUND_HALF_UP（四捨五入，半值往遠離零的方向）。A1c% 2 位小數、IFCC 0 位小數、eAG mg/dL 0 位小數、eAG mmol/L 1 位小數；結果皆為字串以保留尾零。運算必須用十進位精確算術（字串／定點整數），不得以二進位浮點數跑換算路徑；分級、範圍判定一律用未捨入值。
 
@@ -127,7 +127,7 @@ canonical 量為未捨入的 A1c%（NGSP/DCCT）。所有輸出皆由 canonical 
 
 ## tests
 
-驗收輸入見 [fixtures.json](fixtures.json)。10 個字面核心案例、3 個錯誤案例與 3 個 controller 案例。對每個 expected 深度比對，下載用獨立序列化驗 bytes 和 SHA-256。不得用產品程式產生 expected。
+驗收輸入見 [fixtures.json](fixtures.json)。11 個字面核心案例、3 個錯誤案例與 3 個 controller 案例。對每個 expected 深度比對，下載用獨立序列化驗 bytes 和 SHA-256。不得用產品程式產生 expected。
 
 | 案例 ID | 驗證行為 |
 | --- | --- |
@@ -144,6 +144,7 @@ canonical 量為未捨入的 A1c%（NGSP/DCCT）。所有輸出皆由 canonical 
 | `a1c-below-range` | 2.9% 超出範圍 RANGE |
 | `value-comma` | 逗號小數 NUMBER_FORMAT |
 | `unit-invalid` | 非法單位 SCHEMA |
+| `between-cutoffs` | 6.45 未捨入分級，介於 5.7 與 6.5 之間 |
 | `state-dirty-error` | 先產出真結果，再改為無效輸入，舊結果及所有下載立即失效。 |
 | `state-cancel-late` | 延遲成功後取消，舊回傳不能復活，重設回預設值。 |
 | `state-replace-late` | 新工作失敗後收到上一份工作的成功，保留目前錯誤。 |
@@ -172,7 +173,7 @@ canonical 量為未捨入的 A1c%（NGSP/DCCT）。所有輸出皆由 canonical 
 
 ## handoff
 
-本份交付文件。固定保存 [SPEC.md](SPEC.md)、[BRIEF.md](BRIEF.md)、[fixtures.json](fixtures.json) 及 [AUTHOR-CHECK.md](AUTHOR-CHECK.md)，registry document 指向實際 GitHub commit。主頁基線 [固定 README](https://github.com/KYStr/glossquote-labs-home/blob/c8ca5fd/README.md)。開工與送審前重讀遠端規則、registry、基線和既有 owner，檢查新增範圍。
+本份交付文件。固定保存 [SPEC.md](SPEC.md)、[BRIEF.md](BRIEF.md)、[fixtures.json](fixtures.json) 及 [AUTHOR-CHECK.md](AUTHOR-CHECK.md)，registry document 指向實際 GitHub commit。主頁基線 [固定 README](https://github.com/KYStr/glossquote-labs-home/blob/26525d5f6380915ea95dde879dec769442db0d95/README.md)。原工作分支基點 c8ca5fd。開工與送審前重讀遠端規則、registry、基線和既有 owner，檢查新增範圍。
 
 非作者 reviewer 核對同一固定文件候選的八節及字面案例，保存 evidence。八節皆實核才可 mark-spec-ready。產品檢查獨立。缺陷交原作者修訂，重審新 head。
 
