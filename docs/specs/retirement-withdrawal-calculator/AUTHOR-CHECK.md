@@ -45,3 +45,7 @@
 - 錯誤碼與驗證順序（INPUT_LIMIT → EMPTY → UNICODE → DECIMAL_FORMAT → DECIMAL_PLACES → RANGE；mode 先驗、再按欄位順序）與 retry-budget 的既有慣例一致；currentPortfolio 空字串表未提供（非 EMPTY）與 annualSpending "0" 為 RANGE 兩處已在 SPEC 寫明依據，避免 builder 歧義。
 - 幣別標示為僅顯示標籤（NT$／$／¥，預設 NT$），不換算、不進計算；金額皆為 2 位小數字串、機器值不隨 locale 改。
 - fixtures.json 以 `python3 -m json.tool` 驗證為合法 JSON；18 筆案例 id 唯一；core 15 筆、controller 3 筆。
+
+
+## 主統籌修訂（原自查僅限舊版）
+Compare exact portfolio amounts before rounding rates。新增 target-9999, target-10000, target-10001，共 21 案，待獨審，未驗產品。

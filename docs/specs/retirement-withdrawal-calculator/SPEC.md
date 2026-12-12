@@ -65,7 +65,7 @@
 2. 耗盡模式模擬（整數分計價，逐年四捨五入到分，ROUND_HALF_UP；不得用二進位浮點算錢，見 implementation）。設第 1 年提領額 W₁ = annualWithdrawal；第 n 年提領額 Wₙ = ROUND_HALF_UP(W₁ × (1 + i)^(n−1))，其中 i = inflationRatePct / 100，以十進位精確冪計算後再一次四捨五入到分。第 n 年（n 從 1 起）：若期初餘額 B < Wₙ，為部分年——提領 min(B, Wₙ) 即 B 本身，該年報酬為 0.00、期末餘額 0.00，列標 `partial:true`，停止；否則報酬 Rₙ = ROUND_HALF_UP((B − Wₙ) × r)，r = returnRatePct / 100（r 為負時 Rₙ 為負），期末餘額 B′ = B − Wₙ + Rₙ，列標 `partial:false`，續算下一年。若完整一年結束後 B′ 恰為 0.00，視為整年耗盡、停止，不產生零元部分年列。模擬上限 100 年；100 年完整提領後餘額仍 >0，停止並標 `beyond-horizon`。
 3. 耗盡模式特例：annualWithdrawal 為 0 時永不耗盡，不跑模擬、不生年度表。portfolioValue 為 0 且 annualWithdrawal >0 時，第 1 年即為零元部分年（partialYearFraction "0.00"、yearsUntilDepletion "0.00"）。
 4. 耗盡年數 yearsUntilDepletion = fullYears + partialYearFraction，其中 partialYearFraction = ROUND_HALF_UP(部分年期初餘額 ÷ 該年提領額，2 位小數）；整年耗盡時 partialYearFraction 為 "0.00"。yearsUntilDepletion 格式為 2 位小數字串；永不耗盡（`never`）或 100 年內未耗盡（`beyond-horizon`）時為 null。
-5. 4% 法則模式：targetPortfolio = annualSpending × 25（精確到分）；未提供 currentPortfolio 時 impliedWithdrawalRatePct、shortfall、meetsRule 皆為 null；提供時 impliedWithdrawalRatePct = ROUND_HALF_UP(annualSpending ÷ currentPortfolio × 100，2 位小數），shortfall = targetPortfolio − currentPortfolio（帶符號 2 位小數字串，負值表示超出目標），meetsRule = impliedWithdrawalRatePct ≤ "4.00"。currentPortfolio 為 0 屬 RANGE（第 1 步範圍），故此處除數恆 >0。
+5. 4% 法則模式：targetPortfolio = annualSpending × 25（精確到分）；未提供 currentPortfolio 時 impliedWithdrawalRatePct、shortfall、meetsRule 皆為 null；提供時 impliedWithdrawalRatePct = ROUND_HALF_UP(annualSpending ÷ currentPortfolio × 100，2 位小數），shortfall = targetPortfolio − currentPortfolio（帶符號 2 位小數字串，負值表示超出目標），meetsRule = currentPortfolio ≥ 25 × annualSpending（用整數分直接比較，禁止用已捨入的顯示率判定）。currentPortfolio 為 0 屬 RANGE（第 1 步範圍），故此處除數恆 >0。
 6. 結果形狀（依模式，鍵集合精確如下，不含另一模式的鍵）：
    - 耗盡模式 `{mode:"depletion", depletionStatus, yearsUntilDepletion, fullYears, partialYearFraction, finalPartialWithdrawal, yearlyTable}`。depletionStatus 為 `"depleted"`、`"never"`（年提領為 0）或 `"beyond-horizon"`（100 年內未耗盡）。fullYears 為整數。partialYearFraction、finalPartialWithdrawal、yearsUntilDepletion（非 null 時）皆為 2 位小數字串；finalPartialWithdrawal 為部分年的提領金額，整年耗盡或未耗盡時為 "0.00"。yearlyTable 每列 `{year, startBalance, withdrawal, returnAmount, endBalance, partial}`，金額皆為 2 位小數字串（returnAmount 可為負，如 "-22500.00"）；year 為 1-based 整數；年度表按 year 升序。
    - 4% 法則模式 `{mode:"four-percent", annualSpending, targetPortfolio, currentPortfolio, impliedWithdrawalRatePct, shortfall, meetsRule}`。金額為 2 位小數字串；currentPortfolio 未提供時為 null；impliedWithdrawalRatePct 為 2 位小數字串或 null；shortfall 為帶符號 2 位小數字串或 null；meetsRule 為布林或 null。
@@ -102,7 +102,7 @@
 
 ## tests
 
-驗收輸入見 [fixtures.json](fixtures.json)。15 個字面核心案例與 3 個 controller 案例。對每個 expected 深度比對，下載用獨立序列化驗 bytes 和 SHA-256。不得用產品程式產生 expected。
+驗收輸入見 [fixtures.json](fixtures.json)。18 個字面核心案例與 3 個 controller 案例。對每個 expected 深度比對，下載用獨立序列化驗 bytes 和 SHA-256。不得用產品程式產生 expected。
 
 | 案例 ID | 驗證行為 |
 | --- | --- |
@@ -121,6 +121,9 @@
 | `rate-too-high` | 報酬率 101 超出 −50～100 上限 |
 | `bad-decimal-places` | 年提領小數超過 2 位 |
 | `zero-spending` | 4% 法則年支出為 0：無意義，RANGE |
+| `target-9999` | 目標 10000，現有 9999，顯示率相同但依原額判定 |
+| `target-10000` | 目標 10000，現有 10000，顯示率相同但依原額判定 |
+| `target-10001` | 目標 10000，現有 10001，顯示率相同但依原額判定 |
 | `state-dirty-error` | 先產出真結果，再改為無效輸入，舊結果及所有下載立即失效。 |
 | `state-cancel-late` | 延遲成功後取消，舊回傳不能復活，重設回預設值。 |
 | `state-replace-late` | 新工作失敗後收到上一份工作的成功，保留目前錯誤。 |
@@ -148,7 +151,7 @@
 
 ## handoff
 
-本份交付文件。固定保存 [SPEC.md](SPEC.md)、[BRIEF.md](BRIEF.md)、[fixtures.json](fixtures.json) 及 [AUTHOR-CHECK.md](AUTHOR-CHECK.md)，registry document 指向實際 GitHub commit。主頁基線 [固定 README](https://github.com/KYStr/glossquote-labs-home/blob/4e358ce6fdc3ae2bbf4755570096d90f5a8dc734/README.md)。開工與送審前重讀遠端規則、registry、基線和既有 owner，檢查新增範圍。
+本份交付文件。固定保存 [SPEC.md](SPEC.md)、[BRIEF.md](BRIEF.md)、[fixtures.json](fixtures.json) 及 [AUTHOR-CHECK.md](AUTHOR-CHECK.md)，registry document 指向實際 GitHub commit。主頁基線 [固定 README](https://github.com/KYStr/glossquote-labs-home/blob/26525d5f6380915ea95dde879dec769442db0d95/README.md)。原文件參照版本 `4e358ce6fdc3ae2bbf4755570096d90f5a8dc734`。開工與送審前重讀遠端規則、registry、基線和既有 owner，檢查新增範圍。
 
 非作者 reviewer 核對同一固定文件候選的八節及字面案例，保存 evidence。八節皆實核才可 mark-spec-ready。產品檢查獨立。缺陷交原作者修訂，重審新 head。
 
