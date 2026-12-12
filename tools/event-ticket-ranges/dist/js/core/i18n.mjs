@@ -1,6 +1,6 @@
 // Bilingual UI strings for Event Ticket Range Check. Pure data module:
-// no DOM / network / storage access. The app picks strings by
-// document.documentElement.lang ("zh-Hant" or "en").
+// no DOM / network / storage access. The app picks strings by the page
+// language ("zh-Hant" or "en").
 
 const STRINGS = {
   "zh-Hant": {
