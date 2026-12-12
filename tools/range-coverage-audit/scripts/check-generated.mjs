@@ -25,7 +25,7 @@ async function listFiles(base, current = base) {
   for (const entry of entries) {
     const full = path.join(current, entry.name);
     if (entry.isDirectory()) files.push(...(await listFiles(base, full)));
-    else if (entry.isFile()) files.push(path.relative(base, full));
+    else if (entry.isFile()) files.push(path.relative(base, full).split(path.sep).join("/"));
   }
   return files.sort();
 }
