@@ -1,0 +1,285 @@
+[
+  {
+    "id": "gas-input-basic",
+    "actual": {
+      "ok": true,
+      "result": {
+        "conventional": {
+          "celsius": 180,
+          "fahrenheit": 350,
+          "gasMark": "4",
+          "gasMarkRange": "in"
+        },
+        "fan": {
+          "celsius": 160,
+          "fahrenheit": 320,
+          "gasMark": "3",
+          "gasMarkRange": "in"
+        }
+      }
+    },
+    "match": true
+  },
+  {
+    "id": "gas-half-table-pair",
+    "actual": {
+      "ok": true,
+      "result": {
+        "conventional": {
+          "celsius": 120,
+          "fahrenheit": 250,
+          "gasMark": "½",
+          "gasMarkRange": "in"
+        },
+        "fan": {
+          "celsius": 100,
+          "fahrenheit": 212,
+          "gasMark": null,
+          "gasMarkRange": "below"
+        }
+      }
+    },
+    "match": true
+  },
+  {
+    "id": "celsius-formula",
+    "actual": {
+      "ok": true,
+      "result": {
+        "conventional": {
+          "celsius": 200,
+          "fahrenheit": 392,
+          "gasMark": "6",
+          "gasMarkRange": "in"
+        },
+        "fan": {
+          "celsius": 180,
+          "fahrenheit": 356,
+          "gasMark": "4",
+          "gasMarkRange": "in"
+        }
+      }
+    },
+    "match": true
+  },
+  {
+    "id": "fahrenheit-fan-adjust",
+    "actual": {
+      "ok": true,
+      "result": {
+        "conventional": {
+          "celsius": 177,
+          "fahrenheit": 350,
+          "gasMark": "4",
+          "gasMarkRange": "in"
+        },
+        "fan": {
+          "celsius": 163,
+          "fahrenheit": 325,
+          "gasMark": "3",
+          "gasMarkRange": "in"
+        }
+      }
+    },
+    "match": true
+  },
+  {
+    "id": "gas-tie",
+    "actual": {
+      "ok": true,
+      "result": {
+        "conventional": {
+          "celsius": 185,
+          "fahrenheit": 365,
+          "gasMark": "5",
+          "gasMarkRange": "in"
+        },
+        "fan": {
+          "celsius": 165,
+          "fahrenheit": 329,
+          "gasMark": "3",
+          "gasMarkRange": "in"
+        }
+      }
+    },
+    "match": true
+  },
+  {
+    "id": "fan-basis-input",
+    "actual": {
+      "ok": true,
+      "result": {
+        "conventional": {
+          "celsius": 180,
+          "fahrenheit": 356,
+          "gasMark": "4",
+          "gasMarkRange": "in"
+        },
+        "fan": {
+          "celsius": 160,
+          "fahrenheit": 320,
+          "gasMark": "3",
+          "gasMarkRange": "in"
+        }
+      }
+    },
+    "match": true
+  },
+  {
+    "id": "above-table",
+    "actual": {
+      "ok": true,
+      "result": {
+        "conventional": {
+          "celsius": 300,
+          "fahrenheit": 572,
+          "gasMark": null,
+          "gasMarkRange": "above"
+        },
+        "fan": {
+          "celsius": 280,
+          "fahrenheit": 536,
+          "gasMark": null,
+          "gasMarkRange": "above"
+        }
+      }
+    },
+    "match": true
+  },
+  {
+    "id": "below-table",
+    "actual": {
+      "ok": true,
+      "result": {
+        "conventional": {
+          "celsius": 100,
+          "fahrenheit": 212,
+          "gasMark": null,
+          "gasMarkRange": "below"
+        },
+        "fan": {
+          "celsius": 80,
+          "fahrenheit": 176,
+          "gasMark": null,
+          "gasMarkRange": "below"
+        }
+      }
+    },
+    "match": true
+  },
+  {
+    "id": "error-fan-gas",
+    "actual": {
+      "ok": false,
+      "error": {
+        "code": "FAN_GAS",
+        "field": "basis",
+        "row": null
+      }
+    },
+    "match": true
+  },
+  {
+    "id": "error-gas-value",
+    "actual": {
+      "ok": false,
+      "error": {
+        "code": "GAS_VALUE",
+        "field": "value",
+        "row": null
+      }
+    },
+    "match": true
+  },
+  {
+    "id": "error-range",
+    "actual": {
+      "ok": false,
+      "error": {
+        "code": "RANGE",
+        "field": "value",
+        "row": null
+      }
+    },
+    "match": true
+  },
+  {
+    "id": "state-dirty-error",
+    "actual": {
+      "afterRun": {
+        "state": "success",
+        "resultAvailable": true
+      },
+      "afterEdit": {
+        "state": "dirty",
+        "resultAvailable": false
+      },
+      "afterRerun": {
+        "state": "error",
+        "resultAvailable": false,
+        "error": {
+          "code": "RANGE",
+          "field": "value",
+          "row": null
+        }
+      }
+    },
+    "match": true
+  },
+  {
+    "id": "state-cancel-late",
+    "actual": {
+      "whilePending": {
+        "state": "busy",
+        "resultAvailable": false
+      },
+      "afterCancel": {
+        "state": "cancelled",
+        "resultAvailable": false,
+        "draft": {
+          "basis": "conventional",
+          "unit": "gas",
+          "value": "4"
+        }
+      },
+      "afterLateResult": {
+        "state": "cancelled",
+        "resultAvailable": false
+      },
+      "afterReset": {
+        "state": "empty",
+        "resultAvailable": false,
+        "draft": {
+          "value": "180",
+          "unit": "celsius",
+          "basis": "conventional"
+        }
+      }
+    },
+    "match": true
+  },
+  {
+    "id": "state-replace-late",
+    "actual": {
+      "afterNewerResult": {
+        "state": "error",
+        "resultAvailable": false,
+        "error": {
+          "code": "RANGE",
+          "field": "value",
+          "row": null
+        }
+      },
+      "afterOlderLateResult": {
+        "state": "error",
+        "resultAvailable": false,
+        "error": {
+          "code": "RANGE",
+          "field": "value",
+          "row": null
+        }
+      }
+    },
+    "match": true
+  }
+]
