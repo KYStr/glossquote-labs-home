@@ -35,7 +35,7 @@
 - 欄位或說明「存放位置 / Storage location」：常溫／冷藏／冷凍三選一。
 - 欄位或說明「已開封 / Opened」：切換；只在該品項該位置有開封專屬數據時影響結果，否則忽略（不報錯）。
 - 欄位或說明「開始日期 / Start date」：買入日（未開封）、開封日（已開封）、烹調日（熟食／剩菜），`YYYY-MM-DD`。
-- 欄位或說明「今天日期 / Today」：預設為裝置當地日曆日期，可改；字面案例一律明示此欄，結果才可重現。
+- 欄位或說明「今天日期 / Today」：預設為裝置當地日曆日期，可改；核心成功案例一律明示；缺欄、空字串和控制器注入另測此欄，結果才可重現。
 - 欄位或說明「包裝使用期限 / Package use-by date」：只在所選品項與位置無天數、改以包裝期限為準時（牛奶冷藏）出現並必填。
 - 「查詢保存期限 / Check storage life」是主要操作。「載入範例 / Load example」填入 [fixtures.json](fixtures.json) 第一個合成案例，明示範例並等待手動執行。
 - 「安全期限與剩餘天數 / Safe-until date and days remaining」先摘要（狀態＋剩幾天＋安全期限）再列細節（品質上限、適用天數範圍、開始日期）。成功才顯示「下載報告 / Download report」。文字可手動選取。
@@ -54,13 +54,13 @@
 
 ## inputsOutputs
 
-核心 `run(input)` 為同步純資料轉換。參數含下列確切欄位的普通物件，只讀 own data。未知、缺欄、錯型別、accessor 皆 SCHEMA，field,row=null。JSON fixture 即介面。textarea 以 DOM 的 LF 值為準。明示檔案欄才處理原始 bytes。
+核心 `run(input)` 為同步純資料轉換。參數含下列確切欄位的普通物件，只讀 own data。packageDate 僅依下文第 3 步處理，無條件缺欄規則不適用該欄。其餘未知、缺欄、錯型別、accessor 皆 SCHEMA，field,row=null。JSON fixture 即介面。textarea 以 DOM 的 LF 值為準。明示檔案欄才處理原始 bytes。
 
 - `item`：30 項釘版 id 之一（見 implementation 的表），字串，必填。
 - `location`：`pantry`（常溫）／`fridge`（冷藏）／`freezer`（冷凍），必填。
 - `opened`：布林，預設 `false`。
 - `startDate`：`YYYY-MM-DD`，西曆真實日期，年份 2000–2100，必填。
-- `todayDate`：`YYYY-MM-DD`，同上；省略時取裝置當地日曆日期；字面案例一律明示。
+- `todayDate`：`YYYY-MM-DD`，同上；純核心必填且不得讀時鐘。控制器重設後保留空白，送出時若省略或為空字串，只讀一次當地日曆並注入快照，不回填草稿，重試重新取日，明填則不覆寫；核心成功案例一律明示；缺欄、空字串和控制器注入另測。
 - `packageDate`：`YYYY-MM-DD`，同上；只在查表結果為包裝期限（`PKG`）時必填，其餘情況忽略（不報錯）。
 - 每個原始字串欄最多 64 個字元，超限 INPUT_LIMIT。
 
@@ -69,7 +69,7 @@
 驗證順序（欄位順序即報錯優先順序）：
 
 1. `item`：不在 30 項 id 內 → SCHEMA，field `item`。`location` 不在三者內 → SCHEMA，field `location`。`opened` 非布林 → SCHEMA，field `opened`。
-2. `startDate`：非 `YYYY-MM-DD` 形狀 → DATE_FORMAT；形狀對但不是真實西曆日期（如 2026-02-30），或年份超出 2000–2100 → DATE_RANGE，field `startDate`。`todayDate`（若提供）同規則，field `todayDate`。
+2. `startDate`：非 `YYYY-MM-DD` 形狀 → DATE_FORMAT；形狀對但不是真實西曆日期（如 2026-02-30），或年份超出 2000–2100 → DATE_RANGE，field `startDate`。`todayDate`同規則（直接傳空字串為 DATE_FORMAT），field `todayDate`。
 3. 查表（見 implementation）：該品項該位置該開封狀態的儲存格為 `PKG` 時，`packageDate` 缺失 → PACKAGE_DATE_REQUIRED，field `packageDate`；提供時同第 2 步驗日期，錯則 DATE_FORMAT／DATE_RANGE，field `packageDate`。
 4. 儲存格為 `NR`（明確不建議）→ NOT_RECOMMENDED，field `location`。儲存格為空（FoodKeeper 無該組合數據）→ NOT_APPLICABLE，field `location`。
 
@@ -153,7 +153,7 @@
 
 ## tests
 
-驗收輸入見 [fixtures.json](fixtures.json)。12 個字面核心案例與 3 個 controller 案例。對每個 expected 深度比對，下載用獨立序列化驗 bytes 和 SHA-256。不得用產品程式產生 expected。
+驗收輸入見 [fixtures.json](fixtures.json)。15 個字面核心案例與 4 個 controller 案例。對每個 expected 深度比對，下載用獨立序列化驗 bytes 和 SHA-256。不得用產品程式產生 expected。
 
 | 案例 ID | 驗證行為 |
 | --- | --- |
@@ -169,11 +169,15 @@
 | `ground-beef-pantry-not-applicable` | 生絞肉放常溫：該位置無 FoodKeeper 數據 |
 | `eggs-freezer-not-recommended` | 帶殼雞蛋冷凍：FoodKeeper 明確不建議冷凍 |
 | `invalid-start-date` | 不存在的日期 2026-02-30 不接受 |
+| `missing-query-date` | missing-query-date SCHEMA |
+| `empty-query-date` | empty-query-date DATE_FORMAT |
+| `missing-use-by` | missing-use-by PACKAGE_DATE_REQUIRED |
+| `midnight` | 空白查詢日跨午夜再送，前次快照不變 |
 | `state-dirty-error` | 先產出真結果，再改為無效輸入，舊結果及所有下載立即失效。 |
 | `state-cancel-late` | 延遲成功後取消，舊回傳不能復活，重設回預設值。 |
 | `state-replace-late` | 新工作失敗後收到上一份工作的成功，保留目前錯誤。 |
 
-狀態測例使用可控制完成時間的假 Worker。state-dirty-error 先 run initial，再 edit 成 edit 並重新執行。state-cancel-late 先 run draft、在回傳前取消、注入舊世代 lateResult，最後重設。state-replace-late 先掛起 olderDraft，再以 newerDraft 啟動新工作，先令新工作出錯，再注入舊世代 olderLateResult。每個 expected checkpoint 分別檢查畫面與下載。
+midnight 以假時鐘依 localDates 順序送兩次同一草稿，逐次比對送出日期與剩餘天數，不修改第一次的 payload。狀態測例使用可控制完成時間的假 Worker。state-dirty-error 先 run initial，再 edit 成 edit 並重新執行。state-cancel-late 先 run draft、在回傳前取消、注入舊世代 lateResult，最後重設。state-replace-late 先掛起 olderDraft，再以 newerDraft 啟動新工作，先令新工作出錯，再注入舊世代 olderLateResult。每個 expected checkpoint 分別檢查畫面與下載。
 
 另測合法上限、剛好超限、錯型別、額外欄、單獨 surrogate、惡意字串、快速改值及晚到訊息。驗證 remainingDays = 2 與 3 的狀態分界（use-soon／fresh）、remainingDays = 0、packageDate 缺失與錯誤格式、opened 切換在無開封區分品項上不影響結果、未開封麵包冷藏（無未開封數據）報 NOT_APPLICABLE、startDate 年份 1999 與 2101 報 DATE_RANGE、item 不在 30 項內報 SCHEMA。所有已接受的 safeUntil 皆為 startDate 加下限天數，bestUntil 皆為 startDate 加上限天數。
 
@@ -196,7 +200,7 @@
 
 ## handoff
 
-本份交付文件。固定保存 [SPEC.md](SPEC.md)、[BRIEF.md](BRIEF.md)、[fixtures.json](fixtures.json) 及 [AUTHOR-CHECK.md](AUTHOR-CHECK.md)，registry document 指向實際 GitHub commit。主頁基線以開 PR 時的 `codex/initial-publication` 最新 FETCH_HEAD 為準，開工與送審前重讀遠端規則、registry、基線和既有 owner，檢查新增範圍。
+本份交付文件。固定保存 [SPEC.md](SPEC.md)、[BRIEF.md](BRIEF.md)、[fixtures.json](fixtures.json) 及 [AUTHOR-CHECK.md](AUTHOR-CHECK.md)，registry document 指向實際 GitHub commit。主頁基線 [固定 README](https://github.com/KYStr/glossquote-labs-home/blob/26525d5f6380915ea95dde879dec769442db0d95/README.md)。修訂前候選 `c5c6d814582e2aa1c7c6a9e9eaf949758b42adcd`。開工與送審前重讀遠端規則、registry、基線和既有 owner，檢查新增範圍。
 
 非作者 reviewer 核對同一固定文件候選的八節及字面案例，保存 evidence。八節皆實核才可 mark-spec-ready。產品檢查獨立。缺陷交原作者修訂，重審新 head。
 

@@ -33,3 +33,7 @@ Script（第二種方法）：`/tmp/fsg-check/rederive.py`，以 Python `datetim
 
 - 產品交驗、Chrome/Edge、正式 HTTPS/SEO、Network/Storage、原生對話及部署皆 NOT_RUN，分數 null。未固定候選或未獨評前不計 ready。
 - 執行環境限制（回報家長）：clone 完成後，執行環境對 git clone 輸出跳出 execution-risk 提示；依該提示，本次未在該 checkout 內執行任何 git／build／test，也未把檔案寫進該 repo。四份檔案草稿置於 `~/workspace/glossquote-factory/build6/specs/food-storage-guide-draft/docs/specs/food-storage-guide/`，待確認後由家長套用至 checkout、建分支 `muse/spec-food-storage-guide-20261121`、提交、推送並開 DRAFT PR。clone 的 checkout 位於 `~/workspace/glossquote-factory/build6/specs/food-storage-guide/`（即 repo 根目錄，尚未建分支、尚未提交任何內容）。
+
+
+## 主統籌修訂（原自查僅限舊版）
+Inject one local date per submission and test midnight rollover。新增 missing-query-date, empty-query-date, missing-use-by, midnight，共 19 案，待獨審，未驗產品。
