@@ -39,3 +39,7 @@
 | bad-skin-type | `VII` 不在 I–VI 內 → SCHEMA（skinType） | 腳本集合核對一致 |
 
 Controller 案例的 lateResult 與 newer/older draft 皆直接取自 `very-high-type-II` 的完整 result 與 `out-of-range` 的錯誤，與核心案例同一數值，未另行編造。
+
+
+## 主統籌修訂（原自查僅限舊版）
+Resolve omitted UV index and optional skin type precedence。新增 no-uv, no-fields, numeric-uv, numeric-skin，共 23 案，待獨審，未驗產品。

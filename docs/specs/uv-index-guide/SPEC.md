@@ -47,7 +47,7 @@
 
 ## inputsOutputs
 
-核心 `run(input)` 為同步純資料轉換。參數含下列確切欄位的普通物件，只讀 own data。未知、缺欄、錯型別、accessor 皆 SCHEMA，field,row=null。JSON fixture 即介面。textarea 以 DOM 的 LF 值為準。明示檔案欄才處理原始 bytes。
+核心 `run(input)` 為同步純資料轉換。參數含下列確切欄位的普通物件，只讀 own data。非普通物件、未知欄或 accessor 先回 SCHEMA，field,row=null。uvIndex 缺欄與空字串均為 EMPTY。skinType 可缺，預設 III。已提供的欄位若非字串，按欄位順序在該欄容量前回 SCHEMA，field 為欄名，row=null。JSON fixture 即介面。textarea 以 DOM 的 LF 值為準。明示檔案欄才處理原始 bytes。
 
 - `uvIndex`：ASCII 十進數字串，無空白／符號／指數；整數部分為 `0` 或非零開頭，至多一位小數（`8`、`8.5` 合法；`08`、`8.55`、`1e1` 不合法）；raw 最多 8 單元；範圍 0–20（含）。
 - `skinType`：可省略，省略時預設 `"III"`；若提供，必須是 `"I"`、`"II"`、`"III"`、`"IV"`、`"V"`、`"VI"` 其中之一。
@@ -55,7 +55,7 @@
 
 先容量、再 surrogate、再該欄文法，跨欄和逐列順序依下文。未另外指明時容量 INPUT_LIMIT、缺內容 EMPTY、超列 ROW_LIMIT、不成對 surrogate UNICODE。整份失敗回 `{ok:false,error:{code,field,row}}`，field 為欄位名或 null，row 為明示 1-based 來源列／操作序號或 null。成功僅為 `{ok:true,result}`。資源或 Worker 失敗用固定 INTERNAL/WORKER_ERROR，不回傳堆疊。
 
-1. 依 uvIndex、skinType 驗證。raw 超限 INPUT_LIMIT、文法 FORMAT、範圍 RANGE、型別或未知欄 SCHEMA，field 即上述欄名。驗證順序：uvIndex 容量 → uvIndex surrogate → uvIndex 文法 → uvIndex 範圍 → skinType。`uvIndex` 缺欄或空字串為 EMPTY；`skinType` 為空字串或不在六值內為 SCHEMA。
+1. 依 uvIndex、skinType 驗證。raw 超限 INPUT_LIMIT、文法 FORMAT、範圍 RANGE、欄位型別錯誤 SCHEMA，field 即上述欄名。驗證順序：uvIndex 容量 → uvIndex surrogate → uvIndex 文法 → uvIndex 範圍 → skinType。`uvIndex` 缺欄或空字串為 EMPTY；`skinType` 為空字串或不在六值內為 SCHEMA。
 2. 分級：`uvIndexRounded = floor(uvIndex + 0.5)`（半進位，half-up；uvIndex ≥ 0 故與 half-away-from-zero 相同）。依下表整數分級（來源：WHO《Global Solar UV Index: A Practical Guide》（2002）表 1、表 4；中央氣象署《紫外線指數預報服務》說明文件，依 WHO 規範分級；兩者門檻一致，中文級名取氣象署，英文級名與顏色取 WHO）：
 
     | uvIndexRounded | code | zh | en | color | pms |
@@ -122,7 +122,7 @@
 
 ## tests
 
-驗收輸入見 [fixtures.json](fixtures.json)。16 個字面核心案例與 3 個 controller 案例。對每個 expected 深度比對，下載用獨立序列化驗 bytes 和 SHA-256。不得用產品程式產生 expected。
+驗收輸入見 [fixtures.json](fixtures.json)。20 個字面核心案例與 3 個 controller 案例。對每個 expected 深度比對，下載用獨立序列化驗 bytes 和 SHA-256。不得用產品程式產生 expected。
 
 | 案例 ID | 驗證行為 |
 | --- | --- |
@@ -142,6 +142,10 @@
 | `negative` | 負數不接受 |
 | `empty` | 空輸入 |
 | `bad-skin-type` | 膚質不在 I–VI 內 |
+| `no-uv` | no-uv EMPTY |
+| `no-fields` | no-fields EMPTY |
+| `numeric-uv` | numeric-uv SCHEMA |
+| `numeric-skin` | numeric-skin SCHEMA |
 | `state-dirty-error` | 先產出真結果，再改為無效輸入，舊結果及所有下載立即失效。 |
 | `state-cancel-late` | 延遲成功後取消，舊回傳不能復活，重設回預設值。 |
 | `state-replace-late` | 新工作失敗後收到上一份工作的成功，保留目前錯誤。 |
@@ -168,7 +172,7 @@
 
 ## handoff
 
-本份交付文件。固定保存 [SPEC.md](SPEC.md)、[BRIEF.md](BRIEF.md)、[fixtures.json](fixtures.json) 及 [AUTHOR-CHECK.md](AUTHOR-CHECK.md)，registry document 指向實際 GitHub commit。主頁基線以開工時 FETCH_HEAD 為準，開工與送審前重讀遠端規則、registry、基線和既有 owner，檢查新增範圍。
+本份交付文件。固定保存 [SPEC.md](SPEC.md)、[BRIEF.md](BRIEF.md)、[fixtures.json](fixtures.json) 及 [AUTHOR-CHECK.md](AUTHOR-CHECK.md)，registry document 指向實際 GitHub commit。主頁基線 [固定 README](https://github.com/KYStr/glossquote-labs-home/blob/26525d5f6380915ea95dde879dec769442db0d95/README.md)。修訂前候選 `360055b19c85905e67cdfe7a5d8653137b221147`。開工與送審前重讀遠端規則、registry、基線和既有 owner，檢查新增範圍。
 
 非作者 reviewer 核對同一固定文件候選的八節及字面案例，保存 evidence。八節皆實核才可 mark-spec-ready。產品檢查獨立。缺陷交原作者修訂，重審新 head。
 
