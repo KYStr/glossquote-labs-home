@@ -24,8 +24,12 @@
 - `straight-basic`：annualDep＝(900,000−90,000)÷10＝81,000 整除，六年等額遞減至 414,000，54.00%。
 - 其餘案例同法逐步推導（下限夾值、費率重複、攤提期滿恰達下限、50% 上限、小額捨入鏈、錯誤欄位／列號）。
 
-第二法：獨立 Python 腳本（不共用產品程式）以兩種實作重算全部案例——(A) Fraction 精確有理數、`floor(x＋1/2)` 捨入；(B) SPEC 的整數公式 `(2a＋b)÷(2b)`——只讀 fixtures 的 input，輸出與 fixtures 的 expected 逐欄深度比對，並驗證 A 與 B 彼此一致；controller 案例另驗其 lateResult／錯誤與 `declining-basic` 核心結果及重設預設值一致。結果：14 核心＋3 controller 全數通過（TOTAL FAILURES: 0）。手算初稿曾有一處謄寫錯誤（straight-basic 第 3 年折舊誤寫為年末值），已於比對前修正並經腳本確認。
+第二法：獨立 Python 腳本（不共用產品程式）以兩種實作重算全部案例——(A) Fraction 精確有理數、`floor(x＋1/2)` 捨入；(B) SPEC 的整數公式 `(2a＋b)÷(2b)`——只讀 fixtures 的 input，輸出與 fixtures 的 expected 逐欄深度比對，並驗證 A 與 B 彼此一致；controller 案例另驗其 lateResult／錯誤與 `declining-basic` 核心結果及重設預設值一致。原版結果：14 核心＋3 controller 全數通過（TOTAL FAILURES: 0）。手算初稿曾有一處謄寫錯誤（straight-basic 第 3 年折舊誤寫為年末值），已於比對前修正並經腳本確認。
 
-- 14 筆字面核心案例、3 筆 controller 案例。`declining-basic` 核對點為「定率遞減 15%、五年捨入鏈與累計百分比」。
+- 15 筆字面核心案例、3 筆 controller 案例。`declining-basic` 核對點為「定率遞減 15%、五年捨入鏈與累計百分比」。
 
 - 產品交驗、Chrome/Edge、正式 HTTPS/SEO、Network/Storage、原生對話及部署皆 NOT_RUN，分數 null。未固定候選或未獨評前不計 ready。
+
+
+## 主統籌修訂補註
+原作者紀錄保留。現為 15 核心與 3 狀態。table-unused-row-range 只改 table-half-used 的第三列為 95。逐列上限 90，雖只算兩年仍須拒絕第三列。

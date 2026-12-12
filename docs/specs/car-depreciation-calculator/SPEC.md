@@ -109,7 +109,7 @@ MVP 必做：三種折舊模型（定率遞減 `declining`、直線法 `straight
 
 ## tests
 
-驗收輸入見 [fixtures.json](fixtures.json)。14 個字面核心案例與 3 個 controller 案例。對每個 expected 深度比對，下載用獨立序列化驗 bytes 和 SHA-256。不得用產品程式產生 expected。
+驗收輸入見 [fixtures.json](fixtures.json)。15 個字面核心案例與 3 個 controller 案例。對每個 expected 深度比對，下載用獨立序列化驗 bytes 和 SHA-256。不得用產品程式產生 expected。
 
 | 案例 ID | 驗證行為 |
 | --- | --- |
@@ -119,12 +119,14 @@ MVP 必做：三種折舊模型（定率遞減 `declining`、直線法 `straight
 | `floor-hit-declining` | 高費率中途碰到殘值下限、floored 標記與達下限後折舊歸零 |
 | `rounding-chain-pinned` | 小額連續捨入：捨入鏈結果 12，閉合式會給 11，釘版取鏈 |
 | `years-zero` | 年數 0：空逐年表、估值＝購入價 |
+| `table-half-used` | 費率列多於年數時仍驗證全部列，只使用年限內的費率 |
 | `table-repeat-last` | 費率行數少於年數，最後一行費率重複套用 |
 | `straight-floor-before-life` | 直線法在攤提期滿當年恰達下限、之後兩年停留下限 |
 | `rate-zero` | 費率 0：估值不變、折舊 0 |
 | `salvage-half-cap` | 殘值下限 50% 上限邊界、第一年即達下限 |
 | `price-zero-range` | 購入價 0 → RANGE |
 | `rate-format-error` | 費率三位小數 → DECIMAL_FORMAT |
+| `table-unused-row-range` | 兩年、第三列 95，拒絕並回 RANGE、tableRates、row=3 |
 | `table-row-range` | 費率表第二行 95 → RANGE 帶 row=2 |
 | `state-dirty-error` | 先產出真結果，再改為無效輸入，舊結果及所有下載立即失效。 |
 | `state-cancel-late` | 延遲成功後取消，舊回傳不能復活，重設回預設值。 |
