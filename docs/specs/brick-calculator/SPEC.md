@@ -49,7 +49,7 @@
 
 ## inputsOutputs
 
-核心 `run(input)` 為同步純資料轉換。參數含下列確切欄位的普通物件，只讀 own data。未知、缺欄、錯型別、accessor 皆 SCHEMA，field,row=null。JSON fixture 即介面。textarea 以 DOM 的 LF 值為準。明示檔案欄才處理原始 bytes。
+核心 `run(input)` 為同步純資料轉換。參數含下列確切欄位的普通物件，只讀 own data。wallLengthM、wallHeightM、brickPreset、jointMm、wastePct 必填。openings 可省略。三個磚尺寸依後文僅 custom 必填，其他磚種禁止。尺寸缺失或禁止出現時依長、高、寬順序回 SCHEMA，field 為首個違規尺寸，row=null。其餘未知、缺必填欄、錯型別、accessor 皆 SCHEMA，field,row=null。JSON fixture 即介面。textarea 以 DOM 的 LF 值為準。明示檔案欄才處理原始 bytes。
 
 - 欄位順序：wallLengthM、wallHeightM、openings、brickPreset、brickLengthMm、brickHeightMm、brickWidthMm、jointMm、wastePct。
 - wallLengthM、wallHeightM：ASCII 十進小數字串，最多 3 位小數，無空白／符號／指數，raw 每欄最多 12 單元，範圍 0.01–100 m。必填。
@@ -132,7 +132,7 @@
 
 ## tests
 
-驗收輸入見 [fixtures.json](fixtures.json)。11 個字面核心案例與 3 個 controller 案例。對每個 expected 深度比對，下載用獨立序列化驗 bytes 和 SHA-256。不得用產品程式產生 expected。
+驗收輸入見 [fixtures.json](fixtures.json)。12 個字面核心案例與 3 個 controller 案例。對每個 expected 深度比對，下載用獨立序列化驗 bytes 和 SHA-256。不得用產品程式產生 expected。
 
 | 案例 ID | 驗證行為 |
 | --- | --- |
@@ -147,6 +147,7 @@
 | `openings-exceed` | 開口總面積 ≥ 牆面面積，RANGE |
 | `decimal-length` | 牆長小數格式錯誤，DECIMAL_FORMAT |
 | `waste-over` | 損耗率 51%，RANGE |
+| `omit-openings` | 省略 openings 等同空陣列 |
 | `state-dirty-error` | 先產出真結果，再改為無效輸入，舊結果及所有下載立即失效。 |
 | `state-cancel-late` | 延遲成功後取消，舊回傳不能復活，重設回預設值。 |
 | `state-replace-late` | 新工作失敗後收到上一份工作的成功，保留目前錯誤。 |
@@ -174,7 +175,7 @@
 
 ## handoff
 
-本份交付文件。固定保存 [SPEC.md](SPEC.md)、[BRIEF.md](BRIEF.md)、[fixtures.json](fixtures.json) 及 [AUTHOR-CHECK.md](AUTHOR-CHECK.md)，registry document 指向實際 GitHub commit。主頁基線 [固定 README](https://github.com/KYStr/glossquote-labs-home/blob/58544b0db98576ea449b2ae182a2243193e33586/README.md)。開工與送審前重讀遠端規則、registry、基線和既有 owner，檢查新增範圍。
+本份交付文件。固定保存 [SPEC.md](SPEC.md)、[BRIEF.md](BRIEF.md)、[fixtures.json](fixtures.json) 及 [AUTHOR-CHECK.md](AUTHOR-CHECK.md)，registry document 指向實際 GitHub commit。主頁基線 [固定 README](https://github.com/KYStr/glossquote-labs-home/blob/26525d5f6380915ea95dde879dec769442db0d95/README.md)。修訂前候選 `f3a6e9d8b1047c2ad8aca895911bdc5eaa70bdbc`。開工與送審前重讀遠端規則、registry、基線和既有 owner，檢查新增範圍。
 
 非作者 reviewer 核對同一固定文件候選的八節及字面案例，保存 evidence。八節皆實核才可 mark-spec-ready。產品檢查獨立。缺陷交原作者修訂，重審新 head。
 

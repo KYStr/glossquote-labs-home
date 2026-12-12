@@ -49,3 +49,7 @@
 
 - 預設磚種尺寸寫為「製造商常用名目尺寸」，未引用無法核實的標準編號；實際供貨尺寸以供應商為準，不符者用 custom。概念筆記第 18 條的損耗預設 5% 已釘版為 wastePct 預設值。
 - 損耗只加一次在未捨入的淨磚數上再取整（與 concrete-bag-calculator「損耗加一次在總體積上、包數自未捨入值進位」同一家族慣例）；顯示用的面積與每平方公尺磚數絕不參與磚數推導。
+
+
+## 主統籌修訂（原自查僅限舊版）
+Specify optional openings and conditional brick dimensions。新增 omit-openings，共 15 案，待獨審，未驗產品。
