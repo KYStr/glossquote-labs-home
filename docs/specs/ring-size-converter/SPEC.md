@@ -30,7 +30,7 @@ MVP 必做：單一來源輸入（六個系統擇一）、以內圍 mm 為正規
 - 欄位或說明「來源系統 / Source system」：六個選項「內圍（mm）/ Inside circumference (mm)」「內徑（mm）/ Inside diameter (mm)」「美圍（US）/ US size」「歐圍（EU）/ EU (ISO) size」「日圍（JP）/ Japan size」「英圍（UK）/ UK size」，預設內圍。
 - 欄位或說明「數值 / Value」：來源為英圍時是 21 個表列字母的 select；其餘來源是文字輸入，單位與格式提示跟著來源切換。
 - 「換算 / Convert」是主要操作。「載入範例 / Load example」填入 [fixtures.json](fixtures.json) 第一個合成案例，明示範例並等待手動執行。
-- 「換算結果 / Converted sizes」先列內圍、內徑、歐圍、日圍，再列「最接近的標準尺寸 / Nearest standard size」（美圍、英圍與該列內圍）、「與標準尺寸差距 / Difference from the standard size」與狀態：「吻合 / Exact match」或「介於兩尺寸之間 / Between sizes」；介於兩尺寸時再列「相鄰的另一尺寸 / Adjacent size」。結果下方固定顯示兩則說明：「差距 0.3 mm 以內視為吻合。/ A difference of up to 0.3 mm counts as an exact match.」與「各品牌尺寸可能略有差異，購買前請先實測。/ Sizes vary slightly by brand; measure before buying.」。成功才顯示「下載報告 / Download report」。文字可手動選取。
+- 「換算結果 / Converted sizes」先列內圍、內徑、歐圍、日圍，再列「最接近的標準尺寸 / Nearest standard size」（美圍、英圍與該列內圍）、「與標準尺寸差距 / Difference from the standard size」與狀態：「吻合 / Exact match」優先適用於 fit=exact。其餘結果若 adjacentRow 為 null，顯示「超出對照表範圍，僅列最近尺寸 / Outside the chart. Only the nearest size is shown.」。只有 adjacentRow 非 null 時顯示「介於兩尺寸之間 / Between sizes」並列出「相鄰的另一尺寸 / Adjacent size」。結果下方固定顯示兩則說明：「差距 0.3 mm 以內視為吻合。/ A difference of up to 0.3 mm counts as an exact match.」與「各品牌尺寸可能略有差異，購買前請先實測。/ Sizes vary slightly by brand; measure before buying.」。成功才顯示「下載報告 / Download report」。文字可手動選取。
 
 | 狀態 | 操作與結果 |
 | --- | --- |
@@ -73,7 +73,7 @@ MVP 必做：單一來源輸入（六個系統擇一）、以內圍 mm 為正規
 - `jpSize`：整數 ⌊3 × circH / (100π) − 38 + 0.5⌋，即日圍直徑定義的反推（內徑 = 13 + (n−1)/3 mm）；結果小於 1 時為 null，表示未滿日圍 1 號。
 - `nearestRow`：固定表 21 列中 |circH − rowH| 最小的一列；恰在兩列正中點（距離相等）時取較大的一列（配戴建議取大）。輸出 `{usSize, ukSize, circumferenceMm}`：usSize 為整數時不帶小數（`"6"`）、半號帶 `.5`（`"6.5"`）；ukSize 為表列標籤；circumferenceMm 為該列內圍一位小數字串。
 - `deltaMm`：|circH − rowH| 顯示為一位小數字串，⌊(Δ + 5) / 10⌋ / 10。
-- `fit`：Δ ≤ 30（0.30 mm，含等號）為 `"exact"`，否則 `"between"`。0.3 mm 約為美圍半號間距（約 0.64 mm）的一半，是顯示指引，不是錯誤。
+- `fit`：Δ ≤ 30（0.30 mm，含等號）為 `"exact"`，否則 `"between"`。0.30 mm 是固定顯示容差，與表列間距無關。例如美圍 6 和 6.5 的內圍相差 53.1 − 51.9 = 1.2 mm。
 - `adjacentRow`：僅當 fit 為 `"between"` 且 circH 嚴格介於兩列之間時，為 nearestRow 另一側的那一列（同 nearestRow 格式）；circH 在表列範圍之外或 fit 為 `"exact"` 時為 null。
 - 結果 `{circumferenceMm, diameterMm, euSize, jpSize, nearestRow, deltaMm, fit, adjacentRow}`。機器值不隨 locale 改。
 
@@ -135,6 +135,8 @@ MVP 必做：單一來源輸入（六個系統擇一）、以內圍 mm 為正規
 
 ## tests
 
+- 雙語顯示回歸：40.0 mm 僅列 44.2 mm、表外提示及日圍未滿 1 號，不顯示兩尺寸；70.0 mm 顯示 69.7 mm、吻合，無第二列；52.6 mm 顯示兩列。三案下載 JSON 維持原 fixtures。
+
 驗收輸入見 [fixtures.json](fixtures.json)。14 個字面核心案例與 3 個 controller 案例。對每個 expected 深度比對，下載用獨立序列化驗 bytes 和 SHA-256。不得用產品程式產生 expected。
 
 | 案例 ID | 驗證行為 |
@@ -173,7 +175,7 @@ MVP 必做：單一來源輸入（六個系統擇一）、以內圍 mm 為正規
 
 - 繁中 lang=zh-Hant，H1「戒圍換算」，title「戒圍換算｜Gloss Tools」，description「輸入任一戒圍系統（內圍、內徑、美圍、歐圍、日圍、英圍），立即換算全部系統與最接近的標準尺寸。」。英文 lang=en，H1 “Ring Size Converter”，title “Ring Size Converter | Gloss Tools”，description “Enter a ring size in any system — inside circumference, inside diameter, US, EU, Japan or UK — and convert it to all the others plus the nearest standard size.”。兩頁靜態呈現操作、限制、FAQ。全部狀態及錯誤使用對等本地化訊息。
 - FAQ。日圍怎麼算？依日本 JIS S 4700 的直徑定義：1 號內徑 13.0 mm，每升一號內徑增加 1/3 mm；本工具由內圍換算內徑後四捨五入得出，各品牌可能差一號。 / How is the Japan size derived? From the JIS S 4700 diameter definition: size 1 has a 13.0 mm inside diameter and each size adds 1/3 mm. This tool converts the circumference to a diameter and rounds; brands may differ by one size.
-- FAQ。顯示「介於兩尺寸之間」怎麼辦？內圍與最接近的標準尺寸差距超過 0.3 mm 時，會同時列出相鄰的另一尺寸；配戴上通常建議選較大的一邊，並以實測為準。 / What if the result says "between sizes"? When the circumference is more than 0.3 mm from the nearest standard size, the adjacent size is shown too. Most wearers size up, and a physical measurement decides.
+- FAQ。為何只有一個尺寸？差距在 0.30 mm 以內即視為吻合。超出表格且不吻合時只顯示最近尺寸。 / Why is only one size shown? A difference of up to 0.30 mm counts as a match. Outside the chart, only the nearest size is available.
 - FAQ。各品牌尺寸可能略有差異，購買前請先實測。 / Sizes vary slightly by brand; measure before buying.
 - 候選 /index.html、/en/index.html 帶 robots meta 與 X-Robots-Tag noindex,nofollow。無 production canonical、hreflang 或 sitemap。語言連結只帶路徑。
 - 正式以實際核對的 HTTPS origin 生成兩個 self-canonical、互惠 zh-Hant/en、zh-Hant x-default、robots.txt/sitemap、正確 MIME、安全標頭、404 及 root redirects。規劃 origin https://ring-size-converter.glossquote.com 尚未配置。首頁回鏈為 https://glossquote.com/index.html 或 https://glossquote.com/en/index.html。比對實際上線 bytes、標頭、雙語連結後再由主代理整合目錄。
