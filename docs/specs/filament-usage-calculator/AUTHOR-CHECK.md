@@ -6,7 +6,7 @@
 
 - 查重：於 base `ce8931f2` 全文檢索 `docs/specs/`（101 份預案）、`tools/`、`sources/` 與 registry 的 filament／3D 列印相關項目，無同功能工具。最相近為 `parcel-billable-weight`（包裹尺寸→貨運計費重量，無密度表、無線軸語意）與 `concrete-bag-calculator`（體積→預拌袋數，離散包裝），實質差異已寫入 SPEC scope。
 
-- 案例複算：11 筆核心案例的 expected 先以手算公式推導，再以兩條獨立路徑各重算一次——(1) Python `math.pi` 雙精度浮點、(2) Python `Decimal` 50 位高精度 π——兩路結果逐值相同；寫入 fixtures.json 後另以第三支獨立腳本讀回檔案逐案重跑比對，11/11 一致（含 3 筆 controller 的 lateResult 與核心案例 1 完全相同）。全部輸出值距最近 round-half-up 平局點 ≥0.0024（最小為 `length-pla-175` 的 gramsPerMetre 2.9825…→「2.98」，距 2.985 尚有 0.00245），遠大於 double 誤差，具跨引擎重現性。核心案例含任務必備三案：2.85 mm（`length-petg-285`、`spool-tpu-custom`）、線軸剩餘（preset／自訂／恰為零／負值四態）、重量換長度（`weight-pla-175`、`weight-abs-175`）。
+- 案例複算：11 筆核心案例的 expected 先以手算公式推導，再以兩條獨立路徑各重算一次——(1) Python `math.pi` 雙精度浮點、(2) Python `Decimal` 50 位高精度 π——兩路結果逐值相同；寫入 fixtures.json 後另以第三支獨立腳本讀回檔案逐案重跑比對，11/11 一致（含 3 筆 controller 的 lateResult 與核心案例 1 完全相同）。主統籌修訂補註：回歸案例 spool-petg-preset：π × 0.875² × 1.27 ≈ 3.054707981764，距離 3.055 約 0.000292018236。顯示 3.05 g/m；剩餘 440 g 以未捨入值計算為 144.04 m。此例不代表所有輸出的最小距離。核心案例含任務必備三案：2.85 mm（`length-petg-285`、`spool-tpu-custom`）、線軸剩餘（preset／自訂／恰為零／負值四態）、重量換長度（`weight-pla-175`、`weight-abs-175`）。
 
 - 與概念筆記 #40 的出入（以任務指示與一致性為準，已固定於 SPEC 並在此揭露）：
   1. 材料表：概念筆記列 PLA-CF 1.30，任務指示固定六種材料為 PLA／PETG／ABS／TPU／ASA（1.07）／PC（1.20）。從任務指示；碳纖維複合線材密度隨纖維含量差異大，不列入固定表。
