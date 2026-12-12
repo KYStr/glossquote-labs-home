@@ -109,7 +109,7 @@ MVP 必做：四種模式（長度換重量、重量換長度、線軸剩餘、�
 | `spool` | `remainingG`（1 位小數，g）、`remainingM`（2 位小數，m） |
 | `cost` | `cost`（2 位小數）、`currency`（原列舉值）、`usageLengthM`（2 位小數，m） |
 
-捨入安全性：fixtures 全部輸出值與最近進位平局點的距離 ≥0.0024（見 AUTHOR-CHECK），遠大於 double 誤差（約 1e-12 相對量級）；實作不得對 gpm 或中間量先行捨入，否則結果可能跨界。機器值不隨 locale 改。
+捨入安全性：回歸案例 spool-petg-preset：π × 0.875² × 1.27 ≈ 3.054707981764，距離 3.055 約 0.000292018236。顯示 3.05 g/m；剩餘 440 g 以未捨入值計算為 144.04 m。此例不代表所有輸出的最小距離。實作不得對 gpm 或中間量先行捨入，否則結果可能跨界。機器值不隨 locale 改。
 
 固定下載 `filament-usage-report.json`。內容為 result 的 compact JSON、object own keys 按 UTF-16 code units 升序遞迴排列，array 順序不改，末尾一個 LF、UTF-8 無 BOM。字串用 JSON 字面轉義，不呼叫輸入的 toJSON。報告上限 2,097,152 bytes，超過 OUTPUT_LIMIT 並停用所有產物。
 
