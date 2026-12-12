@@ -84,7 +84,7 @@
 
 註：ATP III 原表只命名 HDL 的 `<40 Low` 與 `≥60 High` 兩端，40–59 中段未命名；本規格將 40–59 釘版為 `normal`／正常（常見臨床用法，如 MedlinePlus 將 40–59 mg/dL 列為正常範圍），屬本規格的標籤決定，非 ATP III 原文，見 AUTHOR-CHECK.md。ATP III 代謝症候群判準另用男性 <40／女性 <50 的 HDL 切點；本工具不問性別，一律採用上表分類表的單一 <40 切點，見 AUTHOR-CHECK.md。HDL ≥60 在 ATP III 視為「負向危險因子」（具保護性），頁面須在 HDL 為 `high` 時附註此說明，不得把 HDL 偏高寫成需要擔心的異常。
 
-3. 非 HDL 膽固醇 `nonHdl = total − hdl`（整數減法，無捨入，結果必為正整數，因 total ≥ 1 且 hdl ≤ 9999 時 total − hdl 可能 ≤ 0——若結果 ≤ 0，仍如實顯示該整數，不另報錯；分級表不對 nonHdl 分級）。nonHdl 只作參考顯示。
+3. 非 HDL 膽固醇 `nonHdl = total − hdl`（整數減法，無捨入，差值可正、零或負；若結果 ≤ 0，仍如實顯示該整數，不另報錯；分級表不對 nonHdl 分級）。nonHdl 只作參考顯示。
 4. 整體摘要 `overallRank = max(四項 severity)`，對照下表：
 
 | overallRank | overall label | zh | en |
@@ -106,6 +106,8 @@
       "hdl": {"band": "high", "severity": 0},
       "triglycerides": {"band": "normal", "severity": 0}
     },
+    "disclaimerZh": "本工具僅供參考，不能取代專業醫療建議、診斷或治療。如有疑問，請諮詢醫師或合格醫療人員。",
+    "disclaimerEn": "This tool is for reference only and is not a substitute for professional medical advice, diagnosis, or treatment. If you have questions, consult a physician or qualified healthcare professional.",
     "nonHdl": 115,
     "overall": {"rank": 0, "label": "all-desirable"}
   }
@@ -149,7 +151,9 @@
 
 ## tests
 
-驗收輸入見 [fixtures.json](fixtures.json)。14 個字面核心案例與 3 個 controller 案例。對每個 expected 深度比對，下載用獨立序列化驗 bytes 和 SHA-256。不得用產品程式產生 expected。
+所有成功 result 必含 disclaimerZh、disclaimerEn，逐字取自釘版雙語聲明。下載後解碼並逐欄核對完整 result，含聲明與各級適用的提醒。
+
+驗收輸入見 [fixtures.json](fixtures.json)。15 個字面核心案例與 3 個 controller 案例。對每個 expected 深度比對，下載用獨立序列化驗 bytes 和 SHA-256。不得用產品程式產生 expected。
 
 | 案例 ID | 驗證行為 |
 | --- | --- |
@@ -167,6 +171,7 @@
 | `too-large-tg` | 三酸甘油脂 10000，RANGE |
 | `empty-hdl` | HDL 空白，EMPTY |
 | `input-limit-total` | 總膽固醇 6 位數，INPUT_LIMIT |
+| `negative-difference` | 1 − 2 = −1，保留帶符號差值，HDL severity 2 |
 | `state-dirty-error` | 先產出真結果，再改為無效輸入，舊結果及所有下載立即失效。 |
 | `state-cancel-late` | 延遲成功後取消，舊回傳不能復活，重設回預設值。 |
 | `state-replace-late` | 新工作失敗後收到上一份工作的成功，保留目前錯誤。 |
@@ -195,7 +200,7 @@
 
 ## handoff
 
-本份交付文件。固定保存 [SPEC.md](SPEC.md)、[BRIEF.md](BRIEF.md)、[fixtures.json](fixtures.json) 及 [AUTHOR-CHECK.md](AUTHOR-CHECK.md)，registry document 指向實際 GitHub commit。主頁基線以開工時遠端最新 `codex/initial-publication` 為準（本分支基於 `c8ca5fd3`）。開工與送審前重讀遠端規則、registry、基線和既有 owner，檢查新增範圍。
+本份交付文件。固定保存 [SPEC.md](SPEC.md)、[BRIEF.md](BRIEF.md)、[fixtures.json](fixtures.json) 及 [AUTHOR-CHECK.md](AUTHOR-CHECK.md)，registry document 指向實際 GitHub commit。主頁基線 [固定 README](https://github.com/KYStr/glossquote-labs-home/blob/26525d5f6380915ea95dde879dec769442db0d95/README.md)。原工作分支基點 c8ca5fd。開工與送審前重讀遠端規則、registry、基線和既有 owner，檢查新增範圍。
 
 非作者 reviewer 核對同一固定文件候選的八節及字面案例，保存 evidence。八節皆實核才可 mark-spec-ready。產品檢查獨立。缺陷交原作者修訂，重審新 head。
 
