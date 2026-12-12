@@ -109,7 +109,7 @@
 5. 每週總額 `weeklyTotal` = 未調整合計 × 調整因子，半捨入（half-up）到最接近的 0.10 美元；恰落中間（如 143.55 美元）取較大者。調整金額 `sizeAdjustmentWeekly` = 每週總額 − 未調整合計（可為負，以 0.10 美元為單位）。
 6. 每月總額 `monthlyTotal` = 每週總額 × 4.333（USDA 報告註腳 3 的換算因子），半捨入到最接近的 0.10 美元。每月總額由本工具的每週總額算出，不由各組每月小計加總。
 7. 每人每週 `perPersonWeekly` = 每週總額 ÷ 全戶人數，半捨入到分（0.01 美元）；每人每月 `perPersonMonthly` = 每月總額 ÷ 全戶人數，半捨入到分；每日平均 `dailyAverage` = 每週總額 ÷ 7，半捨入到分。
-8. 明細 `breakdown`：僅列人數大於 0 的組，依輸入欄位順序排列；每列 `{group,count,weeklyPerPerson,weeklySubtotal,monthlySubtotal}`，其中 `weeklySubtotal` = 人數 × 每人每週費用（調整前），`monthlySubtotal` = 該組每週小計 × 4.333，半捨入到最接近的 0.10 美元。明細小計為調整前金額；明細每月小計之和可能與每月總額相差 0.10–0.40 美元，此為捨入所致，不是錯誤。
+8. 明細 `breakdown`：僅列人數大於 0 的組，依輸入欄位順序排列；每列 `{group,count,weeklyPerPerson,weeklySubtotal,monthlySubtotal}`，其中 `weeklySubtotal` = 人數 × 每人每週費用（調整前），`monthlySubtotal` = 該組每週小計 × 4.333，半捨入到最接近的 0.10 美元。明細小計為調整前金額；另列戶量調整後總額。差額包含戶量調整與分步捨入，沒有固定上限保證。例如 single-adult-male-thrifty 調整前 319.30，調整後 383.00，相差 63.70 美元。
 
 結果 `{plan,householdSize,sizeFactor,unadjustedWeekly,sizeAdjustmentWeekly,weeklyTotal,monthlyTotal,perPersonWeekly,perPersonMonthly,dailyAverage,breakdown}`。全部金額為美元 JSON 數字；每週／每月總額與小計精確到 0.10 美元，每人與每日平均精確到 0.01 美元。機器值不隨 locale 改。
 
@@ -192,7 +192,7 @@
 
 ## handoff
 
-本份交付文件。固定保存 [SPEC.md](SPEC.md)、[BRIEF.md](BRIEF.md)、[fixtures.json](fixtures.json) 及 [AUTHOR-CHECK.md](AUTHOR-CHECK.md)，registry document 指向實際 GitHub commit。主頁基線 [固定 README](https://github.com/KYStr/glossquote-labs-home/blob/db626e48/README.md)。開工與送審前重讀遠端規則、registry、基線和既有 owner，檢查新增範圍。
+本份交付文件。固定保存 [SPEC.md](SPEC.md)、[BRIEF.md](BRIEF.md)、[fixtures.json](fixtures.json) 及 [AUTHOR-CHECK.md](AUTHOR-CHECK.md)，registry document 指向實際 GitHub commit。主頁基線 [固定 README](https://github.com/KYStr/glossquote-labs-home/blob/26525d5f6380915ea95dde879dec769442db0d95/README.md)。原文件參照版本 `db626e48`。開工與送審前重讀遠端規則、registry、基線和既有 owner，檢查新增範圍。
 
 非作者 reviewer 核對同一固定文件候選的八節及字面案例，保存 evidence。八節皆實核才可 mark-spec-ready。產品檢查獨立。缺陷交原作者修訂，重審新 head。
 
