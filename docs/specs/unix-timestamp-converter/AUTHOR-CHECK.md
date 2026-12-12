@@ -46,3 +46,7 @@
 
 - 產品交驗、Chrome/Edge、正式 HTTPS/SEO、Network/Storage、原生對話及部署皆 NOT_RUN，九項產品分數 null。未固定候選或未獨評前不計 ready。
 - 方法二腳本（`/tmp/utc_recompute.py`、`/tmp/utc_check.py`）為作者驗算用，未進 repo；fixtures 的 expected 不由產品程式產生。
+
+
+## 主統籌修訂（原自查僅限舊版）
+Reject display year overflow and floor negative Unix seconds。新增 taipei-overflow, lower-bound, last-local-ms, negative-fraction，共 21 案，待獨審，未驗產品。

@@ -78,7 +78,7 @@ MVP 必做：兩個方向的轉換、單位選擇（秒／毫秒／自動判別�
 轉換規則（全部釘版）：
 
 1. 紀元：Unix 時間戳 0 = 1970-01-01T00:00:00Z。曆法為前推格里曆（proleptic Gregorian）；閏年規則：能被 4 整除且（不能被 100 整除或能被 400 整除）。每日固定 86,400 秒（POSIX 定義，忽略閏秒）。
-2. 範圍：日期 0001-01-01 至 9999-12-31。秒數範圍 −62,135,596,800 至 253,402,300,799；毫秒數範圍 −62,135,596,800,000 至 253,402,300,799,999。超出為 RANGE。
+2. 範圍：日期 0001-01-01 至 9999-12-31。秒數範圍 −62,135,596,800 至 253,402,300,799；毫秒數範圍 −62,135,596,800,000 至 253,402,300,799,999。超出為 RANGE。任何必要顯示列（含去重後的選定時區）若超出 0001–9999，整次失敗 RANGE，時間戳方向 field=timestamp，日期方向 field=date，row=null，不輸出部分結果。timestampSeconds = floor(timestampMs / 1000)，負餘數向下取整。
 3. 單位判別（`unit` 為 `auto` 時）：取整數部分絕對值 N。N ≥ 10^12 判為毫秒；N < 10^11 判為秒；10^11 ≤ N < 10^12 為 AMBIGUOUS_UNIT，field=`timestamp`，須改選明確單位。`unit` 為 `seconds` 時接受整數秒或小數秒（小數 1–3 位，換算毫秒：0.5 s = 500 ms）；為 `milliseconds` 時只接受整數毫秒，小數點即 INTEGER_FORMAT。
 4. 民用 ↔ 絕對時刻的換算使用整數日數算法（Howard Hinnant 的 `days_from_civil`／`civil_from_days`，或等價整數算法），以 BigInt 或等價整數運算進行，禁止用浮點秒數換算、禁止依賴 host 時區。毫秒部分獨立以整數攜帶：負時間戳的小數部分向負無限方向取整（例如 −1.5 s = −1,500 ms；−0.001 s = −1 ms）。
 5. 時區偏移一律以 `Intl.DateTimeFormat` 帶明確 `timeZone` 取用瀏覽器內建 IANA 時區資料庫；Asia/Taipei 固定 +08:00、無日光節約。日期時間 → 時間戳時，先以該時區偏移猜測 UTC 時刻，格式化回本地時間比對，迭代修正至收斂；收斂後仍不符即為缺失時段；兩個偏移都收斂即為重疊時段，採較早者（UTC 時刻較小者）。
@@ -119,7 +119,7 @@ MVP 必做：兩個方向的轉換、單位選擇（秒／毫秒／自動判別�
 
 ## tests
 
-驗收輸入見 [fixtures.json](fixtures.json)。14 個字面核心案例與 3 個 controller 案例。對每個 expected 深度比對，下載用獨立序列化驗 bytes 和 SHA-256。不得用產品程式產生 expected。
+驗收輸入見 [fixtures.json](fixtures.json)。18 個字面核心案例與 3 個 controller 案例。對每個 expected 深度比對，下載用獨立序列化驗 bytes 和 SHA-256。不得用產品程式產生 expected。
 
 | 案例 ID | 驗證行為 |
 | --- | --- |
@@ -137,6 +137,10 @@ MVP 必做：兩個方向的轉換、單位選擇（秒／毫秒／自動判別�
 | `invalid-date` | 2026-02-29 不存在 |
 | `out-of-range` | 超出 9999-12-31 報錯 |
 | `custom-format` | 自訂格式 token 輸出 |
+| `taipei-overflow` | taipei-overflow RANGE |
+| `lower-bound` | lower-bound |
+| `last-local-ms` | last-local-ms |
+| `negative-fraction` | negative-fraction |
 | `state-dirty-error` | 先產出真結果，再改為無效輸入，舊結果及所有下載立即失效。 |
 | `state-cancel-late` | 延遲成功後取消，舊回傳不能復活，重設回預設值。 |
 | `state-replace-late` | 新工作失敗後收到上一份工作的成功，保留目前錯誤。 |
@@ -164,7 +168,7 @@ MVP 必做：兩個方向的轉換、單位選擇（秒／毫秒／自動判別�
 
 ## handoff
 
-本份交付文件。固定保存 [SPEC.md](SPEC.md)、[BRIEF.md](BRIEF.md)、[fixtures.json](fixtures.json) 及 [AUTHOR-CHECK.md](AUTHOR-CHECK.md)，registry document 指向實際 GitHub commit。主頁基線 [固定 README](https://github.com/KYStr/glossquote-labs-home/blob/6263e103/README.md)。開工與送審前重讀遠端規則、registry、基線和既有 owner，檢查新增範圍。
+本份交付文件。固定保存 [SPEC.md](SPEC.md)、[BRIEF.md](BRIEF.md)、[fixtures.json](fixtures.json) 及 [AUTHOR-CHECK.md](AUTHOR-CHECK.md)，registry document 指向實際 GitHub commit。主頁基線 [固定 README](https://github.com/KYStr/glossquote-labs-home/blob/26525d5f6380915ea95dde879dec769442db0d95/README.md)。修訂前候選 `0e19c6f42716eebdb1245486f94dc65af8cdbe4b`。開工與送審前重讀遠端規則、registry、基線和既有 owner，檢查新增範圍。
 
 非作者 reviewer 核對同一固定文件候選的八節及字面案例，保存 evidence。八節皆實核才可 mark-spec-ready。產品檢查獨立。缺陷交原作者修訂，重審新 head。
 
