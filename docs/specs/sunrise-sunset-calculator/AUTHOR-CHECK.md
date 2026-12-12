@@ -22,3 +22,7 @@
   7. 太陽正午納入輸出（概念筆記 §31 明列），太陽正午不等於 12:00 一點已寫入 FAQ。
 
 - 產品交驗、Chrome/Edge、正式 HTTPS/SEO、Network/Storage、原生對話及部署皆 NOT_RUN，分數 null。未固定候選或未獨評前不計 ready。
+
+
+## 主統籌修訂（原自查僅限舊版）
+Retain signed multi-day offsets across the date line。新增 west-date-line, east-date-line，共 16 案，待獨審，未驗產品。
