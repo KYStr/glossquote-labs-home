@@ -92,7 +92,7 @@
 | 咖啡機 4 杯 Coffee Maker (4 cup) | 600 | 600 |
 
 - 釘版常數：安全裕度 SAFETY_MARGIN = 1.25（25%）。取 25% 的理由：連續負載 ≤ 額定容量的 80%（1 ÷ 1.25 = 0.8）是常見的發電機運轉守則，本工具將其釘為固定值；此為作者釘版選擇，不是法定標準。功率因數 POWER_FACTOR = 0.8（發電機銘牌 kVA 的標準功率因數；kVA = kW ÷ 0.8）。市售規格表見 inputsOutputs 第 12 步。
-- 突波只加最大單一增量：Honda 指南的用電管理建議是馬達依序啟動、不要同時啟動；同時啟動多台馬達不在本工具範圍內，畫面以 FAQ 明示「請依序啟動馬達」。突波本身已是最壞情況（全部負載運轉中＋最大一台啟動），故突波 kVA 不再疊加 25% 裕度；裕度只保護連續運轉。
+- 突波只加最大單一增量：Honda 指南的用電管理建議是馬達依序啟動、不要同時啟動；同時啟動多台馬達不在本工具範圍內，畫面以 FAQ 明示「請依序啟動馬達」。突波本身已是最壞情況（全部負載運轉中＋最大單台啟動增量），故突波 kVA 不再疊加 25% 裕度；裕度只保護連續運轉。
 - 數值運算：瓦數全為整數；requiredRunningW 以整數運算 ceil(totalRunningW × 5 ÷ 4)；kVA 以整數運算 ceil(W × 10 ÷ 800) ÷ 10 再格式化為恰 1 位小數字串。禁止二進位浮點決定任何一位小數。除上述兩處無條件進位外無其他捨入。
 - 工作開始先使舊結果失效並遞增世代號。Node 建置時從固定 source bytes 嵌入純核心及固定訊息處理器，頁面載入後從該固定字串建立 module Worker Blob URL。禁止使用者內容參與程式、eval、new Function 或動態 import。測試 import 同一份核心。
 - Worker 每次只收目前快照及世代號。取消、換來源、重設、替換或 pagehide 時 terminate 並釋放結果及 URL。只收目前世代且 busy 的結果。成功後也停止 Worker。bfcache 回來重設。不能取消的 File.arrayBuffer 晚到也丟棄。明確點下載才建 Blob URL，30 秒內撤銷，結果失效即提早撤銷。
@@ -117,7 +117,7 @@
 
 ## tests
 
-驗收輸入見 [fixtures.json](fixtures.json)。14 個字面核心案例（含 5 個錯誤案例）與 3 個 controller 案例。對每個 expected 深度比對，下載用獨立序列化驗 bytes 和 SHA-256。不得用產品程式產生 expected。
+驗收輸入見 [fixtures.json](fixtures.json)。15 個字面核心案例（含 5 個錯誤案例）與 3 個 controller 案例。對每個 expected 深度比對，下載用獨立序列化驗 bytes 和 SHA-256。不得用產品程式產生 expected。
 
 | 案例 ID | 驗證行為 |
 | --- | --- |
@@ -135,6 +135,7 @@
 | `error-running-zero` | 運轉瓦數 0，RANGE |
 | `error-decimal-watts` | 瓦數小數，INTEGER_FORMAT |
 | `error-too-many-rows` | 13 列，ROW_LIMIT |
+| `different-maxima` | A 啟動最高但 B 增量最大，482 + 1008 = 1490 |
 | `state-dirty-error` | 先產出真結果，再改為無效輸入，舊結果及所有下載立即失效。 |
 | `state-cancel-late` | 延遲成功後取消，舊回傳不能復活，重設回預設值。 |
 | `state-replace-late` | 新工作失敗後收到上一份工作的成功，保留目前錯誤。 |
@@ -154,7 +155,7 @@
 兩語靜態內容與正式 gate（目前 NOT_RUN）
 
 - 繁中 lang=zh-Hant，H1「發電機容量試算」，title「發電機容量試算｜Gloss Tools」，description「停電備援或露營用電前，先確認要買多大的發電機：列出家電的運轉與啟動瓦數，算出總運轉瓦數、啟動突波與建議 kVA。」。英文 lang=en，H1 “Generator Size Calculator”，title “Generator Size Calculator | Gloss Tools”，description “Before buying a generator for backup, camping or a job site, check the size you need from your appliances' running and starting watts.”。兩頁靜態呈現操作、限制、FAQ。全部狀態及錯誤使用對等本地化訊息。
-- FAQ。為什麼只加最大一台的啟動瓦數？馬達依序啟動時，同一時間只有一台在啟動；同時啟動多台馬達不在本工具範圍內，請分開順序啟動。 / Why add only the largest starting watts? When motors start one at a time, only one is starting at any moment; starting several motors at once is out of scope — stagger the starts.
+- FAQ。為什麼只加最大單台啟動增量（啟動瓦數減運轉瓦數）？馬達依序啟動時，同一時間只有一台在啟動；同時啟動多台馬達不在本工具範圍內，請分開順序啟動。 / Why add only the largest single increase (starting watts minus running watts)? When motors start one at a time, only one is starting at any moment; starting several motors at once is out of scope — stagger the starts.
 - FAQ。25% 安全裕度與功率因數 0.8 是什麼？裕度讓連續負載不超過額定容量的 80%；功率因數 0.8 是發電機銘牌 kVA 的標準換算值，kVA = kW ÷ 0.8。兩者皆為本工具釘版的固定值。 / What are the 25% safety margin and 0.8 power factor? The margin keeps continuous load at or below 80% of the rated capacity; 0.8 is the standard nameplate power factor for generators, kVA = kW ÷ 0.8. Both are fixed values pinned by this tool.
 - FAQ。這能取代專業電氣評估嗎？不能，這是依銘牌近似值的選型估算；實際接線、啟動順序與容量請依家電與發電機銘牌及專業人員確認。 / Does this replace a professional electrical assessment? No, it is a sizing estimate from nameplate approximations; confirm wiring, start order and capacity against the appliance and generator nameplates and a professional.
 - 候選 /index.html、/en/index.html 帶 robots meta 與 X-Robots-Tag noindex,nofollow。無 production canonical、hreflang 或 sitemap。語言連結只帶路徑。
@@ -162,7 +163,7 @@
 
 ## handoff
 
-本份交付文件。固定保存 [SPEC.md](SPEC.md)、[BRIEF.md](BRIEF.md)、[fixtures.json](fixtures.json) 及 [AUTHOR-CHECK.md](AUTHOR-CHECK.md)，registry document 指向實際 GitHub commit。主頁基線以開工時讀回的遠端 `codex/initial-publication` head 為準。開工與送審前重讀遠端規則、registry、基線和既有 owner，檢查新增範圍。
+本份交付文件。固定保存 [SPEC.md](SPEC.md)、[BRIEF.md](BRIEF.md)、[fixtures.json](fixtures.json) 及 [AUTHOR-CHECK.md](AUTHOR-CHECK.md)，registry document 指向實際 GitHub commit。主頁基線 [固定 README](https://github.com/KYStr/glossquote-labs-home/blob/26525d5f6380915ea95dde879dec769442db0d95/README.md)。修訂前候選 `b2310876b59962a50dd43d4afdd53a3a80fe4cb7`。開工與送審前重讀遠端規則、registry、基線和既有 owner，檢查新增範圍。
 
 非作者 reviewer 核對同一固定文件候選的八節及字面案例，保存 evidence。八節皆實核才可 mark-spec-ready。產品檢查獨立。缺陷交原作者修訂，重審新 head。
 
