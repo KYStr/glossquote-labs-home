@@ -1,0 +1,196 @@
+[
+  {
+    "case": "bounded-exponential",
+    "input": {
+      "budget": "5500",
+      "timeout": "1000",
+      "attemptLimit": "5",
+      "initialDelay": "500",
+      "factor": "2",
+      "maxDelay": "1200"
+    },
+    "field": "attempts.1.endMs",
+    "expected": 2500,
+    "actual": 2500,
+    "expression": "1000+500+1000",
+    "pages": {
+      "public/en/index.html": {
+        "lang": "en",
+        "robots": "noindex, nofollow",
+        "links": [
+          "../index.html",
+          "../../en/"
+        ],
+        "fields": [
+          "field-budget",
+          "field-timeout",
+          "field-attemptLimit",
+          "field-initialDelay",
+          "field-factor",
+          "field-maxDelay"
+        ],
+        "labels": [
+          "field-budget",
+          "field-timeout",
+          "field-attemptLimit",
+          "field-initialDelay",
+          "field-factor",
+          "field-maxDelay"
+        ],
+        "live": [
+          "error-budget",
+          "error-timeout",
+          "error-attemptLimit",
+          "error-initialDelay",
+          "error-factor",
+          "error-maxDelay",
+          "status",
+          "page-label"
+        ],
+        "external": [],
+        "duplicate": [],
+        "unresolved": []
+      },
+      "public/index.html": {
+        "lang": "zh-Hant",
+        "robots": "noindex, nofollow",
+        "links": [
+          "./en/index.html",
+          "../../"
+        ],
+        "fields": [
+          "field-budget",
+          "field-timeout",
+          "field-attemptLimit",
+          "field-initialDelay",
+          "field-factor",
+          "field-maxDelay"
+        ],
+        "labels": [
+          "field-budget",
+          "field-timeout",
+          "field-attemptLimit",
+          "field-initialDelay",
+          "field-factor",
+          "field-maxDelay"
+        ],
+        "live": [
+          "error-budget",
+          "error-timeout",
+          "error-attemptLimit",
+          "error-initialDelay",
+          "error-factor",
+          "error-maxDelay",
+          "status",
+          "page-label"
+        ],
+        "external": [],
+        "duplicate": [],
+        "unresolved": []
+      }
+    },
+    "staticMatches": [],
+    "testsPassed": 53,
+    "filesVerified": 27,
+    "testRuns": [
+      {
+        "file": "test/controller.test.mjs",
+        "passed": 11,
+        "tapSHA256": "944c383e1328d109a79f95386c7240c7fc330f9674dfa42bf756fa4633f2c102",
+        "subtests": [
+          "fixture state-dirty-error",
+          "fixture state-cancel-late",
+          "fixture state-replace-late",
+          "edit during busy terminates the worker, goes dirty, and drops the late reply",
+          "running while busy replaces the worker",
+          "cancel when not busy is a no-op",
+          "worker error becomes WORKER_ERROR and keeps the draft",
+          "a createWorker throw becomes WORKER_ERROR",
+          "loadExample fills the first fixture case and waits for a manual run",
+          "reset from success restores defaults and empty state",
+          "edit from empty stays empty; edit from error goes dirty"
+        ]
+      },
+      {
+        "file": "test/core.test.mjs",
+        "passed": 38,
+        "tapSHA256": "ff6280054822f91b3b57960801cb3ade3ec8db171807c092da0f245e015b0d40",
+        "subtests": [
+          "fixture bounded-exponential: 延遲上限與第一次超界",
+          "fixture exact-budget: 最後一次恰好等於預算",
+          "fixture no-first: 零預算不保留第一次",
+          "fixture zero-cap: 延遲上限零，倍率不影響",
+          "fixture fixed-delay: 倍率 1，固定且受 cap 限制",
+          "fixture too-many: 嘗試次數上限",
+          "fixture decimal-factor: 不接受小數倍率",
+          "cap smaller than initial delay applies from the second attempt",
+          "first attempt ending one millisecond past the budget is rejected",
+          "attemptLimit 16 is accepted and fills exactly",
+          "uncapped exponential growth is computed exactly (BigInt path)",
+          "defaults produce four fitting attempts and a first rejection at 5",
+          "budget at its legal maximum is accepted",
+          "validation: budget over range",
+          "validation: timeout zero",
+          "validation: timeout over range",
+          "validation: attemptLimit zero",
+          "validation: initialDelay over range",
+          "validation: factor zero",
+          "validation: factor nine",
+          "validation: maxDelay over range",
+          "validation: double zero",
+          "validation: leading zero",
+          "validation: leading space",
+          "validation: trailing space",
+          "validation: plus sign",
+          "validation: minus sign",
+          "validation: decimal",
+          "validation: exponent",
+          "validation: empty",
+          "validation: nine units",
+          "validation: lone high surrogate",
+          "validation: lone low surrogate",
+          "validation: valid surrogate pair is not a digit",
+          "validation: capacity beats surrogate (nine units incl. lone surrogate)",
+          "validation order follows the SPEC field order",
+          "schema: missing, extra, mistyped, and accessor inputs",
+          "accepted ends never exceed the budget; removing the cap never shortens a delay"
+        ]
+      },
+      {
+        "file": "test/report.test.mjs",
+        "passed": 4,
+        "tapSHA256": "252eeec5d9976fc6ca423e7fb634ea8499f1665108724d25c869c12f5fe3eefa",
+        "subtests": [
+          "bounded-exponential report is canonical compact JSON with one trailing LF",
+          "exact-budget report keeps nextRejected null and the same key order",
+          "an oversized result is OUTPUT_LIMIT and produces no text",
+          "key order does not depend on insertion order"
+        ]
+      }
+    ],
+    "excluded": [],
+    "command": "node --permission --allow-fs-read=<src> [--allow-fs-read=<pinned-spec>] --test --test-isolation=none --test-reporter=tap <file>",
+    "preview": [
+      "node",
+      "scripts/build.mjs",
+      "--mode",
+      "preview"
+    ],
+    "attempts": 2,
+    "generated": {
+      "index.html": "a6667ca03c7b0a35afb99708bd3dda01d9da5dc0ea75dd3f21c394ba8b168403",
+      "robots.txt": "331ea9090db0c9f6f597bd9840fd5b171830f6e0b3ba1cb24dfa91f0c95aedc1",
+      "en/index.html": "fddf7a6221d969e9c4394168eede492fb8be57d4110ab5167c28703a77b84eb5",
+      "js/app.js": "3c04f40bc3b0ececc058679a8c28f87090f9df74d490dd95220ffbb7cf6779aa",
+      "js/controller.mjs": "ab45cc94682794188177710f87a553ca2e3305372f2406cac341a421c9a01da6",
+      "js/worker-handler.mjs": "cc2158120cf8c0991242743475071d0366a40301403fe74f8523365e1e014e1f",
+      "js/worker-source.js": "c7aaacd803c5d218e4f01eb6cc0f74953490cc6864fd956be78ec7c3b6d28955",
+      "styles/app.css": "74dc08b708ad16d406057a56e86d74cd655928007ca0bdc9bf20d6359210d5d4",
+      "js/core/retry.mjs": "f520749d6d0011926da8789a97d5a5e041280c05100126dad7253dd4d85c8ea8"
+    },
+    "checkedInFolder": "dist-preview",
+    "differences": [],
+    "browser": "NOT_RUN_USER_FOCUS_INCIDENT",
+    "authorEvidenceLine": 59
+  }
+]

@@ -1,0 +1,161 @@
+[
+  {
+    "case": "event-ticket-ranges.mixed",
+    "input": {
+      "digits": 4,
+      "issued": {
+        "first": "0001",
+        "last": "0010"
+      },
+      "bundles": [
+        {
+          "name": "A",
+          "first": "0001",
+          "last": "0004"
+        },
+        {
+          "name": "B",
+          "first": "0004",
+          "last": "0006"
+        },
+        {
+          "name": "C",
+          "first": "0008",
+          "last": "0011"
+        }
+      ]
+    },
+    "field": "uniqueCovered",
+    "expected": 9,
+    "actual": 9,
+    "expression": "len((set(range(1,5))|set(range(4,7))|set(range(8,12)))&set(range(1,11)))",
+    "pages": {
+      "public/en/index.html": {
+        "lang": "en",
+        "robots": "noindex, nofollow",
+        "links": [
+          "../../en/",
+          "../index.html"
+        ],
+        "fields": [
+          "digits",
+          "issued-first",
+          "issued-last"
+        ],
+        "labels": [
+          "digits",
+          "issued-first",
+          "issued-last"
+        ],
+        "live": [
+          "status"
+        ],
+        "external": [],
+        "duplicate": [],
+        "unresolved": []
+      },
+      "public/index.html": {
+        "lang": "zh-Hant",
+        "robots": "noindex, nofollow",
+        "links": [
+          "../../",
+          "./en/index.html"
+        ],
+        "fields": [
+          "digits",
+          "issued-first",
+          "issued-last"
+        ],
+        "labels": [
+          "digits",
+          "issued-first",
+          "issued-last"
+        ],
+        "live": [
+          "status"
+        ],
+        "external": [],
+        "duplicate": [],
+        "unresolved": []
+      }
+    },
+    "staticMatches": [],
+    "testsPassed": 36,
+    "filesVerified": 24,
+    "testRuns": [
+      {
+        "file": "test/core.test.mjs",
+        "passed": 36,
+        "tapSHA256": "f9a2f517f9c9f80090c01dd6fa6c97a04272a739420d5124cf4e6a6974d7710a",
+        "subtests": [
+          "fixtures file: 8 cases with the pinned ids",
+          "solve fixture: event-ticket-ranges.mixed",
+          "solve fixture: event-ticket-ranges.two-edges",
+          "solve fixture: event-ticket-ranges.upper-edge",
+          "solve fixture: event-ticket-ranges.empty-bundles",
+          "solve fixture: event-ticket-ranges.wrong-width",
+          "solve fixture: event-ticket-ranges.backwards",
+          "flow fixture: event-ticket-ranges.dirty-after-edit",
+          "flow fixture: event-ticket-ranges.cancel-then-late",
+          "issued length equals uniqueCovered + missingCount",
+          "adjacent segments with the same bundle set merge",
+          "three-way overlap counts two extra copies per ticket",
+          "outside segments keep bundle input order, lower before higher",
+          "a bundle fully outside still counts only as outside",
+          "all-zero serials are allowed",
+          "digits: wrong types are TYPE",
+          "digits: out of range is RANGE",
+          "root must be an object",
+          "unknown root key is SHAPE at the root path",
+          "missing root key is SHAPE at that key path",
+          "unknown issued key is SHAPE at /issued; missing serial key at its path",
+          "unknown bundle key is SHAPE at the row path; missing key at its path",
+          "bundles must be an array; more than 64 rows is RANGE",
+          "serial: non-string is TYPE; wrong width or characters are SYNTAX",
+          "normalizeName trims U+0020 and NFC-normalizes",
+          "name: empty or over 24 code points is RANGE",
+          "name: bad first or rest characters are TYPE",
+          "duplicate normalized names report DUPLICATE at the second row",
+          "issued backwards is ORDER at /issued/last",
+          "issued ORDER is checked before bundle ORDER",
+          "SIZE: input over 65536 UTF-8 bytes is rejected at the root",
+          "flow: reset returns to empty",
+          "flow: fail keeps the draft and enters error; a later edit returns to dirty",
+          "flow: a stale error reply cannot overwrite a newer state",
+          "flow: cancel while idle is a no-op; resubmit while busy is ignored",
+          "flow: core error settles as error phase"
+        ]
+      }
+    ],
+    "excluded": [],
+    "command": "node --permission --allow-fs-read=<src> [--allow-fs-read=<pinned-spec>] --test --test-isolation=none --test-reporter=tap <file>",
+    "preview": [
+      "node",
+      "scripts/build.mjs",
+      "--mode",
+      "preview"
+    ],
+    "attempts": 2,
+    "generated": {
+      "index.html": "f845e437acd4ff9a6c83e37206ee546979cb3fa30eb17bfa352e596101bcd4d8",
+      "robots.txt": "331ea9090db0c9f6f597bd9840fd5b171830f6e0b3ba1cb24dfa91f0c95aedc1",
+      "en/index.html": "bac81ed3f7b9edee0c1b37eb815fd072d297f25ef67826c56b72ab41357b3b1f",
+      "js/app.js": "e68d51f7957b2d5f030c7a5591264fcc13edff1fc9edae1612bde9747da930a6",
+      "styles/app.css": "122b343f55a73946ada5070422cd605640f483e9ea0cc0ae8e8e85b69da6bdc3",
+      "js/core/flow.mjs": "8c81feb7f94fcf6f1d8ec68ee1eee65ea8b9b0fc7026b0b51d40f23311502806",
+      "js/core/i18n.mjs": "56bc931f25f7a5d3c473c088099f7f482bafbe9d57f40bcab0c26176b548e4f1",
+      "js/core/solve.mjs": "d6d9927180c15d3b936d0a9ec00ad4fcb26f14fd06b45fccb8a23c2884057972"
+    },
+    "checkedInFolder": "dist",
+    "differences": [
+      {
+        "file": "dist/js/core/i18n.mjs",
+        "committedSHA256": "af6db9b9926c43cf347035c8b6aa194e46899e3e71dd56ddcf886daa8a7da5bc",
+        "rebuiltSHA256": "56bc931f25f7a5d3c473c088099f7f482bafbe9d57f40bcab0c26176b548e4f1",
+        "commentsOnly": true
+      }
+    ],
+    "browser": "NOT_RUN_USER_FOCUS_INCIDENT",
+    "authorEvidenceLine": 63
+  }
+]

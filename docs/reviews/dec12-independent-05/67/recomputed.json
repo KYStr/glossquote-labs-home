@@ -1,0 +1,165 @@
+[
+  {
+    "case": "S01",
+    "input": [
+      "#card .title",
+      ".card h2.title"
+    ],
+    "field": "pair",
+    "expected": [
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        2,
+        1
+      ]
+    ],
+    "actual": [
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        2,
+        1
+      ]
+    ],
+    "expression": "[spec('#card .title'),spec('.card h2.title')]",
+    "pages": {
+      "src/en/index.html": {
+        "lang": "en",
+        "robots": "",
+        "links": [
+          "/index.html"
+        ],
+        "fields": [
+          "left-input",
+          "right-input",
+          "summary-text"
+        ],
+        "labels": [
+          "left-input",
+          "right-input",
+          "summary-text"
+        ],
+        "live": [
+          "status"
+        ],
+        "external": [],
+        "duplicate": [],
+        "unresolved": []
+      },
+      "src/index.html": {
+        "lang": "zh-Hant",
+        "robots": "",
+        "links": [
+          "/en/index.html"
+        ],
+        "fields": [
+          "left-input",
+          "right-input",
+          "summary-text"
+        ],
+        "labels": [
+          "left-input",
+          "right-input",
+          "summary-text"
+        ],
+        "live": [
+          "status"
+        ],
+        "external": [],
+        "duplicate": [],
+        "unresolved": []
+      }
+    },
+    "staticMatches": [],
+    "testsPassed": 29,
+    "filesVerified": 22,
+    "testRuns": [
+      {
+        "file": "tests/controller.test.mjs",
+        "passed": 8,
+        "tapSHA256": "84ea3da99cc7a09a3152bf68cae83de43cd3edcc88b0662baef06365a490585e",
+        "subtests": [
+          "initial state is idle with the documented defaults",
+          "edit moves to dirty and clears any previous result and errors",
+          "compare success stores the structured result",
+          "compare failure stores errors and names the first invalid field (L before R)",
+          "identical text still compares into two distinct analyses",
+          "reset restores exact initial strings, clears state, collapses details",
+          "language switch preserves raw text, phase, result, errors, disclosure state",
+          "pagehide semantics: clear results/errors, keep raw, require new Compare"
+        ]
+      },
+      {
+        "file": "tests/core.test.mjs",
+        "passed": 13,
+        "tapSHA256": "d9352f12f285a499c5bf13d0434eec4521e1c9c11dbaa5917103ff3f5e648e88",
+        "subtests": [
+          "S01-S18 author fixtures: exact triples",
+          "comparisons and firstDifference",
+          "summary template is exact and language-invariant",
+          "tree spans: S01, S05, S07, S17 literals",
+          "error catalogue: exact code and offset for every SPEC example",
+          "character scan precedes structural parsing",
+          "length: 1024 accepted, 1025 LENGTH, left checked first, scan order",
+          "both fields analyzed; at most one error per field",
+          "schema defenses: shape, prototypes, symbols, accessors never invoked",
+          "case rules: pseudo names fold, identifiers keep case",
+          "lexicographic, not componentwise; ties never multiply",
+          "stress inputs from SPEC §7 stay exact",
+          "direct core strings keep CR/LF exactly; whitespace is the closed set"
+        ]
+      },
+      {
+        "file": "tests/ui.test.mjs",
+        "passed": 8,
+        "tapSHA256": "1a2f88bc0bce65213a759b94981af434c44141695a3c02309b2d202e60d75064",
+        "subtests": [
+          "initial render: idle status, defaults present, no result",
+          "compare renders exact summary, prose, triples and trees",
+          "where annotation is rendered and editing clears the result at once",
+          "failure shows the error summary and focuses the first invalid field",
+          "repair and re-compare recovers; reset restores the documented state",
+          "unmodified language activation preserves raw/result/disclosure and switches strings",
+          "modified language activation is left to the browser (fresh page)",
+          "pagehide clears results and demands a fresh compare; reset works in English too"
+        ]
+      }
+    ],
+    "excluded": [
+      "tests/build.test.mjs",
+      "tests/serve.test.mjs"
+    ],
+    "command": "node --permission --allow-fs-read=<src> [--allow-fs-read=<pinned-spec>] --test --test-isolation=none --test-reporter=tap <file>",
+    "preview": [
+      "node",
+      "scripts/build.mjs",
+      "--mode=preview"
+    ],
+    "attempts": 2,
+    "generated": {
+      "index.html": "80cb256c0676f2043d5e53ecf36fe88d64e63338aee26f68f0c58590a4736281",
+      "robots.txt": "331ea9090db0c9f6f597bd9840fd5b171830f6e0b3ba1cb24dfa91f0c95aedc1",
+      "sitemap.xml": "1214c52cace28c40b45da48b46ef96fe9ad1bb0584cde1ba6f66c9a70a5ed5df",
+      "_headers": "255d91898133212ea47964d0b5e54a53abbd7fc1d8a537684216807f1c4c06a7",
+      "assets/app.mjs": "e19e90947bb21af87ee4145b5e6150fed3f63f665289d1d7a51e8e3468db3fe6",
+      "assets/controller.mjs": "53c6b6f53d317bd6b9b85ac36f265192c2879d303c1d2b5a41c95346d300054a",
+      "assets/core.mjs": "d787f829810bca59acf57461cad5bd5cd4fb4bcde6d23faa6f7ceedeeaf87b77",
+      "assets/styles.css": "d75fca846bb85321b0c196cc59f6a27ee756011dd9c1733d241e8c6f304ba98e",
+      "assets/texts.mjs": "10d2b77a6c82d3d7f4d09682e63f872b774c3f065ebebb5d63e788a9db71221a",
+      "en/index.html": "d07a39c60e8747c30117797eff863f704b889c825a390cdcf0defb7383211143"
+    },
+    "checkedInFolder": null,
+    "differences": [],
+    "browser": "NOT_RUN_USER_FOCUS_INCIDENT",
+    "authorEvidenceLine": 91
+  }
+]

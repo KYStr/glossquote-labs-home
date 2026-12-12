@@ -1,0 +1,213 @@
+{
+  "taskId": "labs-prod-range-coverage-audit-20261109",
+  "candidate": {
+    "repository": "KYStr/glossquote-labs-home",
+    "commit": "5324b59f62747e31dff1d8c8287658d28a70b79f",
+    "path": "tools/range-coverage-audit/VERIFICATION.md"
+  },
+  "reviewer": "local-codex:01a26923-d0ca-7123-a51d-30a8f03c8661",
+  "ackOperation": "dec12-ack-review-01a26923-d0ca-7123",
+  "prNumber": 108,
+  "pr": {
+    "state": "open",
+    "draft": true,
+    "head": "5324b59f62747e31dff1d8c8287658d28a70b79f",
+    "base": "8941a010da5722f0b4690487938c4e32d2a2587f",
+    "repo": "KYStr/glossquote-labs-home",
+    "files": 27,
+    "updated": "2026-11-09T07:58:41Z"
+  },
+  "reviewEvidenceOnly": true,
+  "registryWritten": false,
+  "verdict": "revision",
+  "requiredChecksComplete": false,
+  "rubricComplete": true,
+  "aspects": [
+    {
+      "id": "functionality",
+      "score": 85,
+      "evidence": "gap-and-overlap 的 spans.1.depth 依 sum(a<=3<b for a,b in [(0,4),(3,6),(8,10)]) 重算為 2。已跑離線測試 41 項通過。實際輸入和產物未驗。"
+    },
+    {
+      "id": "boundaries",
+      "score": 84,
+      "evidence": "通過的測試摘錄 “state-replace-late: newer error stands when the older success arrives late”。覆蓋以 TAP 名錄為準，未證明端點與回復全部通過。"
+    },
+    {
+      "id": "privacy",
+      "score": 64,
+      "evidence": "兩語入口未見外部腳本、圖片或框架連結。未實測頁面離開與隱藏時的 Network/Storage。"
+    },
+    {
+      "id": "security",
+      "score": 71,
+      "evidence": "核對固定來源，HTML 與 JS 未見直接 innerHTML 賦值、eval、持久化和請求等指定字面模式。未觀察安全標頭、執行隔離與動態輸出。"
+    },
+    {
+      "id": "usability",
+      "score": 63,
+      "evidence": "兩頁靜態表單共 6 欄。需重放 gap-and-overlap，核對結果讀取、改稿及復原，現無實測。"
+    },
+    {
+      "id": "accessibility",
+      "score": 62,
+      "evidence": "兩頁靜態狀態標記共 4 個，查無重複 id 或懸空 for、aria 關聯。無焦點順序、200% 和實測對比證據。"
+    },
+    {
+      "id": "localization-seo",
+      "score": 74,
+      "evidence": "入口語言與 robots 為 ['en noindex,nofollow', 'zh-Hant noindex,nofollow']。切換語言、錯誤及正式版中繼資料未實測。"
+    },
+    {
+      "id": "toolchain-provenance",
+      "score": 67,
+      "evidence": "固定 27 個 Git blob。Node v24.14.0 兩次預覽檔名與 SHA-256 一致。差異詳阻擋項。未執行測試檔 ['test/build.test.mjs']。未推定整套 check 通過。"
+    },
+    {
+      "id": "compatibility",
+      "score": 40,
+      "evidence": "VERIFICATION.md L76。NOT_RUN - Real-browser rendering/interaction, including the actual module-Worker run, Blob download byte verification, keyboard/focus walkthrough, 320… 本次 NOT_RUN_USER_FOCUS_INCIDENT。"
+    }
+  ],
+  "defect": "scripts/build.mjs L35 寫入平台分隔符。Windows 重建 dist-preview/build-info.json 的 SHA-256 為 44a8592c9afe…，交驗為 db929ebda9a1…。只把清單路徑 / 改為反斜線並依格式轉義即可重現差異。輸出與查核端同步正規化為 /，跨平台測試清單一致性。 VERIFICATION.md L76 起缺必要實測。以固定版本在核准隔離環境載入兩語頁，用 gap-and-overlap 核對 spans.1.depth=2，改為無效再復原，觀察舊結果、焦點與錯誤。按原規格補瀏覽器、鍵盤、縮放、裝置及 Network/Storage 記錄。證據缺口不表示已觀察到介面失敗。 未在本次隔離測試執行 test/build.test.mjs。同一 head 補驗這些檔及原要求的完整檢查。",
+  "nonblocking": "",
+  "files": {
+    "tools/range-coverage-audit/HANDOFF.md": {
+      "blob": "7de3fc5f900b51079f97644e7390201094eab600",
+      "sha256": "2702b8c0b6256b4d81dd0e5856b051e3744b003b6c2a9651ccb1aa99f940dbab",
+      "bytes": 5893
+    },
+    "tools/range-coverage-audit/VERIFICATION.md": {
+      "blob": "cb78e0e7c1ebb14e49d5666ec31337a28d3f59cd",
+      "sha256": "bb6592dbeecc934a5bb6c8a6e5f57e65d8e68ccd838e5bb56873be8baa87a6d6",
+      "bytes": 5065
+    },
+    "tools/range-coverage-audit/dist-preview/build-info.json": {
+      "blob": "323e176818b007b9c161dbc8b1a92cf7c0c0f9f4",
+      "sha256": "db929ebda9a198dd90cf9f8e8d9bd2a77a13d698f503a94cedabeb08afddbf38",
+      "bytes": 678
+    },
+    "tools/range-coverage-audit/dist-preview/en/index.html": {
+      "blob": "fbf8d955e326b090a287be94a045bd8cf505bd45",
+      "sha256": "5b5393586184c9483490849c116b715f09b14465d977427c34190bd6d4ae0c27",
+      "bytes": 7157
+    },
+    "tools/range-coverage-audit/dist-preview/index.html": {
+      "blob": "fc0d5b1f317d3ef7084feb3f70fa3d99cd908b41",
+      "sha256": "b3da7cfab837446f4179b3e809a8907b30a2643de7b946ec24113ba524aab9a6",
+      "bytes": 7097
+    },
+    "tools/range-coverage-audit/dist-preview/js/app.js": {
+      "blob": "a97f07db377e7273c2ffbd083e27d5d276ef7889",
+      "sha256": "5c9746d0379ba87dde74f9a881f543e7b635dbc8dcb63f6dbd6e7b62185cf84a",
+      "bytes": 23466
+    },
+    "tools/range-coverage-audit/dist-preview/js/core/controller.mjs": {
+      "blob": "f2914fc9af918c577582acf3131ff8065eaafa37",
+      "sha256": "afa8d4f61d14cb9646c7f0db8d64aafaa5e0bda17c866697ba379f0a6f846571",
+      "bytes": 3582
+    },
+    "tools/range-coverage-audit/dist-preview/js/core/range.mjs": {
+      "blob": "f9d5d7f66832d1f9df07a173016effebcdc6cc44",
+      "sha256": "c505e880cb62b89aa71259b37774d14a29b16f1800e8a8db3a564dde8379a169",
+      "bytes": 7744
+    },
+    "tools/range-coverage-audit/dist-preview/js/worker-source.mjs": {
+      "blob": "5ca188a984c44234797fa7980be97c761ab4b159",
+      "sha256": "8098abaffb8f072f8b8f5f81e27f282b6d4469b8a0194fabd561da70b4b61822",
+      "bytes": 1326
+    },
+    "tools/range-coverage-audit/dist-preview/styles/app.css": {
+      "blob": "7b8ed11043db05c8f21d7da66cc9e548e7b6beb1",
+      "sha256": "e7d7fd5c1591e3bdbabbb3c071f0db52c962b6ef85f1bfc56b307c6ea9944b4f",
+      "bytes": 8446
+    },
+    "tools/range-coverage-audit/package.json": {
+      "blob": "926fec440079b7c320afbaca3a8adddd75144223",
+      "sha256": "0fedb595501df10eb840559636317f8c3c6bb15f9bb32c9c75367a9797e61e6d",
+      "bytes": 401
+    },
+    "tools/range-coverage-audit/public/en/index.html": {
+      "blob": "fbf8d955e326b090a287be94a045bd8cf505bd45",
+      "sha256": "5b5393586184c9483490849c116b715f09b14465d977427c34190bd6d4ae0c27",
+      "bytes": 7157
+    },
+    "tools/range-coverage-audit/public/index.html": {
+      "blob": "fc0d5b1f317d3ef7084feb3f70fa3d99cd908b41",
+      "sha256": "b3da7cfab837446f4179b3e809a8907b30a2643de7b946ec24113ba524aab9a6",
+      "bytes": 7097
+    },
+    "tools/range-coverage-audit/public/js/app.js": {
+      "blob": "5b0eed22311f32ba9f742de4959611efb5d00539",
+      "sha256": "4038705f15d87c874cd2e15470ef6f508c45fdcdcef903217afa6f0d7c95f002",
+      "bytes": 14233
+    },
+    "tools/range-coverage-audit/public/js/core/controller.mjs": {
+      "blob": "f2914fc9af918c577582acf3131ff8065eaafa37",
+      "sha256": "afa8d4f61d14cb9646c7f0db8d64aafaa5e0bda17c866697ba379f0a6f846571",
+      "bytes": 3582
+    },
+    "tools/range-coverage-audit/public/js/core/range.mjs": {
+      "blob": "f9d5d7f66832d1f9df07a173016effebcdc6cc44",
+      "sha256": "c505e880cb62b89aa71259b37774d14a29b16f1800e8a8db3a564dde8379a169",
+      "bytes": 7744
+    },
+    "tools/range-coverage-audit/public/js/worker-source.mjs": {
+      "blob": "5ca188a984c44234797fa7980be97c761ab4b159",
+      "sha256": "8098abaffb8f072f8b8f5f81e27f282b6d4469b8a0194fabd561da70b4b61822",
+      "bytes": 1326
+    },
+    "tools/range-coverage-audit/public/styles/app.css": {
+      "blob": "7b8ed11043db05c8f21d7da66cc9e548e7b6beb1",
+      "sha256": "e7d7fd5c1591e3bdbabbb3c071f0db52c962b6ef85f1bfc56b307c6ea9944b4f",
+      "bytes": 8446
+    },
+    "tools/range-coverage-audit/scripts/build.mjs": {
+      "blob": "58caec8c88ca42105dad23b5353d4df303f3933e",
+      "sha256": "d5bb856625fcd2b4e4bcae403ad7e5568adea6eee21a52e6fd98ab537f547c63",
+      "bytes": 3392
+    },
+    "tools/range-coverage-audit/scripts/check-generated.mjs": {
+      "blob": "33b27e5427dbfc94c11fd2f7d9dae4736c387514",
+      "sha256": "cc6f6b05df732e92a30abbf2ba4926be5b7fdecf82e2690c58866e1a79a26888",
+      "bytes": 3270
+    },
+    "tools/range-coverage-audit/scripts/check.mjs": {
+      "blob": "1b4b2e971e7dd60af036d52d1602da18ca96161b",
+      "sha256": "c6a1ed25b7a3350a54f14fd67a3217031a3a9c2a289c81fe5cf819dc9c78b735",
+      "bytes": 8347
+    },
+    "tools/range-coverage-audit/scripts/serve.mjs": {
+      "blob": "3c6da25d033c4a9921ca368e46eee6e07353470b",
+      "sha256": "c4439a6f4aa5bc8fe54b5881f568588323a886239aadf1996c658255c5ebe96f",
+      "bytes": 4362
+    },
+    "tools/range-coverage-audit/test/build.test.mjs": {
+      "blob": "2068d01d4d908d4dd9d5c341b93d4dc2ec5a57c3",
+      "sha256": "08e274e1a76cdd200f50a530d9db3ffdc97d5918335b1422dd4f24e2b913e2b6",
+      "bytes": 2294
+    },
+    "tools/range-coverage-audit/test/controller.test.mjs": {
+      "blob": "537e5ce2522d42993e94a367ef2f9547d9f0b514",
+      "sha256": "5404572f2f30e50bfd7f8cb884941e9cbc683a93de4451126e96a3f2c279fd41",
+      "bytes": 7495
+    },
+    "tools/range-coverage-audit/test/core.test.mjs": {
+      "blob": "36baee794832970d1fdb53d77e0b0d836182ad77",
+      "sha256": "a2e550489a35d8fb6a03f2371d91d44d5a537deb00a22ef78061d86b14761e97",
+      "bytes": 12571
+    },
+    "tools/range-coverage-audit/test/html.test.mjs": {
+      "blob": "ae45d33c277d07a8798c55b2464a92e854ab845e",
+      "sha256": "71ecb6d4f3ef2adf84d0a892dd8b1ef22f7912b9d175232b71449070e8e947df",
+      "bytes": 4962
+    },
+    "tools/range-coverage-audit/test/worker.test.mjs": {
+      "blob": "e7279764e0176c9fd510f07c378ac5717758ad88",
+      "sha256": "a9a33196bfa204ec9e18b60dfea4ca0b69a35a08cfa48ec0ff9adc69d50194e6",
+      "bytes": 1607
+    }
+  },
+  "command": "python -B -X utf8 production_review.py · node scripts/build.mjs --mode preview × 2 · TAP 清單及 SHA-256 見 JSON",
+  "fixtureCount": 1
+}

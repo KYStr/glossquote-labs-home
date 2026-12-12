@@ -1,0 +1,143 @@
+[
+  {
+    "case": "alternate-witness",
+    "input": {
+      "modules": "D\nC\nB\nA",
+      "edges": "A>D\nA>C\nC>D\nB>D\nA>B"
+    },
+    "field": "redundant.0.via",
+    "expected": [
+      "A",
+      "B",
+      "D"
+    ],
+    "actual": [
+      "A",
+      "B",
+      "D"
+    ],
+    "expression": "graph()",
+    "pages": {
+      "public/en/index.html": {
+        "lang": "en",
+        "robots": "noindex, nofollow",
+        "links": [
+          "../../en/",
+          "../index.html"
+        ],
+        "fields": [
+          "modules",
+          "edges"
+        ],
+        "labels": [
+          "modules",
+          "edges"
+        ],
+        "live": [
+          "status",
+          "error"
+        ],
+        "external": [],
+        "duplicate": [],
+        "unresolved": []
+      },
+      "public/index.html": {
+        "lang": "zh-Hant",
+        "robots": "noindex, nofollow",
+        "links": [
+          "../../",
+          "en/index.html"
+        ],
+        "fields": [
+          "modules",
+          "edges"
+        ],
+        "labels": [
+          "modules",
+          "edges"
+        ],
+        "live": [
+          "status",
+          "error"
+        ],
+        "external": [],
+        "duplicate": [],
+        "unresolved": []
+      }
+    },
+    "staticMatches": [],
+    "testsPassed": 31,
+    "filesVerified": 24,
+    "testRuns": [
+      {
+        "file": "test/controller.test.mjs",
+        "passed": 6,
+        "tapSHA256": "fc812dd90c01c8458091a5cc6686659adfefa2f86e57ddf973281e7cb07acfb1",
+        "subtests": [
+          "fixture state-dirty-error",
+          "fixture state-cancel-late",
+          "fixture state-replace-late",
+          "edit during busy abandons the run and goes dirty",
+          "cancel when idle is a no-op; reset clears everything",
+          "onChange fires on transitions and on async landing"
+        ]
+      },
+      {
+        "file": "test/core.test.mjs",
+        "passed": 25,
+        "tapSHA256": "d80ba8a6a3b0777363e0260c87af309cff2e7c75a740e738d70e28a6d8ce0c07",
+        "subtests": [
+          "fixture alternate-witness: 兩條同長替代路，依 ASCII 排序取 B",
+          "fixture chain-plus-isolate: 孤立點與第一層，無冗餘",
+          "fixture cycle-witness: 閉合循環，不產生部分層",
+          "fixture self-loop: 自環的最短 witness",
+          "fixture no-edges: 模組區分大小寫，ASCII 升序",
+          "fixture unknown-id: 不自動新增節點",
+          "fixture duplicate-edge: 重複邊拒絕",
+          "schema: non-object, array, missing, extra, wrong type, accessor",
+          "modules limits: 3301 chars INPUT_LIMIT; 100 rows ok, 101 ROW_LIMIT",
+          "edges limits: 26401 chars INPUT_LIMIT; 400 rows ok, 401 ROW_LIMIT",
+          "EMPTY: empty modules, and a lone trailing LF is empty",
+          "UNICODE: lone surrogates report the containing line",
+          "ID: names must match [A-Za-z][A-Za-z0-9_.-]{0,31}",
+          "DUP_ID: second occurrence row is reported, case-sensitive",
+          "EDGE shape: exactly one >, no whitespace, non-empty sides",
+          "UNKNOWN_ID and DUP_EDGE rows",
+          "trailing LF is stripped once per field",
+          "cycle: DFS starts from ASCII-sorted nodes, isolate outside the cycle",
+          "cycle: longer cycle found from the first sorted start",
+          "stages: Kahn rounds never pull a successor into the same layer",
+          "redundant: several edges, sorted by from then to",
+          "redundant: BFS picks the shortest path, ASCII tie-break",
+          "witness integrity: every via step is a real edge, direct edge unused",
+          "serializeReport: canonical key order, trailing LF, UTF-8 bytes",
+          "serializeReport: OUTPUT_LIMIT on an oversized result"
+        ]
+      }
+    ],
+    "excluded": [
+      "test/build.test.mjs"
+    ],
+    "command": "node --permission --allow-fs-read=<src> [--allow-fs-read=<pinned-spec>] --test --test-isolation=none --test-reporter=tap <file>",
+    "preview": [
+      "node",
+      "scripts/build.mjs",
+      "--mode",
+      "preview"
+    ],
+    "attempts": 2,
+    "generated": {
+      "index.html": "57d782f5fbd12ab16b66d495cc700d64698476358c68210404f765737b15464c",
+      "en/index.html": "e1533dad9185534e34f8e9e86737693683f6b67be2e37ddfd45b2285a840ccae",
+      "js/app.js": "4a2feea7b75a7b459a422920f6c04a75e9abfd9de0b1060af5e4bc8d3a7d8486",
+      "js/strings.mjs": "fd8995ae95bef6466769314dccec00e1b23e7f9a843585dbfd471f561d0d5392",
+      "styles/app.css": "89ca45512189da90863bc0a3b38e15da6abb14fc2e8ee3ddea258dcd9888a80e",
+      "js/core/controller.mjs": "e11e3bca504224ef14b01ce31878e2c945ab5e1b3791b0161787b7da792efd31",
+      "js/core/graph.mjs": "6b5d7f3274b621e8a729eab15bbe53547766b4c31d6001aa1ebca0f8afdbdc0b"
+    },
+    "checkedInFolder": "dist-preview",
+    "differences": [],
+    "browser": "NOT_RUN_USER_FOCUS_INCIDENT",
+    "authorEvidenceLine": 57
+  }
+]

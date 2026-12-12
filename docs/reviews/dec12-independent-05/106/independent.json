@@ -1,0 +1,198 @@
+{
+  "taskId": "labs-prod-binary-record-inspector-20261109",
+  "candidate": {
+    "repository": "KYStr/glossquote-labs-home",
+    "commit": "f7156451516f6b01e6268e6627e809cddce64581",
+    "path": "tools/binary-record-inspector/VERIFICATION.md"
+  },
+  "reviewer": "local-codex:01a26923-d0ca-7123-a51d-30a8f03c8661",
+  "ackOperation": "dec12-ack-review-01a26923-d0ca-7123",
+  "prNumber": 106,
+  "pr": {
+    "state": "open",
+    "draft": true,
+    "head": "f7156451516f6b01e6268e6627e809cddce64581",
+    "base": "30a17b00d606a33ea30cb4bcdff7eaa25370b3f5",
+    "repo": "KYStr/glossquote-labs-home",
+    "files": 24,
+    "updated": "2026-11-09T07:48:35Z"
+  },
+  "reviewEvidenceOnly": true,
+  "registryWritten": false,
+  "verdict": "revision",
+  "requiredChecksComplete": false,
+  "rubricComplete": true,
+  "aspects": [
+    {
+      "id": "functionality",
+      "score": 85,
+      "evidence": "endian-and-sign 的 fields.0.value 依 str(int.from_bytes(bytes.fromhex('ff80'),'big')) 重算為 65408。已跑離線測試 37 項通過。實際輸入和產物未驗。"
+    },
+    {
+      "id": "boundaries",
+      "score": 84,
+      "evidence": "通過的測試摘錄 “fixture bad-type: 拒省略 16-bit endian”。覆蓋以 TAP 名錄為準，未證明端點與回復全部通過。"
+    },
+    {
+      "id": "privacy",
+      "score": 64,
+      "evidence": "兩語入口未見外部腳本、圖片或框架連結。未實測頁面離開與隱藏時的 Network/Storage。"
+    },
+    {
+      "id": "security",
+      "score": 71,
+      "evidence": "核對固定來源，HTML 與 JS 未見直接 innerHTML 賦值、eval、持久化和請求等指定字面模式。未觀察安全標頭、執行隔離與動態輸出。"
+    },
+    {
+      "id": "usability",
+      "score": 63,
+      "evidence": "兩頁靜態表單共 6 欄。需重放 endian-and-sign，核對結果讀取、改稿及復原，現無實測。"
+    },
+    {
+      "id": "accessibility",
+      "score": 62,
+      "evidence": "兩頁靜態狀態標記共 8 個，查無重複 id 或懸空 for、aria 關聯。無焦點順序、200% 和實測對比證據。"
+    },
+    {
+      "id": "localization-seo",
+      "score": 74,
+      "evidence": "入口語言與 robots 為 ['en noindex, nofollow', 'zh-Hant noindex, nofollow']。切換語言、錯誤及正式版中繼資料未實測。"
+    },
+    {
+      "id": "toolchain-provenance",
+      "score": 80,
+      "evidence": "固定 24 個 Git blob。Node v24.14.0 兩次預覽檔名與 SHA-256 一致。與提交預覽相同。未執行測試檔 ['test/worker.test.mjs']。未推定整套 check 通過。"
+    },
+    {
+      "id": "compatibility",
+      "score": 40,
+      "evidence": "VERIFICATION.md L51。NOT_RUN - Real-browser rendering/interaction (Chrome/Edge, two languages, keyboard, 320 px, 200% zoom, reduced motion, touch targets). - Real devices/… 本次 NOT_RUN_USER_FOCUS_INCIDENT。"
+    }
+  ],
+  "defect": "VERIFICATION.md L51 起缺必要實測。以固定版本在核准隔離環境載入兩語頁，用 endian-and-sign 核對 fields.0.value=65408，改為無效再復原，觀察舊結果、焦點與錯誤。按原規格補瀏覽器、鍵盤、縮放、裝置及 Network/Storage 記錄。證據缺口不表示已觀察到介面失敗。 未在本次隔離測試執行 test/worker.test.mjs。同一 head 補驗這些檔及原要求的完整檢查。",
+  "nonblocking": "",
+  "files": {
+    "tools/binary-record-inspector/HANDOFF.md": {
+      "blob": "7a5eb09934b2577f0ce07a8f6ad52934fc7e4b26",
+      "sha256": "fab0e005f64bc88974ccca2323f82571d11e72041d2ea004f855045ca7e0b407",
+      "bytes": 3610
+    },
+    "tools/binary-record-inspector/VERIFICATION.md": {
+      "blob": "57ed9b6ff9c3a33e0d98df4dd5152679810cad83",
+      "sha256": "601054011fe06fc5c7102f109cd94b4c16221b8afb66e74d692b50c458ae1c8c",
+      "bytes": 3205
+    },
+    "tools/binary-record-inspector/dist-preview/en/index.html": {
+      "blob": "acd55ad9ecc6a912ec8111717ff35fab44b51072",
+      "sha256": "bf29782499c29728a8714d956eebf5da84507c1a2496d947a212af0116509a7a",
+      "bytes": 6164
+    },
+    "tools/binary-record-inspector/dist-preview/index.html": {
+      "blob": "35ef6fa0a71fbe53668388f9f53f4a26ffba393f",
+      "sha256": "cd7ce6364b4306c79758f9e62ba163ec5537eb18689fde070082b88a4c8545aa",
+      "bytes": 6145
+    },
+    "tools/binary-record-inspector/dist-preview/js/app.js": {
+      "blob": "0293a9e909fc79b67a8326342e49945f72c76493",
+      "sha256": "a5faf04296c7bd3630b7a2bdb91629e876273a798f22d8ccd19c3f0baade8ab8",
+      "bytes": 13054
+    },
+    "tools/binary-record-inspector/dist-preview/js/controller.mjs": {
+      "blob": "161e7ae95ce5c1cd824d47262d302415ede96525",
+      "sha256": "6faf3d6f5984d5a1828dc1c25bf97c665ea386b8c4ccf7aac1fb89a68ac8c96c",
+      "bytes": 4531
+    },
+    "tools/binary-record-inspector/dist-preview/js/core/inspector.mjs": {
+      "blob": "6b1f2ea836ccf63dad56bc80eea0f63651a791f6",
+      "sha256": "67a7a2bb9cb7751e22bba3a521c90e43434fa2e06d7367c17c503e7fae0ecb97",
+      "bytes": 7630
+    },
+    "tools/binary-record-inspector/dist-preview/js/worker-source.js": {
+      "blob": "b0fbb652530c893ccba2e148784062a7a6e36287",
+      "sha256": "ee1358bc2c28bc2baa0cfb9accdd6497fe5ede5185b9419011c38c81e2fad559",
+      "bytes": 8844
+    },
+    "tools/binary-record-inspector/dist-preview/styles/app.css": {
+      "blob": "0e43dde6e19ae77c2860312015ec42a3405f3391",
+      "sha256": "6be4db23269ee8a07ac5bf34c86542c744d53f09365dcca48203d14b9b0deeab",
+      "bytes": 7306
+    },
+    "tools/binary-record-inspector/package.json": {
+      "blob": "899b8804a4e0c25ca54a5d0b44bdfcf2c91f4ba3",
+      "sha256": "65a8dda5a8dbbe3a9d8c97882b4e7b8e3390c10ce2afa19c030ad0e1f693d5a6",
+      "bytes": 404
+    },
+    "tools/binary-record-inspector/public/en/index.html": {
+      "blob": "acd55ad9ecc6a912ec8111717ff35fab44b51072",
+      "sha256": "bf29782499c29728a8714d956eebf5da84507c1a2496d947a212af0116509a7a",
+      "bytes": 6164
+    },
+    "tools/binary-record-inspector/public/index.html": {
+      "blob": "35ef6fa0a71fbe53668388f9f53f4a26ffba393f",
+      "sha256": "cd7ce6364b4306c79758f9e62ba163ec5537eb18689fde070082b88a4c8545aa",
+      "bytes": 6145
+    },
+    "tools/binary-record-inspector/public/js/app.js": {
+      "blob": "0293a9e909fc79b67a8326342e49945f72c76493",
+      "sha256": "a5faf04296c7bd3630b7a2bdb91629e876273a798f22d8ccd19c3f0baade8ab8",
+      "bytes": 13054
+    },
+    "tools/binary-record-inspector/public/js/controller.mjs": {
+      "blob": "161e7ae95ce5c1cd824d47262d302415ede96525",
+      "sha256": "6faf3d6f5984d5a1828dc1c25bf97c665ea386b8c4ccf7aac1fb89a68ac8c96c",
+      "bytes": 4531
+    },
+    "tools/binary-record-inspector/public/js/core/inspector.mjs": {
+      "blob": "6b1f2ea836ccf63dad56bc80eea0f63651a791f6",
+      "sha256": "67a7a2bb9cb7751e22bba3a521c90e43434fa2e06d7367c17c503e7fae0ecb97",
+      "bytes": 7630
+    },
+    "tools/binary-record-inspector/public/styles/app.css": {
+      "blob": "0e43dde6e19ae77c2860312015ec42a3405f3391",
+      "sha256": "6be4db23269ee8a07ac5bf34c86542c744d53f09365dcca48203d14b9b0deeab",
+      "bytes": 7306
+    },
+    "tools/binary-record-inspector/scripts/build.mjs": {
+      "blob": "60d247af6ed247055b06c9f1ca178e1d301e6546",
+      "sha256": "e1509ae714d30ebae00ef7ded2d549af89f097d4b41bad2dc7ce8e2ff7202726",
+      "bytes": 2322
+    },
+    "tools/binary-record-inspector/scripts/check-generated.mjs": {
+      "blob": "99a4477fc635d891119d12395c55d6711a9a26db",
+      "sha256": "8a6807a04a50a6500d8e4352aac4caef20982fe82f129135b81a1dbfd7757026",
+      "bytes": 3002
+    },
+    "tools/binary-record-inspector/scripts/check.mjs": {
+      "blob": "2c78adb254e7d4e226a10af6d4cbf342d9fbb9fc",
+      "sha256": "45c70d16953ec497b2c15218bfb3a8db15f62d8c17aa0f6a6488ce066eb5052b",
+      "bytes": 7132
+    },
+    "tools/binary-record-inspector/scripts/serve.mjs": {
+      "blob": "0003eb9f386947be9678d222315414ca06f61d0e",
+      "sha256": "5c52276578ba74c960cca48f042474f34c55fd68fd8d9c150d1aa1fae8e1c7ec",
+      "bytes": 3289
+    },
+    "tools/binary-record-inspector/src/worker-entry.mjs": {
+      "blob": "a05836579abe083a2075c142cc1cdf884169ec1c",
+      "sha256": "c03ba058494e0a4df2e7092723e9fbf45e7aa2c6cb480558a7883ada07b3239f",
+      "bytes": 664
+    },
+    "tools/binary-record-inspector/test/controller.test.mjs": {
+      "blob": "c9149b6910334189f5c52e9ea82982bae6afa7d6",
+      "sha256": "d9978319eebba77b1b14e3a3a2ea6897c25373491ed3a40fb82b69ebacfa8e0f",
+      "bytes": 6769
+    },
+    "tools/binary-record-inspector/test/core.test.mjs": {
+      "blob": "693d8388c36a9f1b919d014e16282cae22be3db0",
+      "sha256": "86c72057142820784394136f0e52565945cb39bc46f198e800b9ce48b39a56b0",
+      "bytes": 8128
+    },
+    "tools/binary-record-inspector/test/worker.test.mjs": {
+      "blob": "a5b6e7d03a1283a5e51b2f81f14b174627fe74ab",
+      "sha256": "7e7c54ae2d0f9c81868ebab1a395217b840909d9426f6ed81d1713de683121f6",
+      "bytes": 2986
+    }
+  },
+  "command": "python -B -X utf8 production_review.py · node scripts/build.mjs --mode preview × 2 · TAP 清單及 SHA-256 見 JSON",
+  "fixtureCount": 1
+}

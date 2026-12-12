@@ -1,0 +1,218 @@
+{
+  "taskId": "labs-prod-route-overlap-audit-20261109",
+  "candidate": {
+    "repository": "KYStr/glossquote-labs-home",
+    "commit": "98bccd59d21114f8df26a27ab7d5bec27371a9c7",
+    "path": "tools/route-overlap-audit/VERIFICATION.md"
+  },
+  "reviewer": "local-codex:01a26923-d0ca-7123-a51d-30a8f03c8661",
+  "ackOperation": "dec12-ack-review-01a26923-d0ca-7123",
+  "prNumber": 117,
+  "pr": {
+    "state": "open",
+    "draft": true,
+    "head": "98bccd59d21114f8df26a27ab7d5bec27371a9c7",
+    "base": "f8901d34a8b3e8638bbb8331e1047d2e21e59fc0",
+    "repo": "KYStr/glossquote-labs-home",
+    "files": 28,
+    "updated": "2026-11-09T08:10:49Z"
+  },
+  "reviewEvidenceOnly": true,
+  "registryWritten": false,
+  "verdict": "revision",
+  "requiredChecksComplete": false,
+  "rubricComplete": true,
+  "aspects": [
+    {
+      "id": "functionality",
+      "score": 85,
+      "evidence": "params-and-tail 的 overlaps.0.witness 依 '/users/:id'.replace(':id','new') 重算為 /users/new。已跑離線測試 34 項通過。實際輸入和產物未驗。"
+    },
+    {
+      "id": "boundaries",
+      "score": 84,
+      "evidence": "通過的測試摘錄 “fixture state-replace-late: newer error survives an older late success”。覆蓋以 TAP 名錄為準，未證明端點與回復全部通過。"
+    },
+    {
+      "id": "privacy",
+      "score": 64,
+      "evidence": "兩語入口未見外部腳本、圖片或框架連結。未實測頁面離開與隱藏時的 Network/Storage。"
+    },
+    {
+      "id": "security",
+      "score": 71,
+      "evidence": "核對固定來源，HTML 與 JS 未見直接 innerHTML 賦值、eval、持久化和請求等指定字面模式。未觀察安全標頭、執行隔離與動態輸出。"
+    },
+    {
+      "id": "usability",
+      "score": 63,
+      "evidence": "兩頁靜態表單共 2 欄。需重放 params-and-tail，核對結果讀取、改稿及復原，現無實測。"
+    },
+    {
+      "id": "accessibility",
+      "score": 62,
+      "evidence": "兩頁靜態狀態標記共 8 個，查無重複 id 或懸空 for、aria 關聯。無焦點順序、200% 和實測對比證據。"
+    },
+    {
+      "id": "localization-seo",
+      "score": 74,
+      "evidence": "入口語言與 robots 為 ['en noindex, nofollow', 'zh-Hant noindex, nofollow']。切換語言、錯誤及正式版中繼資料未實測。"
+    },
+    {
+      "id": "toolchain-provenance",
+      "score": 80,
+      "evidence": "固定 28 個 Git blob。Node v24.14.0 兩次預覽檔名與 SHA-256 一致。與提交預覽相同。未執行測試檔 ['test/build.test.mjs']。未推定整套 check 通過。"
+    },
+    {
+      "id": "compatibility",
+      "score": 40,
+      "evidence": "VERIFICATION.md L61。NOT_RUN - Real-browser rendering/interaction (including the Worker run, cancel, pagination, and Blob download in Chrome/Edge). - Real devices/touch, a… 本次 NOT_RUN_USER_FOCUS_INCIDENT。"
+    }
+  ],
+  "defect": "VERIFICATION.md L61 起缺必要實測。以固定版本在核准隔離環境載入兩語頁，用 params-and-tail 核對 overlaps.0.witness=/users/new，改為無效再復原，觀察舊結果、焦點與錯誤。按原規格補瀏覽器、鍵盤、縮放、裝置及 Network/Storage 記錄。證據缺口不表示已觀察到介面失敗。 未在本次隔離測試執行 test/build.test.mjs。同一 head 補驗這些檔及原要求的完整檢查。",
+  "nonblocking": "",
+  "files": {
+    "tools/route-overlap-audit/HANDOFF.md": {
+      "blob": "10eef284050ae3bb63f9963cf700b2564aa89d4d",
+      "sha256": "e1da22e915bbd041406c58709e91a68015941911359abef9a5ac4f8a70022ae5",
+      "bytes": 3944
+    },
+    "tools/route-overlap-audit/VERIFICATION.md": {
+      "blob": "8595a9298202d74334d26fbae8df799f9dc419c3",
+      "sha256": "02362ffd2fdb3354d114e5cbcd8b7a88f2e8f7349603733e128c93ee97255f14",
+      "bytes": 3733
+    },
+    "tools/route-overlap-audit/dist-preview/en/index.html": {
+      "blob": "f5e0560f70c95702706e48c2e9637dfb5b32f31f",
+      "sha256": "a2989e8162f65f11f4c82e6e60b5c8a2cef2168cf3599a058c26256845674c7f",
+      "bytes": 4696
+    },
+    "tools/route-overlap-audit/dist-preview/index.html": {
+      "blob": "afde39a5554973e12d7c5fb5a39706a7c33ccb9d",
+      "sha256": "9182ceecb81be6e22f2b87f7d1ea0f3238d52e278df4fcb166a7d7c7c8280e72",
+      "bytes": 4699
+    },
+    "tools/route-overlap-audit/dist-preview/js/app.js": {
+      "blob": "84a34931a0461c89e9ec268da854efd1f6ff5c31",
+      "sha256": "3793dd54ea99a8592ed2e628d9e02448ccffb633ea982e61dd702e26992cd778",
+      "bytes": 8058
+    },
+    "tools/route-overlap-audit/dist-preview/js/controller.mjs": {
+      "blob": "7cd8f4b9c2388f69bc0183d0bc01e82b8d8e28e8",
+      "sha256": "0f0adffb1c0b2276b293d8447f2614bbcb1f2cf8db6dd66f4a842fc6d1e2e696",
+      "bytes": 5551
+    },
+    "tools/route-overlap-audit/dist-preview/js/core/core.mjs": {
+      "blob": "025adff5a8721cfc9f42abd433d2a195ef1d4fac",
+      "sha256": "5831686284e194673e967ef71137895b5d7c72f77fcdea8c3469b4314c4c2896",
+      "bytes": 8417
+    },
+    "tools/route-overlap-audit/dist-preview/js/messages.mjs": {
+      "blob": "fb6b55a8614fa3a0912e7daed47c1b71cbe6ceda",
+      "sha256": "b1dd3b2d6ae8cce8e1f233b5cfe6f60503c52e00d1adf3b53bb76cca96368890",
+      "bytes": 7771
+    },
+    "tools/route-overlap-audit/dist-preview/js/worker-source.mjs": {
+      "blob": "d9835841e4161db01647741dac67655f82a3d00d",
+      "sha256": "a50731790581b07ae43cd25afa82ef15aa906f1c21f02c42ebf7afe6e58b8f0a",
+      "bytes": 9643
+    },
+    "tools/route-overlap-audit/dist-preview/styles/app.css": {
+      "blob": "de151201975a915cdf75117fc210539c2cf7773f",
+      "sha256": "fef09cf217ac5477cdd5321b45484270e3fa26044b4cf070c685618dc13db73f",
+      "bytes": 6818
+    },
+    "tools/route-overlap-audit/package.json": {
+      "blob": "707ea15b7600fd8f24879811232af19aa0425fca",
+      "sha256": "ed938eee84ef3e4750f91bf78808c8d429fa1e28fc5d31d78110e0bf226e6a97",
+      "bytes": 369
+    },
+    "tools/route-overlap-audit/public/en/index.html": {
+      "blob": "f5e0560f70c95702706e48c2e9637dfb5b32f31f",
+      "sha256": "a2989e8162f65f11f4c82e6e60b5c8a2cef2168cf3599a058c26256845674c7f",
+      "bytes": 4696
+    },
+    "tools/route-overlap-audit/public/index.html": {
+      "blob": "afde39a5554973e12d7c5fb5a39706a7c33ccb9d",
+      "sha256": "9182ceecb81be6e22f2b87f7d1ea0f3238d52e278df4fcb166a7d7c7c8280e72",
+      "bytes": 4699
+    },
+    "tools/route-overlap-audit/public/js/app.js": {
+      "blob": "84a34931a0461c89e9ec268da854efd1f6ff5c31",
+      "sha256": "3793dd54ea99a8592ed2e628d9e02448ccffb633ea982e61dd702e26992cd778",
+      "bytes": 8058
+    },
+    "tools/route-overlap-audit/public/js/controller.mjs": {
+      "blob": "7cd8f4b9c2388f69bc0183d0bc01e82b8d8e28e8",
+      "sha256": "0f0adffb1c0b2276b293d8447f2614bbcb1f2cf8db6dd66f4a842fc6d1e2e696",
+      "bytes": 5551
+    },
+    "tools/route-overlap-audit/public/js/core/core.mjs": {
+      "blob": "025adff5a8721cfc9f42abd433d2a195ef1d4fac",
+      "sha256": "5831686284e194673e967ef71137895b5d7c72f77fcdea8c3469b4314c4c2896",
+      "bytes": 8417
+    },
+    "tools/route-overlap-audit/public/js/messages.mjs": {
+      "blob": "fb6b55a8614fa3a0912e7daed47c1b71cbe6ceda",
+      "sha256": "b1dd3b2d6ae8cce8e1f233b5cfe6f60503c52e00d1adf3b53bb76cca96368890",
+      "bytes": 7771
+    },
+    "tools/route-overlap-audit/public/styles/app.css": {
+      "blob": "de151201975a915cdf75117fc210539c2cf7773f",
+      "sha256": "fef09cf217ac5477cdd5321b45484270e3fa26044b4cf070c685618dc13db73f",
+      "bytes": 6818
+    },
+    "tools/route-overlap-audit/scripts/build.mjs": {
+      "blob": "a9d5b070e48b524a142a02de16044bedb212d731",
+      "sha256": "6577305bf78ef535aa28fbc03a7175947579d7c6d9f8e36ca93592bbf111828d",
+      "bytes": 2814
+    },
+    "tools/route-overlap-audit/scripts/check-generated.mjs": {
+      "blob": "a4105b8d7d4fed10d1bf54195857c59f80cf96ae",
+      "sha256": "001fe7454aa39f9fae1b805e62f9d5f3f9102cfbb69880ce590b23ec3bb3c24d",
+      "bytes": 3231
+    },
+    "tools/route-overlap-audit/scripts/check.mjs": {
+      "blob": "b44d08b6110ab22a64cfe437a8cab3f18eedf877",
+      "sha256": "aaa4c8894ee23543a4b425b9677369ba3762225d292c79e8c76e763dca6fb9bc",
+      "bytes": 6520
+    },
+    "tools/route-overlap-audit/scripts/serve.mjs": {
+      "blob": "0be2348858809821db92e483637bad0a8b7d4f93",
+      "sha256": "6ebf1aca1575870e6e87c970001005aa97df8888d189cba0ae953ae0bbcf13ce",
+      "bytes": 3859
+    },
+    "tools/route-overlap-audit/scripts/worker-handler.mjs": {
+      "blob": "1cec97f253bbafb37a23ef20efb349aa2be4bcfc",
+      "sha256": "b5e01a4d3783a79d5cf418086ba4bd8c8f9f00784b8de7d3a438806a40b4b1b7",
+      "bytes": 942
+    },
+    "tools/route-overlap-audit/test/build.test.mjs": {
+      "blob": "c526eedd49e56bb33019bcbbd0fc48cf17797cb5",
+      "sha256": "8eaf162a98977b2a95680c2bb48526fa4c8c660e8b192063505a49f10773a427",
+      "bytes": 4630
+    },
+    "tools/route-overlap-audit/test/controller.test.mjs": {
+      "blob": "159e4f85f66b2ac5a78ecf7de8eea1172e95817b",
+      "sha256": "3fc956441bb7929eab5d76b88bce194af2b5e62bb7bbca7c2d65e534afa2edc7",
+      "bytes": 8421
+    },
+    "tools/route-overlap-audit/test/core.test.mjs": {
+      "blob": "78c9ab93ea63e4ebe2a253e29e552c72c5904323",
+      "sha256": "3c6434c467d29a39ea23aec4933ec21483d8e445cd6232f92e3b3c3444b804a7",
+      "bytes": 13803
+    },
+    "tools/route-overlap-audit/test/download.test.mjs": {
+      "blob": "c88ffe270597d2f41e5c856a337efe291b798ab2",
+      "sha256": "2d021f94c4ce0a866cd8a75a38c5c409f30e9653b7e9519537e517efaed02199",
+      "bytes": 2453
+    },
+    "tools/route-overlap-audit/test/html.test.mjs": {
+      "blob": "10e4de827b30bc981219c031bf3f5d89b4874056",
+      "sha256": "807877755266935b7c5c60d0774a27cc0d711b556a7fa0b95b8a17df81b8c0c6",
+      "bytes": 3294
+    }
+  },
+  "command": "python -B -X utf8 production_review.py · node scripts/build.mjs --mode preview × 2 · TAP 清單及 SHA-256 見 JSON",
+  "fixtureCount": 1
+}

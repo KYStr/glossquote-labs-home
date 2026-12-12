@@ -1,0 +1,168 @@
+[
+  {
+    "case": "both-gaps",
+    "input": {
+      "records": "10\t0\n13\t1500\n14\t2500",
+      "threshold": "1000"
+    },
+    "field": "findings.0.sequenceDelta",
+    "expected": "3",
+    "actual": "3",
+    "expression": "str(13-10)",
+    "pages": {
+      "public/en/index.html": {
+        "lang": "en",
+        "robots": "noindex,nofollow",
+        "links": [
+          "../../en/",
+          "../index.html"
+        ],
+        "fields": [
+          "records",
+          "threshold",
+          "fileInput"
+        ],
+        "labels": [
+          "records",
+          "threshold",
+          "fileInput"
+        ],
+        "live": [
+          "status",
+          "errorBox",
+          "pageInfo"
+        ],
+        "external": [],
+        "duplicate": [],
+        "unresolved": []
+      },
+      "public/index.html": {
+        "lang": "zh-Hant",
+        "robots": "noindex,nofollow",
+        "links": [
+          "../../",
+          "en/index.html"
+        ],
+        "fields": [
+          "records",
+          "threshold",
+          "fileInput"
+        ],
+        "labels": [
+          "records",
+          "threshold",
+          "fileInput"
+        ],
+        "live": [
+          "status",
+          "errorBox",
+          "pageInfo"
+        ],
+        "external": [],
+        "duplicate": [],
+        "unresolved": []
+      }
+    },
+    "staticMatches": [],
+    "testsPassed": 43,
+    "filesVerified": 29,
+    "testRuns": [
+      {
+        "file": "test/controller.test.mjs",
+        "passed": 11,
+        "tapSHA256": "15df4d1b6995f5f80001a6603b9ebaff4760ceb845d2af355d6f07d4ba41db21",
+        "subtests": [
+          "state-dirty-error: success, edit invalidates, rerun errors TIME row 2",
+          "state-cancel-late: cancel keeps the draft, late result cannot revive it, reset restores defaults",
+          "state-replace-late: newer error survives an older late success",
+          "editing while busy terminates the job and goes dirty",
+          "reset while busy terminates the job and empties the draft",
+          "loadExample marks the example and waits for a manual run",
+          "loadFile fills records; a late buffer is discarded",
+          "loadFile read failure is INTERNAL and keeps the draft",
+          "worker creation failure is WORKER_ERROR",
+          "worker onerror is WORKER_ERROR",
+          "a result for a stale generation is ignored even while busy"
+        ]
+      },
+      {
+        "file": "test/core.test.mjs",
+        "passed": 23,
+        "tapSHA256": "130724f83e37ccbff1c15a1c3ac0273daf9d1b1a7e9e1d78f62131a757d7644b",
+        "subtests": [
+          "fixture both-gaps: 同一對同時有序號與時間缺口",
+          "fixture reverse-and-repeat: 倒退及重複報不同碼",
+          "fixture exact-large: 18 位值差 1，零門檻",
+          "fixture one-row: 單列無比較",
+          "fixture threshold-equality: 相等不標記",
+          "fixture invalid-ms: 毫秒不能是小數",
+          "fixture leading-zero: 拒絕非 canonical 的序號",
+          "threshold grammar: empty, leading zero, 19 digits are THRESHOLD",
+          "threshold is validated before records",
+          "capacity: 65537 UTF-16 units is INPUT_LIMIT, 65536 is not",
+          "empty: blank string and lone newline are EMPTY",
+          "row count: 1000 rows pass, 1001 rows are ROW_LIMIT",
+          "unpaired surrogate is UNICODE; a valid pair fails grammar instead",
+          "row format: wrong column counts report the source row",
+          "sequence grammar: leading zero, sign, decimal, 19 digits are SEQUENCE",
+          "time grammar: leading zero, sign, decimal are TIME",
+          "CRLF is not a line ending: CR stays in the field and fails TIME",
+          "schema: non-object, missing field, unknown field, wrong type, accessor",
+          "trailing LF: one is stripped, two leave an empty row",
+          "gap arithmetic: delta 2 gives from/to/count; delta 1 is clean",
+          "time gap: threshold+1 flags, threshold does not",
+          "18-digit adjacent values use exact BigInt deltas",
+          "all clean: arbitrary start, repeats of 1, equal times"
+        ]
+      },
+      {
+        "file": "test/pages.test.mjs",
+        "passed": 4,
+        "tapSHA256": "8e0f02cbcba7e04bed628ce2a64a8a0459b6da7ac60e57a4276e68baf70e183b",
+        "subtests": [
+          "zh page: exact SPEC metadata and all required ids",
+          "en page: exact SPEC metadata and all required ids",
+          "app.js carries both locales and the worker wiring",
+          "package.json contract"
+        ]
+      },
+      {
+        "file": "test/report.test.mjs",
+        "passed": 5,
+        "tapSHA256": "6263407af7cd3d57a26c4b98821167018cb42e0b391036688c4e38de3c2da9fd",
+        "subtests": [
+          "both-gaps report serializes to the exact canonical bytes",
+          "keys sort by UTF-16 code units at every depth",
+          "empty result serializes with an empty findings array",
+          "report over 2,097,152 bytes is OUTPUT_LIMIT",
+          "a just-under-limit report still succeeds"
+        ]
+      }
+    ],
+    "excluded": [],
+    "command": "node --permission --allow-fs-read=<src> [--allow-fs-read=<pinned-spec>] --test --test-isolation=none --test-reporter=tap <file>",
+    "preview": [
+      "node",
+      "scripts/build.mjs",
+      "--mode",
+      "preview"
+    ],
+    "attempts": 2,
+    "generated": {
+      "index.html": "571714315fb977e0152d74559521624a220e77769d9b5e5877e022f792c322e6",
+      "en/index.html": "179e27e3b7575eedc92039449d9dfa351c8b2f19713a18f61191ec2fc836d5d9",
+      "js/app.js": "8a9ba22a8eead308c7460d5c8070bb9cfd5598e46d3870c066a885abd482d4c7",
+      "js/controller.mjs": "c6346a33e8ee32f1923291901741e429f81deb45080df2b10b1d4785e9c9bc63",
+      "js/worker-bundle.mjs": "67a9bb7844db482671b1b6e20be1ad0887d4d3e891cb2efa145c43f60f1f4bd9",
+      "js/worker-entry.mjs": "4269d6429f0c19c2321a5f30dfe4050093a95dcc36ea45ff531269edc5ca546e",
+      "js/worker-source.mjs": "ac71ebb6c64f8b2894bdb83aae736a5f44407afeff275a4ca2163f050e1bc540",
+      "js/worker.mjs": "1dbf4cdc13d601017919d6753233b0832c84d8212f6feea8b59836ff260ecdb7",
+      "styles/app.css": "e44f38d9cd80341aa1acc4ab2069687c7405e664b6a003eb1e82774c62f94869",
+      "js/core/audit.mjs": "9ce49ba7c8d1f4cb6800f3f64f92f9b2a7f91fca057d3af13218bc0fa3e08d03"
+    },
+    "checkedInFolder": "dist-preview",
+    "differences": [],
+    "browser": "NOT_RUN_USER_FOCUS_INCIDENT",
+    "authorEvidenceLine": 72
+  }
+]

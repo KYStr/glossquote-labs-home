@@ -1,0 +1,183 @@
+[
+  {
+    "case": "frame-row-marking.center",
+    "input": {
+      "spanMm": 1000,
+      "minGapMm": 100,
+      "align": "center",
+      "frames": [
+        {
+          "name": "A",
+          "wMm": 200,
+          "hMm": 300,
+          "hookLeftMm": 100,
+          "hookTopMm": 40
+        },
+        {
+          "name": "B",
+          "wMm": 300,
+          "hMm": 200,
+          "hookLeftMm": 150,
+          "hookTopMm": 20
+        }
+      ]
+    },
+    "field": "gapTenths",
+    "expected": 1667,
+    "actual": 1667.0,
+    "expression": "hu((1000-200-300)*10/3)",
+    "pages": {
+      "public/en/index.html": {
+        "lang": "en",
+        "robots": "noindex,nofollow",
+        "links": [
+          "https://glossquote.com/en/index.html",
+          "../index.html"
+        ],
+        "fields": [
+          "f-span",
+          "f-gap",
+          "f-align-top",
+          "f-align-center",
+          "input",
+          "input",
+          "input",
+          "input",
+          "input"
+        ],
+        "labels": [
+          "f-span",
+          "f-gap",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "live": [
+          "status"
+        ],
+        "external": [
+          "https://glossquote.com/tools/frame-row-marking/en/index.html",
+          "https://glossquote.com/tools/frame-row-marking/index.html",
+          "https://glossquote.com/tools/frame-row-marking/en/index.html",
+          "https://glossquote.com/tools/frame-row-marking/index.html"
+        ],
+        "duplicate": [],
+        "unresolved": []
+      },
+      "public/index.html": {
+        "lang": "zh-Hant",
+        "robots": "noindex,nofollow",
+        "links": [
+          "https://glossquote.com/index.html",
+          "en/index.html"
+        ],
+        "fields": [
+          "f-span",
+          "f-gap",
+          "f-align-top",
+          "f-align-center",
+          "input",
+          "input",
+          "input",
+          "input",
+          "input"
+        ],
+        "labels": [
+          "f-span",
+          "f-gap",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "live": [
+          "status"
+        ],
+        "external": [
+          "https://glossquote.com/tools/frame-row-marking/index.html",
+          "https://glossquote.com/tools/frame-row-marking/index.html",
+          "https://glossquote.com/tools/frame-row-marking/en/index.html",
+          "https://glossquote.com/tools/frame-row-marking/index.html"
+        ],
+        "duplicate": [],
+        "unresolved": []
+      }
+    },
+    "staticMatches": [],
+    "testsPassed": 31,
+    "filesVerified": 26,
+    "testRuns": [
+      {
+        "file": "test/core.test.mjs",
+        "passed": 24,
+        "tapSHA256": "6033107e6abc59e8e1d320120e6b350762a654231927f8e8d6c94b2561910cf7",
+        "subtests": [
+          "fixture frame-row-marking.center (verbatim)",
+          "fixture frame-row-marking.top (verbatim)",
+          "fixture frame-row-marking.exact-gap (verbatim)",
+          "fixture frame-row-marking.short (verbatim)",
+          "fixture frame-row-marking.hook-out (verbatim)",
+          "fixture frame-row-marking.fractional-wall (verbatim)",
+          "half-up rounding: 1.25 mm gap rounds to 1.3 mm, never from a displayed value",
+          "center alignment with odd height difference rounds half-up",
+          "hook exactly on the frame edge is allowed",
+          "hookTopMm beyond height is OFFSET at the hookTopMm path",
+          "infeasible deficit counts the minimum gap on every segment",
+          "12 frames at the cap work; 1 and 13 frames are RANGE at /frames",
+          "integer bounds: 0 and 20001 spanMm, 2001 minGapMm, 0 wMm are RANGE",
+          "non-integer types: string number, -0, NaN, non-object root are TYPE",
+          "align other than top/center is ENUM",
+          "shape: unknown root key -> SHAPE at root; missing key -> SHAPE at the key path",
+          "shape: unknown/missing frame key -> SHAPE at the frame object / key path",
+          "size: input over 65536 UTF-8 bytes is SIZE at root, before shape checks",
+          "names: trim U+0020, NFC, duplicate after normalization is DUPLICATE at the second name",
+          "names: empty, leading symbol, emoji, and 25 code points are refused",
+          "solve does not mutate its input",
+          "parseIntegerField refuses blanks, leading zeros, full-width digits, sign, decimals",
+          "validateNameField enforces the 128 code-unit form limit and the N rules",
+          "formatMm renders one decimal via Intl.NumberFormat"
+        ]
+      },
+      {
+        "file": "test/flow.test.mjs",
+        "passed": 7,
+        "tapSHA256": "bbc032e880809a53a252e736f1c399fe3a515604e916540de3e87cc930b5aecb",
+        "subtests": [
+          "fixture frame-row-marking.dirty-after-edit (verbatim)",
+          "fixture frame-row-marking.cancel-then-late (verbatim)",
+          "a second run while busy is ignored; only the first runId settles",
+          "settle with an unknown runId before any run is a no-op",
+          "cancel outside busy is a no-op; reset returns to empty",
+          "a core error settles to error with the fixed code and path, no result",
+          "an infeasible but valid draft settles to ready with the deficit"
+        ]
+      }
+    ],
+    "excluded": [],
+    "command": "node --permission --allow-fs-read=<src> [--allow-fs-read=<pinned-spec>] --test --test-isolation=none --test-reporter=tap <file>",
+    "preview": [
+      "node",
+      "scripts/build.mjs",
+      "preview"
+    ],
+    "attempts": 2,
+    "generated": {
+      "index.html": "6390ac7babe6046e7f07d66335295869de12ad9c31bbfa0ae785788e6c0d9caa",
+      "en/index.html": "93ba946c991a2f7476bf2d15fa9444b511bf621daaf5c618778bb4e788499589",
+      "js/app.js": "be17e9f3ae1eec4c81618414cfe3d64727e84c4f91fe24ea323582b98927afa0",
+      "styles/app.css": "f46ef94b310ec16c1df5405e1ec9f36fbbc6cf6b5598bbe6345dfcd2f6412400",
+      "js/core/frame-row-marking.mjs": "a576c32ea322cd8adc537d20f7fc764a64420b7b20f5fef179a5177f4119bb19"
+    },
+    "checkedInFolder": "dist",
+    "differences": [],
+    "browser": "NOT_RUN_USER_FOCUS_INCIDENT",
+    "authorEvidenceLine": 73
+  }
+]

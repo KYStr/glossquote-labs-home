@@ -1,0 +1,198 @@
+{
+  "taskId": "labs-prod-dependency-reduction-20261109",
+  "candidate": {
+    "repository": "KYStr/glossquote-labs-home",
+    "commit": "8f42b20b5366f8d5f55f2136fa9566c5b340b5d3",
+    "path": "tools/dependency-reduction/VERIFICATION.md"
+  },
+  "reviewer": "local-codex:01a26923-d0ca-7123-a51d-30a8f03c8661",
+  "ackOperation": "dec12-ack-review-01a26923-d0ca-7123",
+  "prNumber": 104,
+  "pr": {
+    "state": "open",
+    "draft": true,
+    "head": "8f42b20b5366f8d5f55f2136fa9566c5b340b5d3",
+    "base": "ddffe7520823ab3b3332c442a50401348afb5633",
+    "repo": "KYStr/glossquote-labs-home",
+    "files": 24,
+    "updated": "2026-11-09T07:46:10Z"
+  },
+  "reviewEvidenceOnly": true,
+  "registryWritten": false,
+  "verdict": "revision",
+  "requiredChecksComplete": false,
+  "rubricComplete": true,
+  "aspects": [
+    {
+      "id": "functionality",
+      "score": 85,
+      "evidence": "alternate-witness 的 redundant.0.via 依 graph() 重算為 ['A', 'B', 'D']。已跑離線測試 31 項通過。實際輸入和產物未驗。"
+    },
+    {
+      "id": "boundaries",
+      "score": 84,
+      "evidence": "通過的測試摘錄 “modules limits: 3301 chars INPUT_LIMIT; 100 rows ok, 101 ROW_LIMIT”。覆蓋以 TAP 名錄為準，未證明端點與回復全部通過。"
+    },
+    {
+      "id": "privacy",
+      "score": 64,
+      "evidence": "兩語入口未見外部腳本、圖片或框架連結。未實測頁面離開與隱藏時的 Network/Storage。"
+    },
+    {
+      "id": "security",
+      "score": 71,
+      "evidence": "核對固定來源，HTML 與 JS 未見直接 innerHTML 賦值、eval、持久化和請求等指定字面模式。未觀察安全標頭、執行隔離與動態輸出。"
+    },
+    {
+      "id": "usability",
+      "score": 63,
+      "evidence": "兩頁靜態表單共 4 欄。需重放 alternate-witness，核對結果讀取、改稿及復原，現無實測。"
+    },
+    {
+      "id": "accessibility",
+      "score": 62,
+      "evidence": "兩頁靜態狀態標記共 4 個，查無重複 id 或懸空 for、aria 關聯。無焦點順序、200% 和實測對比證據。"
+    },
+    {
+      "id": "localization-seo",
+      "score": 74,
+      "evidence": "入口語言與 robots 為 ['en noindex, nofollow', 'zh-Hant noindex, nofollow']。切換語言、錯誤及正式版中繼資料未實測。"
+    },
+    {
+      "id": "toolchain-provenance",
+      "score": 80,
+      "evidence": "固定 24 個 Git blob。Node v24.14.0 兩次預覽檔名與 SHA-256 一致。與提交預覽相同。未執行測試檔 ['test/build.test.mjs']。未推定整套 check 通過。"
+    },
+    {
+      "id": "compatibility",
+      "score": 40,
+      "evidence": "VERIFICATION.md L57。NOT_RUN - Real-browser rendering/interaction (including the actual Worker run, cancel button, pagination, and Blob download bytes). - Real devices/tou… 本次 NOT_RUN_USER_FOCUS_INCIDENT。"
+    }
+  ],
+  "defect": "VERIFICATION.md L57 起缺必要實測。以固定版本在核准隔離環境載入兩語頁，用 alternate-witness 核對 redundant.0.via=['A', 'B', 'D']，改為無效再復原，觀察舊結果、焦點與錯誤。按原規格補瀏覽器、鍵盤、縮放、裝置及 Network/Storage 記錄。證據缺口不表示已觀察到介面失敗。 未在本次隔離測試執行 test/build.test.mjs。同一 head 補驗這些檔及原要求的完整檢查。",
+  "nonblocking": "",
+  "files": {
+    "tools/dependency-reduction/HANDOFF.md": {
+      "blob": "11db60f91bd0c49bba2cf23dc344aca80354682f",
+      "sha256": "775c7f6dcc9f9843e940ef257900324c31ad9ce01e6d2910cfc1ba6f1a4179c2",
+      "bytes": 4140
+    },
+    "tools/dependency-reduction/VERIFICATION.md": {
+      "blob": "2e345a8d424442526d3b10422b8980f55133033c",
+      "sha256": "ef030ff981cfd365a0c139a6f2665ed7f678d812cf5f2a6512c9b615aa3ac629",
+      "bytes": 3430
+    },
+    "tools/dependency-reduction/dist-preview/en/index.html": {
+      "blob": "2be6f9b2afb429772f74d387b4176318c5c50344",
+      "sha256": "e1533dad9185534e34f8e9e86737693683f6b67be2e37ddfd45b2285a840ccae",
+      "bytes": 4110
+    },
+    "tools/dependency-reduction/dist-preview/index.html": {
+      "blob": "c42c34e1e76efae93fc52c247d83875fa76b7769",
+      "sha256": "57d782f5fbd12ab16b66d495cc700d64698476358c68210404f765737b15464c",
+      "bytes": 3934
+    },
+    "tools/dependency-reduction/dist-preview/js/app.js": {
+      "blob": "b802a2001752aefa033ac6e931a8fe053862f99e",
+      "sha256": "4a2feea7b75a7b459a422920f6c04a75e9abfd9de0b1060af5e4bc8d3a7d8486",
+      "bytes": 12485
+    },
+    "tools/dependency-reduction/dist-preview/js/core/controller.mjs": {
+      "blob": "9facb33268425b742d3f97f3e77ad99415295cde",
+      "sha256": "e11e3bca504224ef14b01ce31878e2c945ab5e1b3791b0161787b7da792efd31",
+      "bytes": 3452
+    },
+    "tools/dependency-reduction/dist-preview/js/core/graph.mjs": {
+      "blob": "ffacbd6f89dfc76843c46021522da7fdcda7c41f",
+      "sha256": "6b5d7f3274b621e8a729eab15bbe53547766b4c31d6001aa1ebca0f8afdbdc0b",
+      "bytes": 8458
+    },
+    "tools/dependency-reduction/dist-preview/js/strings.mjs": {
+      "blob": "e1ed85b96a8a8f0537ea19144bf44c9056aa9954",
+      "sha256": "fd8995ae95bef6466769314dccec00e1b23e7f9a843585dbfd471f561d0d5392",
+      "bytes": 6336
+    },
+    "tools/dependency-reduction/dist-preview/styles/app.css": {
+      "blob": "6d721e903e11de9c70121119fac3be7fc9df95e8",
+      "sha256": "89ca45512189da90863bc0a3b38e15da6abb14fc2e8ee3ddea258dcd9888a80e",
+      "bytes": 6055
+    },
+    "tools/dependency-reduction/package.json": {
+      "blob": "a09f32515a32b93d2d99af3b8f4e811f77a064a1",
+      "sha256": "d5229d7e7cb2389160ab718d56e256b849a756231c2baa691a7a3a00634d8757",
+      "bytes": 484
+    },
+    "tools/dependency-reduction/public/en/index.html": {
+      "blob": "2be6f9b2afb429772f74d387b4176318c5c50344",
+      "sha256": "e1533dad9185534e34f8e9e86737693683f6b67be2e37ddfd45b2285a840ccae",
+      "bytes": 4110
+    },
+    "tools/dependency-reduction/public/index.html": {
+      "blob": "c42c34e1e76efae93fc52c247d83875fa76b7769",
+      "sha256": "57d782f5fbd12ab16b66d495cc700d64698476358c68210404f765737b15464c",
+      "bytes": 3934
+    },
+    "tools/dependency-reduction/public/js/app.js": {
+      "blob": "b802a2001752aefa033ac6e931a8fe053862f99e",
+      "sha256": "4a2feea7b75a7b459a422920f6c04a75e9abfd9de0b1060af5e4bc8d3a7d8486",
+      "bytes": 12485
+    },
+    "tools/dependency-reduction/public/js/core/controller.mjs": {
+      "blob": "9facb33268425b742d3f97f3e77ad99415295cde",
+      "sha256": "e11e3bca504224ef14b01ce31878e2c945ab5e1b3791b0161787b7da792efd31",
+      "bytes": 3452
+    },
+    "tools/dependency-reduction/public/js/core/graph.mjs": {
+      "blob": "ffacbd6f89dfc76843c46021522da7fdcda7c41f",
+      "sha256": "6b5d7f3274b621e8a729eab15bbe53547766b4c31d6001aa1ebca0f8afdbdc0b",
+      "bytes": 8458
+    },
+    "tools/dependency-reduction/public/js/strings.mjs": {
+      "blob": "e1ed85b96a8a8f0537ea19144bf44c9056aa9954",
+      "sha256": "fd8995ae95bef6466769314dccec00e1b23e7f9a843585dbfd471f561d0d5392",
+      "bytes": 6336
+    },
+    "tools/dependency-reduction/public/styles/app.css": {
+      "blob": "6d721e903e11de9c70121119fac3be7fc9df95e8",
+      "sha256": "89ca45512189da90863bc0a3b38e15da6abb14fc2e8ee3ddea258dcd9888a80e",
+      "bytes": 6055
+    },
+    "tools/dependency-reduction/scripts/build.mjs": {
+      "blob": "7ffddb2fb135edde95d2136e74c0912d91d2d284",
+      "sha256": "d91c498327bc7ef2d2c9fa3f9e6ac98e3639d0e72919a13f9b841a0a3f3bbba8",
+      "bytes": 1509
+    },
+    "tools/dependency-reduction/scripts/check-generated.mjs": {
+      "blob": "3071d3513be247f8cb8386480e70e2146d103e6d",
+      "sha256": "8893ed1dbc570723a7211625ec8eaddb96d58d9a3726a8d3f4774996bb3ba553",
+      "bytes": 1755
+    },
+    "tools/dependency-reduction/scripts/check.mjs": {
+      "blob": "4d862130d5dbfb4325ba44d04d603d1a8b38b2bb",
+      "sha256": "e38f5c9a63bcc9ad11de03f42fcc061b270781bd0179633b40da145acaa3e5d6",
+      "bytes": 5912
+    },
+    "tools/dependency-reduction/scripts/serve.mjs": {
+      "blob": "d36283bb158dd22146db0d499a69bc276efbf1e2",
+      "sha256": "b9a586ec34e7af1cb3930225c489690d7f7bdfb21e5e211777a359827a98bbbb",
+      "bytes": 3506
+    },
+    "tools/dependency-reduction/test/build.test.mjs": {
+      "blob": "0d4e174c7693e6f967a39005d161baf99971bb8e",
+      "sha256": "3e4ffe56b94961a205706987c1d3da74809e1a67cfcb7b2746d224ce4dea0246",
+      "bytes": 3260
+    },
+    "tools/dependency-reduction/test/controller.test.mjs": {
+      "blob": "3bbdc866c31557ce8761028f6b2c04716d637a57",
+      "sha256": "cfe773c893c61e5d6f56bda3de7226790ec636ffb330b6f23f8f45cc7842c62f",
+      "bytes": 6249
+    },
+    "tools/dependency-reduction/test/core.test.mjs": {
+      "blob": "0a5f9bb2bb85713a30648553aafff71d4bd538c7",
+      "sha256": "674949cf1588dfd7117acc932c532e435ee5ee50ff89144a5d8bec3828210445",
+      "bytes": 9719
+    }
+  },
+  "command": "python -B -X utf8 production_review.py · node scripts/build.mjs --mode preview × 2 · TAP 清單及 SHA-256 見 JSON",
+  "fixtureCount": 1
+}

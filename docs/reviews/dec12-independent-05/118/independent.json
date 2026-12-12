@@ -1,0 +1,218 @@
+{
+  "taskId": "labs-prod-bicycle-gear-table-20261109",
+  "candidate": {
+    "repository": "KYStr/glossquote-labs-home",
+    "commit": "54879186ccf4b3420749c1cf751f4bfbd0dbc60d",
+    "path": "tools/bicycle-gear-table/VERIFICATION.md"
+  },
+  "reviewer": "local-codex:01a26923-d0ca-7123-a51d-30a8f03c8661",
+  "ackOperation": "dec12-ack-review-01a26923-d0ca-7123",
+  "prNumber": 118,
+  "pr": {
+    "state": "open",
+    "draft": true,
+    "head": "54879186ccf4b3420749c1cf751f4bfbd0dbc60d",
+    "base": "c0a7fa3601da3de3d726f1c74d139395e40223f3",
+    "repo": "KYStr/glossquote-labs-home",
+    "files": 28,
+    "updated": "2026-11-09T08:17:24Z"
+  },
+  "reviewEvidenceOnly": true,
+  "registryWritten": false,
+  "verdict": "revision",
+  "requiredChecksComplete": false,
+  "rubricComplete": true,
+  "aspects": [
+    {
+      "id": "functionality",
+      "score": 85,
+      "evidence": "bicycle-gear-table.group-ratios 的 groups.0.speedTenthsKmh 依 hu(2100*80*60/100000) 重算為 101。已跑離線測試 30 項通過。實際輸入和產物未驗。"
+    },
+    {
+      "id": "boundaries",
+      "score": 84,
+      "evidence": "通過的測試摘錄 “SIZE: over the 65536-byte input cap, at the root path”。覆蓋以 TAP 名錄為準，未證明端點與回復全部通過。"
+    },
+    {
+      "id": "privacy",
+      "score": 64,
+      "evidence": "靜態頁只有 canonical/alternate 對外參照。未實測頁面離開與隱藏時的 Network/Storage。"
+    },
+    {
+      "id": "security",
+      "score": 71,
+      "evidence": "核對固定來源，HTML 與 JS 未見直接 innerHTML 賦值、eval、持久化和請求等指定字面模式。未觀察安全標頭、執行隔離與動態輸出。"
+    },
+    {
+      "id": "usability",
+      "score": 63,
+      "evidence": "兩頁靜態表單共 4 欄。需重放 bicycle-gear-table.group-ratios，核對結果讀取、改稿及復原，現無實測。"
+    },
+    {
+      "id": "accessibility",
+      "score": 62,
+      "evidence": "兩頁靜態狀態標記共 2 個，查無重複 id 或懸空 for、aria 關聯。無焦點順序、200% 和實測對比證據。"
+    },
+    {
+      "id": "localization-seo",
+      "score": 74,
+      "evidence": "入口語言與 robots 為 ['en noindex,nofollow', 'zh-Hant noindex,nofollow']。切換語言、錯誤及正式版中繼資料未實測。"
+    },
+    {
+      "id": "toolchain-provenance",
+      "score": 67,
+      "evidence": "固定 28 個 Git blob。Node v24.14.0 兩次預覽檔名與 SHA-256 一致。差異詳阻擋項。未執行測試檔 []。未推定整套 check 通過。"
+    },
+    {
+      "id": "compatibility",
+      "score": 40,
+      "evidence": "VERIFICATION.md L48。NOT_RUN - Real-browser rendering/interaction (Chrome/Edge, keyboard, touch, 320 CSS px, 200% zoom, reduced motion, Network/Storage observation). - Rea… 本次 NOT_RUN_USER_FOCUS_INCIDENT。"
+    }
+  ],
+  "defect": "scripts/build.mjs L81 寫入平台分隔符。Windows 重建 dist/MANIFEST.txt 的 SHA-256 為 5df71fedc3a2…，交驗為 6c77d8945136…。只把清單路徑 / 改為反斜線並依格式轉義即可重現差異。輸出與查核端同步正規化為 /，跨平台測試清單一致性。 VERIFICATION.md L48 起缺必要實測。以固定版本在核准隔離環境載入兩語頁，用 bicycle-gear-table.group-ratios 核對 groups.0.speedTenthsKmh=101，改為無效再復原，觀察舊結果、焦點與錯誤。按原規格補瀏覽器、鍵盤、縮放、裝置及 Network/Storage 記錄。證據缺口不表示已觀察到介面失敗。",
+  "nonblocking": "",
+  "files": {
+    "tools/bicycle-gear-table/HANDOFF.md": {
+      "blob": "b6fde8dd4368a8dcaa6483fa4bdcaac31770f641",
+      "sha256": "4c93979b54a660dbec39f8327556a622ab232c2cb268379ed8818a25698b5590",
+      "bytes": 3970
+    },
+    "tools/bicycle-gear-table/VERIFICATION.md": {
+      "blob": "f8ec3e34890a336a3e883985777dd5d0b197e232",
+      "sha256": "8a00aa8fec9e52b259871eeeda821a126727eee42d05846cd7bb6e924c32ba81",
+      "bytes": 2805
+    },
+    "tools/bicycle-gear-table/dist-production/MANIFEST.txt": {
+      "blob": "4986d1906c5f430ca89fcfa470659e72001c68d9",
+      "sha256": "9712b9f5985307b1dfda9634eefb650251efeaa1f7f29cc0011e0bd23c37a17e",
+      "bytes": 566
+    },
+    "tools/bicycle-gear-table/dist-production/en/index.html": {
+      "blob": "2eb0351127bb5abc9d78a97be4c8a568086f56fd",
+      "sha256": "6897ad42c7d06d4f81abe11979c5f064e795fc816523b29ab42887d731b4cce4",
+      "bytes": 4882
+    },
+    "tools/bicycle-gear-table/dist-production/index.html": {
+      "blob": "c29f1e39b961ec098f934b6ea0befd11d1efa2cd",
+      "sha256": "5e1b6383315d202918c83e62eb0fbf750bd9d2082827e7145cbbc0ebcd49c6d0",
+      "bytes": 4769
+    },
+    "tools/bicycle-gear-table/dist-production/js/app.js": {
+      "blob": "8d219973e55147cf72b8920abb9bb978a49a8a53",
+      "sha256": "e1c7546a08e8c4bba35147a9ab599765c49b5520a6202305bf59c21c7bc371c4",
+      "bytes": 14329
+    },
+    "tools/bicycle-gear-table/dist-production/js/core/bicycle-gear-table.mjs": {
+      "blob": "3d34215fde874f67b2b9c5fa89a5fa71f85acc58",
+      "sha256": "8df3560b006ed1f7f5477c39da9efefb0c5182348268c95aef52b462f9edfbd3",
+      "bytes": 7454
+    },
+    "tools/bicycle-gear-table/dist-production/robots.txt": {
+      "blob": "cddcb96c83f1630a82ded48827cc77b522c7aed8",
+      "sha256": "6974502cf4effb77c080ec01ced06b08abc8105e15dc68840a64429f7a2e6f39",
+      "bytes": 92
+    },
+    "tools/bicycle-gear-table/dist-production/sitemap.xml": {
+      "blob": "06450d8762c9915d5d23af45a8fc242bf9670946",
+      "sha256": "8e9b82b49a0d0cbb84c44cb19ae25f065e49cb21c72cbaba624dab2a6f4da6ae",
+      "bytes": 279
+    },
+    "tools/bicycle-gear-table/dist-production/styles/app.css": {
+      "blob": "56195396947146c271b7adc91ef652b6646dd42f",
+      "sha256": "6c4789af2b5f13b0361c7969d52217162306ddf72e150ef2503d01e18bb7e511",
+      "bytes": 5396
+    },
+    "tools/bicycle-gear-table/dist/MANIFEST.txt": {
+      "blob": "454b829eb82f016be7ef57fbbd4e40c7ea020e79",
+      "sha256": "6c77d8945136e3cba7fd9e57b4749b12b8aa2ecd34c411c911af9b7d0a83a20a",
+      "bytes": 411
+    },
+    "tools/bicycle-gear-table/dist/en/index.html": {
+      "blob": "e0752194c5758c7365469b73ea498913cbb41b0d",
+      "sha256": "276f964c73c66d76e92567bc690521c4b8646ea82d67412bad77066889aea3d9",
+      "bytes": 4930
+    },
+    "tools/bicycle-gear-table/dist/index.html": {
+      "blob": "e6eada47d2f0d4975b121c5dd1c832208b5933ca",
+      "sha256": "a1bbd7a82b40fbd03d0502248f059c7cdea144add6d5b7c1275c4d5446b98782",
+      "bytes": 4817
+    },
+    "tools/bicycle-gear-table/dist/js/app.js": {
+      "blob": "8d219973e55147cf72b8920abb9bb978a49a8a53",
+      "sha256": "e1c7546a08e8c4bba35147a9ab599765c49b5520a6202305bf59c21c7bc371c4",
+      "bytes": 14329
+    },
+    "tools/bicycle-gear-table/dist/js/core/bicycle-gear-table.mjs": {
+      "blob": "3d34215fde874f67b2b9c5fa89a5fa71f85acc58",
+      "sha256": "8df3560b006ed1f7f5477c39da9efefb0c5182348268c95aef52b462f9edfbd3",
+      "bytes": 7454
+    },
+    "tools/bicycle-gear-table/dist/styles/app.css": {
+      "blob": "56195396947146c271b7adc91ef652b6646dd42f",
+      "sha256": "6c4789af2b5f13b0361c7969d52217162306ddf72e150ef2503d01e18bb7e511",
+      "bytes": 5396
+    },
+    "tools/bicycle-gear-table/package.json": {
+      "blob": "bcfb67aa6367f0831a8d0239e7ca74c124e271fe",
+      "sha256": "e8d0cdbbc5dbbcb017622b1df991aae1de3df4888011de75ac6692a8ec326b1b",
+      "bytes": 462
+    },
+    "tools/bicycle-gear-table/public/en/index.html": {
+      "blob": "e0752194c5758c7365469b73ea498913cbb41b0d",
+      "sha256": "276f964c73c66d76e92567bc690521c4b8646ea82d67412bad77066889aea3d9",
+      "bytes": 4930
+    },
+    "tools/bicycle-gear-table/public/index.html": {
+      "blob": "e6eada47d2f0d4975b121c5dd1c832208b5933ca",
+      "sha256": "a1bbd7a82b40fbd03d0502248f059c7cdea144add6d5b7c1275c4d5446b98782",
+      "bytes": 4817
+    },
+    "tools/bicycle-gear-table/public/js/app.js": {
+      "blob": "8d219973e55147cf72b8920abb9bb978a49a8a53",
+      "sha256": "e1c7546a08e8c4bba35147a9ab599765c49b5520a6202305bf59c21c7bc371c4",
+      "bytes": 14329
+    },
+    "tools/bicycle-gear-table/public/js/core/bicycle-gear-table.mjs": {
+      "blob": "3d34215fde874f67b2b9c5fa89a5fa71f85acc58",
+      "sha256": "8df3560b006ed1f7f5477c39da9efefb0c5182348268c95aef52b462f9edfbd3",
+      "bytes": 7454
+    },
+    "tools/bicycle-gear-table/public/styles/app.css": {
+      "blob": "56195396947146c271b7adc91ef652b6646dd42f",
+      "sha256": "6c4789af2b5f13b0361c7969d52217162306ddf72e150ef2503d01e18bb7e511",
+      "bytes": 5396
+    },
+    "tools/bicycle-gear-table/scripts/build.mjs": {
+      "blob": "870ed4a3045b45a91eb013030f745902c6a0b1f5",
+      "sha256": "c77919b513ba4d9a4424989ffd23b4bc8e7443e80efed2f613515c290e7f1dac",
+      "bytes": 3742
+    },
+    "tools/bicycle-gear-table/scripts/check-generated.mjs": {
+      "blob": "820243de1cb161c4f36d41f78bf3e839f1c8fcea",
+      "sha256": "33482472232d0fd93a9ef269a12626629e6bf067fc75a250796faf18b4e61c1d",
+      "bytes": 3051
+    },
+    "tools/bicycle-gear-table/scripts/check.mjs": {
+      "blob": "13544a8160e115d04b0837fdd5c9afc3fb1b8185",
+      "sha256": "d375854d46194ce8c2800247ec8473d2397b607ea3133012a318765c60cbf629",
+      "bytes": 4768
+    },
+    "tools/bicycle-gear-table/scripts/serve.mjs": {
+      "blob": "bd2c95b43b251bae1a65ad198b76c7da30139e59",
+      "sha256": "86bf9908df4fec1d041b5c4cec1ea4586509c3caffb32a9954c855358e930952",
+      "bytes": 1892
+    },
+    "tools/bicycle-gear-table/test/core.test.mjs": {
+      "blob": "c0016feb33d6366ecf76a9a1e265b92dac23ab8b",
+      "sha256": "1a9bb37b2e53742500be58335a97eb710c729dbaa9806f418c957a8084389f64",
+      "bytes": 11033
+    },
+    "tools/bicycle-gear-table/test/flow.test.mjs": {
+      "blob": "f08d8bd6e3a6dfda2944a8b4e59677704bc0300b",
+      "sha256": "259635602b09791e8399df1803f33b1f451a5acfbdb74230d3aaecb928562282",
+      "bytes": 3902
+    }
+  },
+  "command": "python -B -X utf8 production_review.py · node scripts/build.mjs preview × 2 · TAP 清單及 SHA-256 見 JSON",
+  "fixtureCount": 1
+}

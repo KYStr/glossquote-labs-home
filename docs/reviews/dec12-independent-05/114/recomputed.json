@@ -1,0 +1,165 @@
+[
+  {
+    "case": "cash-float-tray.exact",
+    "input": {
+      "targetMinor": 10,
+      "denominations": [
+        {
+          "valueMinor": 6,
+          "count": 1
+        },
+        {
+          "valueMinor": 4,
+          "count": 2
+        },
+        {
+          "valueMinor": 3,
+          "count": 3
+        }
+      ]
+    },
+    "field": "keptMinor",
+    "expected": 10,
+    "actual": 10,
+    "expression": "max(a+b for a,b in itertools.product([0,6],[0,4,8]) if a+b<=10)",
+    "pages": {
+      "public/en/index.html": {
+        "lang": "en",
+        "robots": "noindex, nofollow",
+        "links": [
+          "../../../en/",
+          "../index.html"
+        ],
+        "fields": [
+          "target"
+        ],
+        "labels": [
+          "target"
+        ],
+        "live": [
+          "status"
+        ],
+        "external": [],
+        "duplicate": [],
+        "unresolved": []
+      },
+      "public/index.html": {
+        "lang": "zh-Hant",
+        "robots": "noindex, nofollow",
+        "links": [
+          "../../",
+          "./en/index.html"
+        ],
+        "fields": [
+          "target"
+        ],
+        "labels": [
+          "target"
+        ],
+        "live": [
+          "status"
+        ],
+        "external": [],
+        "duplicate": [],
+        "unresolved": []
+      }
+    },
+    "staticMatches": [],
+    "testsPassed": 38,
+    "filesVerified": 19,
+    "testRuns": [
+      {
+        "file": "test/algorithm.test.mjs",
+        "passed": 8,
+        "tapSHA256": "645c1b42a0e6d50abda5c86c3fdc6e5ea183cd00d80181dc7691eead33ef57a8",
+        "subtests": [
+          "single large note can be the best reachable sum below target",
+          "tie-break by higher denomination: 6+4 beats 5+5 at target 10",
+          "fewest pieces wins over more pieces at the same kept amount",
+          "count caps are respected: 3x99 can only keep 9 of target 10",
+          "maximum target 10000 with 100x99 and 1x99 reaches 9999",
+          "input order does not matter; rows are always descending by value",
+          "conservation + reachability sweep over deterministic pseudo-random inputs",
+          "worst-case size (8 denoms, target 10000) still solves exactly"
+        ]
+      },
+      {
+        "file": "test/fixtures.test.mjs",
+        "passed": 8,
+        "tapSHA256": "361910a28321b22eaeb0da4988419a44a3436d365043233faba73fbf48d85ada",
+        "subtests": [
+          "cash-float-tray.exact",
+          "cash-float-tray.non-greedy",
+          "cash-float-tray.tie",
+          "cash-float-tray.zero-target",
+          "cash-float-tray.inexact",
+          "cash-float-tray.duplicate",
+          "cash-float-tray.dirty-after-edit",
+          "cash-float-tray.cancel-then-late"
+        ]
+      },
+      {
+        "file": "test/flow.test.mjs",
+        "passed": 9,
+        "tapSHA256": "a45628539cc34e73cbc83c2cecc8a1491dce0af055627aecd58ce99d6ad9f509",
+        "subtests": [
+          "initial state is empty; edit makes it dirty and clears any result",
+          "run while busy is ignored; the first runId stays active",
+          "cancel from busy returns to dirty and keeps the draft",
+          "cancel when not busy is a no-op",
+          "invalid draft at run goes to error and keeps the draft",
+          "run with no draft is an error; settle with no active run is ignored",
+          "fail() records a form-level error without touching the draft",
+          "reset clears everything, including a busy run",
+          "an older error reply cannot overwrite a newer state"
+        ]
+      },
+      {
+        "file": "test/scaffold.test.mjs",
+        "passed": 5,
+        "tapSHA256": "2dc93b2ab578bf45463280ffd44818d004d599199284873b618f612549ad63dc",
+        "subtests": [
+          "required files exist",
+          "package.json: ESM, Node >=24, zero dependencies, all scripts",
+          "pages: lang, title, description, noindex, canonical, hreflang, home + language links",
+          "no forbidden sinks or capabilities in public/js",
+          "core modules stay pure (no DOM/network/storage)"
+        ]
+      },
+      {
+        "file": "test/validation.test.mjs",
+        "passed": 8,
+        "tapSHA256": "693330652a065d088c8abe51bb82e40dc54e721302008653d74bb7ba33ec4b49",
+        "subtests": [
+          "SIZE: JSON over 65536 UTF-8 bytes is rejected at the root",
+          "root must be a plain object",
+          "SHAPE: unknown key points at the unknown key; missing key at the known key",
+          "TYPE: string numbers, floats, -0, NaN, booleans and null are rejected",
+          "RANGE: bounds are inclusive at both ends",
+          "DUPLICATE: second occurrence is named, first occurrence is not blamed",
+          "validation order: size before shape, shape before fields, fields before duplicates",
+          "validate() agrees with solve() on valid and invalid inputs"
+        ]
+      }
+    ],
+    "excluded": [],
+    "command": "node --permission --allow-fs-read=<src> [--allow-fs-read=<pinned-spec>] --test --test-isolation=none --test-reporter=tap <file>",
+    "preview": [
+      "node",
+      "scripts/build.mjs"
+    ],
+    "attempts": 2,
+    "generated": {
+      "index.html": "6446f2989fc85c2b808cc0f20e2a87261032e4f72f2833e01583119ec4a864d6",
+      "en/index.html": "14ae09c5b95033a2e03d7651345b62e8b1e883e4bbe9469ed215786de26010b6",
+      "js/app.js": "067388c56141253c65793e70235f5b78f35170d9f5063282addc61f732ce48b8",
+      "styles/app.css": "a610a52bd627dbbe70903f4b8c7db40e8cb7a7b80ad039ad2ffaa4b550dc69f2",
+      "js/core/flow.mjs": "7235f629a1bacd1506d61e0b6186e9a32677f7abc7f04a24ed51394cef7e2957",
+      "js/core/solve.mjs": "ac5e199e728b506c98dc6211fa59d1bb986c4209d53fa566a8befd9ab6a85754"
+    },
+    "checkedInFolder": null,
+    "differences": [],
+    "browser": "NOT_RUN_USER_FOCUS_INCIDENT",
+    "authorEvidenceLine": 66
+  }
+]
