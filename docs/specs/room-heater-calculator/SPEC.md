@@ -58,7 +58,7 @@
 先容量、再 surrogate、再該欄文法，跨欄和逐列順序依下文。未另外指明時容量 INPUT_LIMIT、缺內容 EMPTY、超列 ROW_LIMIT、不成對 surrogate UNICODE、非法枚舉 ENUM。整份失敗回 `{ok:false,error:{code,field,row}}`，field 為欄位名或 null，row 為明示 1-based 來源列／操作序號或 null。成功僅為 `{ok:true,result}`。資源或 Worker 失敗用固定 INTERNAL/WORKER_ERROR，不回傳堆疊。
 
 1. 依 area、areaUnit、ceilingHeight、insulation 驗證。raw 超限 INPUT_LIMIT、文法 DECIMAL_FORMAT、範圍 RANGE、枚舉 ENUM，field 即上述欄名。面積範圍在換算後檢查：坪輸入先乘 400/121 再比對 0.5–200 m²。
-2. 換算後面積 areaM2：m² 輸入原值；坪輸入 area × 400/121（精確有理數；允許以十進常數 3.305785124 代算，差異小於顯示精度，見 implementation）。
+2. 換算後面積 areaM2：m² 輸入原值；坪輸入 area × 400/121（精確有理數；範圍、體積、功率、進位均不得採近似值，見 implementation）。
 3. 房間體積 volumeM3 = areaM2 × ceilingHeight。
 4. W/m² 對照表（見 implementation）：good 60、average 80、poor 130。
 5. 未進位瓦數 rawWatts = areaM2 × wPerM2 × (ceilingHeight / 2.4)。
@@ -73,7 +73,7 @@
 使用原生 HTML/CSS/ESM 與 Node 24 built-ins，零 runtime／建置依賴。候選目標 `tools/room-heater-calculator/`。src/core.mjs 放純驗證、推導、格式化。src/controller.mjs 管草稿、工作世代及資源。src/app.mjs 用安全 DOM API 綁表單。public/index.html 和 public/en/index.html 為兩個靜態入口。Node scripts 只建置工具 allowlist，不取線上檔、不發布。
 
 - W/m² 對照表來源：Adax by Solaire 購買指南「What Size Electric Heater Do I Need? Wattage by Room Size」（https://adax-solaire.co.uk/buying-guides/what-size-electric-heater/）：良好隔熱新屋 60 W/m²、一般房間 80 W/m²、溫室或隔熱不良 130 W/m²，以標準天花板高度為準。該表為廠商經驗法則，不是工程熱損失標準；三檔數值與其他公開指南的區間一致（例如 100 W/m² 為一般隔熱起點、不良隔熱 150–200 W/m² 的下緣），本工具取三檔的保守中位以保持單一確定值。基準高度 2.4 m 為一般住宅標準天花板高度；高度調整為線性比值 height / 2.4，不另設體積法。
-- 坪換算常數：1 坪＝400/121 m²＝3.3057851239… m²（日制坪／台制坪的法定定義）。計算以精確有理數 400/121 為準；實作可用十進常數 3.305785124，兩者差異在面積顯示（2 位小數）與瓦數顯示（1 位小數）皆不可見。
+- 坪換算常數：1 坪＝400/121 m²＝3.3057851239… m²（日制坪／台制坪的法定定義）。計算以精確有理數 400/121 為準；將十進字串解析為整數分子與分母，以交叉乘法比較範圍，以整數商餘數求進位，僅在輸出時捨入。
 - 數值運算：最終瓦數計算不得用二進位浮點直接乘除；以十進定點（scale 10^6 的 BigInt）或等價有理數運算。顯示捨入一律 half-up（0.5 向上），僅在顯示時捨入；requiredWatts 的進位以未捨入的 rawWatts 為準。
 - 工作開始先使舊結果失效並遞增世代號。Node 建置時從固定 source bytes 嵌入純核心及固定訊息處理器，頁面載入後從該固定字串建立 module Worker Blob URL。禁止使用者內容參與程式、eval、new Function 或動態 import。測試 import 同一份核心。
 - Worker 每次只收目前快照及世代號。取消、換來源、重設、替換或 pagehide 時 terminate 並釋放結果及 URL。只收目前世代且 busy 的結果。成功後也停止 Worker。bfcache 回來重設。不能取消的 File.arrayBuffer 晚到也丟棄。明確點下載才建 Blob URL，30 秒內撤銷，結果失效即提早撤銷。
@@ -98,7 +98,7 @@
 
 ## tests
 
-驗收輸入見 [fixtures.json](fixtures.json)。10 個字面核心案例（含 4 個錯誤案例）與 3 個 controller 案例。對每個 expected 深度比對，下載用獨立序列化驗 bytes 和 SHA-256。不得用產品程式產生 expected。
+驗收輸入見 [fixtures.json](fixtures.json)。16 個字面核心案例（含 4 個錯誤案例）與 3 個 controller 案例。對每個 expected 深度比對，下載用獨立序列化驗 bytes 和 SHA-256。不得用產品程式產生 expected。
 
 | 案例 ID | 驗證行為 |
 | --- | --- |
@@ -116,6 +116,8 @@
 | `error-height-high` | 高度 4.5 越上界，RANGE |
 | `error-insulation-enum` | 隔熱等級非法值，ENUM |
 | `error-area-precision` | 面積 3 位小數，DECIMAL_FORMAT |
+| `ping-4` | 1.21 坪精確為 4 平方公尺，需求 320 W |
+| `ping-200` | 60.50 坪精確為 200 平方公尺，需求 16000 W |
 | `state-dirty-error` | 先產出真結果，再改為無效輸入，舊結果及所有下載立即失效。 |
 | `state-cancel-late` | 延遲成功後取消，舊回傳不能復活，重設回預設值。 |
 | `state-replace-late` | 新工作失敗後收到上一份工作的成功，保留目前錯誤。 |
@@ -143,7 +145,7 @@
 
 ## handoff
 
-本份交付文件。固定保存 [SPEC.md](SPEC.md)、[BRIEF.md](BRIEF.md)、[fixtures.json](fixtures.json) 及 [AUTHOR-CHECK.md](AUTHOR-CHECK.md)，registry document 指向實際 GitHub commit。主頁基線以開工時讀回的遠端 `codex/initial-publication` head 為準。開工與送審前重讀遠端規則、registry、基線和既有 owner，檢查新增範圍。
+本份交付文件。固定保存 [SPEC.md](SPEC.md)、[BRIEF.md](BRIEF.md)、[fixtures.json](fixtures.json) 及 [AUTHOR-CHECK.md](AUTHOR-CHECK.md)，registry document 指向實際 GitHub commit。主頁基線 [固定 README](https://github.com/KYStr/glossquote-labs-home/blob/26525d5f6380915ea95dde879dec769442db0d95/README.md)。原文件參照版本 `d1aa3f2a79444eac5104b66dba2b7ceec2c592df`。開工與送審前重讀遠端規則、registry、基線和既有 owner，檢查新增範圍。
 
 非作者 reviewer 核對同一固定文件候選的八節及字面案例，保存 evidence。八節皆實核才可 mark-spec-ready。產品檢查獨立。缺陷交原作者修訂，重審新 head。
 

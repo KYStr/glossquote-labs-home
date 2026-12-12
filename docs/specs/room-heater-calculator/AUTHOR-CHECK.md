@@ -46,3 +46,7 @@
 - max-area：200.00／480.00／16000.0／16000／16000／8
 
 （每組依序為 areaM2／volumeM3／rawWatts／requiredWatts／recommendedWatts／units。）
+
+
+## 主統籌修訂（原自查僅限舊版）
+Use exact area ratios for bounds and wattage ceilings。新增 ping-4, ping-200，共 19 案，待獨審，未驗產品。
