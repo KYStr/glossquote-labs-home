@@ -105,7 +105,7 @@ raw 每欄最多 8 個 UTF-16 code units。先做整份 SCHEMA，再依 steps、
 
 ## tests
 
-驗收輸入見 [fixtures.json](fixtures.json)。19 個字面核心案例與 3 個 controller 案例。對每個 expected 深度比對，下載用獨立序列化驗 bytes 和 SHA-256。不得用產品程式產生 expected。
+驗收輸入見 [fixtures.json](fixtures.json)。20 個字面核心案例與 3 個 controller 案例。對每個 expected 深度比對，下載用獨立序列化驗 bytes 和 SHA-256。不得用產品程式產生 expected。
 
 | 案例 ID | 驗證行為 |
 | --- | --- |
@@ -114,6 +114,7 @@ raw 每欄最多 8 個 UTF-16 code units。先做整份 SCHEMA，再依 steps、
 | `calories-from-height` | 熱量由未捨入距離計算 |
 | `zero-steps` | 零步數合法，距離與熱量為零 |
 | `max-boundary` | 步數上限與公里進位跨 100,000 |
+| `stride-long-distance` | 十萬步使用 70.794 cm 算出 70.79 km，不能使用顯示值 70.8 cm |
 | `stride-display-rounding` | 步幅顯示捨入不回饋計算 |
 | `calories-tie` | 熱量 49.5 半數進位 |
 | `single-step-min-stride` | 一步與步幅下限，未滿單位距離輸出 0 |
@@ -147,9 +148,9 @@ raw 每欄最多 8 個 UTF-16 code units。先做整份 SCHEMA，再依 steps、
 兩語靜態內容與正式 gate（目前 NOT_RUN）
 
 - 繁中 lang=zh-Hant，H1「步數換算」，title「步數換算｜Gloss Tools」，description「把計步器的步數換算成距離：用身高推估步幅或輸入自己的步幅，還可加開體重估算步行消耗的熱量（估算值）。」。英文 lang=en，H1 “Steps Converter”，title “Steps Converter | Gloss Tools”，description “Convert a step count to distance with a measured stride or a height-based estimate, plus an optional weight-based walking calorie estimate.”。兩頁靜態呈現操作、限制、FAQ。全部狀態及錯誤使用對等本地化訊息。
-- FAQ。步幅怎麼來的？身高模式用步幅 = 身高 × 0.414（ACSM 迴歸平均，個人值約在 0.413–0.415 並隨步速變動）；知道自己的步幅時用實測模式更準。 / Where does the stride estimate come from? Height mode uses stride = height × 0.414 (an ACSM regression average; individual values run about 0.413–0.415 and vary with pace). If you know your stride, measured mode is more accurate.
+- FAQ。步幅怎麼來的？身高乘以 0.414 是估算值，步速及個人習慣都會影響實際步幅。可改填實測值。 / How is stride estimated? We multiply height by 0.414. Pace and walking habits affect your stride. You can enter a measured value.
 - FAQ。熱量準嗎？這是總消耗估算（0.75 kcal/kg/km），由 MET 表推得的一般步速範圍約 0.73–0.77；扣除休息代謝的淨消耗約 0.5。個人誤差可達 ±20%，只作概略參考。 / How accurate is the calorie figure? It is a gross estimate (0.75 kcal/kg/km); MET tables put ordinary walking at about 0.73–0.77, and the net cost above resting is about 0.5. Individual error can reach ±20%; treat it as a rough guide.
-- FAQ。為什麼和手錶的距離不一樣？手錶用自己的步幅校準或 GPS；本工具只用畫面上顯示的步幅計算，步幅不同結果就不同。 / Why does my watch show a different distance? Watches use their own stride calibration or GPS. This tool uses exactly the stride shown, so a different stride gives a different distance.
+- FAQ。為什麼距離和手錶不同？手錶可能使用 GPS 或個人校準。本工具用未捨入的步幅計算，畫面只顯示一位小數。 / Why does my watch show a different distance? Watches may use GPS or personal calibration. We use the unrounded stride and display it to one decimal place.
 - 候選 /index.html、/en/index.html 帶 robots meta 與 X-Robots-Tag noindex,nofollow。無 production canonical、hreflang 或 sitemap。語言連結只帶路徑。
 - 正式以實際核對的 HTTPS origin 生成兩個 self-canonical、互惠 zh-Hant/en、zh-Hant x-default、robots.txt/sitemap、正確 MIME、安全標頭、404 及 root redirects。規劃 origin https://steps-converter.glossquote.com 尚未配置。首頁回鏈為 https://glossquote.com/index.html 或 https://glossquote.com/en/index.html。比對實際上線 bytes、標頭、雙語連結後再由主代理整合目錄。
 

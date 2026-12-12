@@ -18,3 +18,7 @@
 - 19 筆字面核心案例、3 筆 controller 案例。核心含 10 成功（兩種步幅來源、熱量開關、零步數、上限、顯示捨入不回饋、未啟用欄位忽略）與 9 錯誤（INTEGER_FORMAT ×2、ENUM、RANGE ×2、DECIMAL_FORMAT ×2、EMPTY、SCHEMA）。
 
 - 產品交驗、Chrome/Edge、正式 HTTPS/SEO、Network/Storage、原生對話及部署皆 NOT_RUN，分數 null。未固定候選或未獨評前不計 ready。
+
+
+## 主統籌修訂補註
+保留原作者自查範圍。新版 20 筆核心、3 筆狀態，新增 stride-long-distance。十萬步使用 70.794 cm 算出 70.79 km，不能使用顯示值 70.8 cm。待獨立複驗。
