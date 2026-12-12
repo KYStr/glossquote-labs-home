@@ -96,7 +96,7 @@ if (mode === "preview") {
 
 let manifest = "";
 for (const file of await listFiles(distDir)) {
-  const rel = relative(distDir, file).split("/").join("/");
+  const rel = relative(distDir, file).replaceAll("\\", "/");
   const hash = createHash("sha256").update(await readFile(file)).digest("hex");
   manifest += `${hash}  ${rel}\n`;
 }
