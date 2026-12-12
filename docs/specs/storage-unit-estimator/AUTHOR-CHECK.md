@@ -56,3 +56,7 @@
 - single-box：0.06／0.08／5×5／1.3
 
 （每組依序為 totalM3／requiredM3／推薦單位／fillPct%。）
+
+
+## 主統籌修訂（原自查僅限舊版）
+Aggregate exact custom volumes before display rounding。新增 small-batch，共 17 案，待獨審，未驗產品。
