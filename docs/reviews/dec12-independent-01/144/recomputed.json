@@ -1,0 +1,203 @@
+[
+  {
+    "id": "home-ac",
+    "actual": {
+      "ok": true,
+      "result": {
+        "needsCharge": true,
+        "energyBatteryKwh": "36.00",
+        "energyWallKwh": "40.00",
+        "timeMinutes": 343,
+        "cost": null
+      }
+    },
+    "match": true,
+    "bytes": 102,
+    "sha256": "3ca4de8901a8d022213e4cbd2cda86418fec57f8e7249f6520e7b49b5e7bb789"
+  },
+  {
+    "id": "dc-fast-charge",
+    "actual": {
+      "ok": true,
+      "result": {
+        "needsCharge": true,
+        "energyBatteryKwh": "48.75",
+        "energyWallKwh": "52.99",
+        "timeMinutes": 26,
+        "cost": 477
+      }
+    },
+    "match": true,
+    "bytes": 100,
+    "sha256": "fff410dfb25ec0be52a741f0f01b027e441728a57f359e766da7965bc2aa4013"
+  },
+  {
+    "id": "zero-charge",
+    "actual": {
+      "ok": true,
+      "result": {
+        "needsCharge": false,
+        "energyBatteryKwh": "0.00",
+        "energyWallKwh": "0.00",
+        "timeMinutes": 0,
+        "cost": 0
+      }
+    },
+    "match": true,
+    "bytes": 96,
+    "sha256": "11d1b8b573d2761f8769994e342a0ca4ca6c5d336f8fe88b34d2d83803616b78"
+  },
+  {
+    "id": "full-charge",
+    "actual": {
+      "ok": true,
+      "result": {
+        "needsCharge": true,
+        "energyBatteryKwh": "100.00",
+        "energyWallKwh": "100.00",
+        "timeMinutes": 33,
+        "cost": null
+      }
+    },
+    "match": true,
+    "bytes": 103,
+    "sha256": "b5308a0f54d5674a77d114756d2302b1593eaecc1544f94c400f0d1a0a662c35"
+  },
+  {
+    "id": "small-topup",
+    "actual": {
+      "ok": true,
+      "result": {
+        "needsCharge": true,
+        "energyBatteryKwh": "0.83",
+        "energyWallKwh": "0.94",
+        "timeMinutes": 1,
+        "cost": 7
+      }
+    },
+    "match": true,
+    "bytes": 95,
+    "sha256": "434af86e850e5f75714ebeae609e0ea63f40568d9fe5a3580f4cd9b782d60c78"
+  },
+  {
+    "id": "soc-order",
+    "actual": {
+      "ok": false,
+      "error": {
+        "code": "SOC_ORDER",
+        "field": "targetSoc",
+        "row": null
+      }
+    },
+    "match": true
+  },
+  {
+    "id": "efficiency-range",
+    "actual": {
+      "ok": false,
+      "error": {
+        "code": "RANGE",
+        "field": "efficiencyPct",
+        "row": null
+      }
+    },
+    "match": true
+  },
+  {
+    "id": "decimal-format",
+    "actual": {
+      "ok": false,
+      "error": {
+        "code": "DECIMAL_FORMAT",
+        "field": "capacityKwh",
+        "row": null
+      }
+    },
+    "match": true
+  },
+  {
+    "id": "state-dirty-error",
+    "actual": {
+      "afterRun": {
+        "state": "success",
+        "reportAvailable": true
+      },
+      "afterEdit": {
+        "state": "dirty",
+        "reportAvailable": false
+      },
+      "afterRerun": {
+        "state": "error",
+        "reportAvailable": false,
+        "error": {
+          "code": "RANGE",
+          "field": "efficiencyPct",
+          "row": null
+        }
+      }
+    },
+    "match": true
+  },
+  {
+    "id": "state-cancel-late",
+    "actual": {
+      "whilePending": {
+        "state": "busy",
+        "reportAvailable": false
+      },
+      "afterCancel": {
+        "state": "cancelled",
+        "reportAvailable": false,
+        "draft": {
+          "capacityKwh": "60",
+          "chargerPowerKw": "7",
+          "currentSoc": "20",
+          "efficiencyPct": "90",
+          "pricePerKwh": "",
+          "targetSoc": "80"
+        }
+      },
+      "afterLateResult": {
+        "state": "cancelled",
+        "reportAvailable": false
+      },
+      "afterReset": {
+        "state": "empty",
+        "reportAvailable": false,
+        "draft": {
+          "capacityKwh": "60",
+          "currentSoc": "20",
+          "targetSoc": "80",
+          "chargerPowerKw": "7",
+          "efficiencyPct": "90",
+          "pricePerKwh": ""
+        }
+      }
+    },
+    "match": true
+  },
+  {
+    "id": "state-replace-late",
+    "actual": {
+      "afterNewerResult": {
+        "state": "error",
+        "reportAvailable": false,
+        "error": {
+          "code": "RANGE",
+          "field": "efficiencyPct",
+          "row": null
+        }
+      },
+      "afterOlderLateResult": {
+        "state": "error",
+        "reportAvailable": false,
+        "error": {
+          "code": "RANGE",
+          "field": "efficiencyPct",
+          "row": null
+        }
+      }
+    },
+    "match": true
+  }
+]
