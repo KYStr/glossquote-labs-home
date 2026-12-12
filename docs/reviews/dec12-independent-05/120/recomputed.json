@@ -1,0 +1,188 @@
+[
+  {
+    "case": "battery-swap-plan.gaps-and-shortage",
+    "input": {
+      "charged": 3,
+      "devices": [
+        {
+          "name": "A",
+          "runtime": 30,
+          "runs": [
+            {
+              "start": 0,
+              "end": 20
+            },
+            {
+              "start": 40,
+              "end": 65
+            }
+          ]
+        },
+        {
+          "name": "B",
+          "runtime": 20,
+          "runs": [
+            {
+              "start": 10,
+              "end": 50
+            }
+          ]
+        }
+      ]
+    },
+    "field": "required",
+    "expected": 4,
+    "actual": 4,
+    "expression": "ceil((20+25)/30)+ceil(40/20)",
+    "pages": {
+      "public/en/index.html": {
+        "lang": "en",
+        "robots": "noindex, nofollow",
+        "links": [
+          "../../../en/",
+          "../index.html"
+        ],
+        "fields": [
+          "charged"
+        ],
+        "labels": [
+          "charged"
+        ],
+        "live": [
+          "status"
+        ],
+        "external": [],
+        "duplicate": [],
+        "unresolved": []
+      },
+      "public/index.html": {
+        "lang": "zh-Hant",
+        "robots": "noindex, nofollow",
+        "links": [
+          "../../",
+          "./en/index.html"
+        ],
+        "fields": [
+          "charged"
+        ],
+        "labels": [
+          "charged"
+        ],
+        "live": [
+          "status"
+        ],
+        "external": [],
+        "duplicate": [],
+        "unresolved": []
+      }
+    },
+    "staticMatches": [],
+    "testsPassed": 49,
+    "filesVerified": 19,
+    "testRuns": [
+      {
+        "file": "test/algorithm.test.mjs",
+        "passed": 10,
+        "tapSHA256": "8646afeb1f4c7a2858df7f60c6294e095a670d3bc88bb61d7b4a3b72da99afab",
+        "subtests": [
+          "several swaps inside one segment",
+          "pack runs out exactly at a segment boundary: swap at the next segment start",
+          "touching segments, pack exhausted exactly at the last minute: no swap",
+          "full-day runtime needs one load only",
+          "closed gaps keep the remaining minutes",
+          "swap at the last working minute of the day",
+          "same-minute events follow device input order, not name order",
+          "unused stock counts when charged exceeds required",
+          "conservation sweep: counts, ordering and pack assignment hold",
+          "worst case: 8 devices x 144 swaps = 1152 events"
+        ]
+      },
+      {
+        "file": "test/fixtures.test.mjs",
+        "passed": 8,
+        "tapSHA256": "558e96cbb2acdb2bd722a5e5cf6523cc2023e695ff07743634c9ebae0c68d553",
+        "subtests": [
+          "solve: battery-swap-plan.gaps-and-shortage",
+          "solve: battery-swap-plan.simultaneous",
+          "solve: battery-swap-plan.exact-end",
+          "solve: battery-swap-plan.swap-after-gap",
+          "solve: battery-swap-plan.zero-stock",
+          "solve: battery-swap-plan.overlap",
+          "flow: battery-swap-plan.dirty-after-edit",
+          "flow: battery-swap-plan.cancel-then-late"
+        ]
+      },
+      {
+        "file": "test/flow.test.mjs",
+        "passed": 9,
+        "tapSHA256": "d373da5992a02031912a1ba0c4112047acf0b14f4925edf75c33ccd306ec6f5d",
+        "subtests": [
+          "initial state is empty; edit makes it dirty and clears any result",
+          "run goes busy and only the matching runId settles",
+          "re-submit while busy is ignored",
+          "cancel from busy returns to dirty and keeps the draft; cancel otherwise is a no-op",
+          "invalid draft goes to error and keeps the draft",
+          "run with no draft goes to error",
+          "fail() records form-level errors without touching the draft",
+          "reset clears a busy run and returns to empty",
+          "edit invalidates a pending run"
+        ]
+      },
+      {
+        "file": "test/scaffold.test.mjs",
+        "passed": 5,
+        "tapSHA256": "30778b3bff6b35875306cf3baf14a6e7b672caa0b9e66396154308967b3f0c36",
+        "subtests": [
+          "required files exist",
+          "package.json: ESM, Node >=24, zero dependencies, all scripts",
+          "pages: lang, title, description, noindex, canonical, hreflang, home + language links",
+          "no forbidden sinks or capabilities in public/js",
+          "core modules stay pure (no DOM/network/storage)"
+        ]
+      },
+      {
+        "file": "test/validation.test.mjs",
+        "passed": 17,
+        "tapSHA256": "abde778128219e551e7800f2fc396d41d709a0120d3b80924e2b4d2b3a8ef1ae",
+        "subtests": [
+          "SIZE: 65537 bytes -> SIZE at root",
+          "SIZE: exactly 65536 bytes is not over the cap -> next check (SHAPE)",
+          "TYPE: non-object roots",
+          "SHAPE: unknown root key points at that key",
+          "SHAPE: missing known root keys point at the missing key",
+          "TYPE/RANGE: charged",
+          "TYPE/RANGE: devices must be an array of 1-8",
+          "SHAPE: unknown/missing device keys",
+          "name: empty or over 24 code points -> RANGE",
+          "name: non-string or bad characters -> TYPE",
+          "DUPLICATE: NFC-equal names collide at the second field; case differs",
+          "TYPE/RANGE: runtime 10-1440 inclusive",
+          "TYPE/RANGE: runs must be an array of 1-16",
+          "SHAPE/TYPE/RANGE: run fields",
+          "ORDER: zero-length or reversed run points at its end",
+          "OVERLAP: touching segments are fine; overlap points at the later run",
+          "ordering: SIZE beats SHAPE; SHAPE beats field TYPE; DUPLICATE beats ORDER; ORDER beats OVERLAP"
+        ]
+      }
+    ],
+    "excluded": [],
+    "command": "node --permission --allow-fs-read=<src> [--allow-fs-read=<pinned-spec>] --test --test-isolation=none --test-reporter=tap <file>",
+    "preview": [
+      "node",
+      "scripts/build.mjs"
+    ],
+    "attempts": 2,
+    "generated": {
+      "index.html": "940a360d4b11d42ab583e9ef7a81d08693fbf35eef9badd9274834ed18fb6f86",
+      "en/index.html": "c637cba1d9440d02e431ff6799dcf3d66f5b91657a21be80738c98c77223cb82",
+      "js/app.js": "030d1b8b460cecf6a8037cfdf413d041bd674d10478549e584681b18e43dc7a1",
+      "styles/app.css": "b3b523b77714185e0608497950004069da4628f8f2f2217d8499c0975979291f",
+      "js/core/flow.mjs": "7165ddab44cd02af12a617b94da88f4257cba590f0f08f74676df8364f3c29b1",
+      "js/core/solve.mjs": "92c645a46f19b376af20674b625abd87c92ac4a62f521cae649b2062b41a1588"
+    },
+    "checkedInFolder": null,
+    "differences": [],
+    "browser": "NOT_RUN_USER_FOCUS_INCIDENT",
+    "authorEvidenceLine": 80
+  }
+]

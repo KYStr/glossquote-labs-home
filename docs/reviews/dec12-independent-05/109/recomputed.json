@@ -1,0 +1,162 @@
+[
+  {
+    "case": "tie-and-threshold",
+    "input": {
+      "tokens": "large\t12\nsmall\t8\nzero\t0",
+      "measurements": "gap\t10\ncard\t12\npad\t14.001",
+      "tolerance": "2"
+    },
+    "field": "rows.0.tokenPx",
+    "expected": "8",
+    "actual": "8",
+    "expression": "str(min([12,8,0],key=lambda x:(abs(x-10),x)))",
+    "pages": {
+      "public/en/index.html": {
+        "lang": "en",
+        "robots": "noindex,nofollow",
+        "links": [
+          "../../en/",
+          "../"
+        ],
+        "fields": [
+          "tokens",
+          "measurements",
+          "tolerance"
+        ],
+        "labels": [
+          "tokens",
+          "measurements",
+          "tolerance"
+        ],
+        "live": [
+          "status",
+          "error"
+        ],
+        "external": [],
+        "duplicate": [],
+        "unresolved": []
+      },
+      "public/index.html": {
+        "lang": "zh-Hant",
+        "robots": "noindex,nofollow",
+        "links": [
+          "../../",
+          "en/"
+        ],
+        "fields": [
+          "tokens",
+          "measurements",
+          "tolerance"
+        ],
+        "labels": [
+          "tokens",
+          "measurements",
+          "tolerance"
+        ],
+        "live": [
+          "status",
+          "error"
+        ],
+        "external": [],
+        "duplicate": [],
+        "unresolved": []
+      }
+    },
+    "staticMatches": [],
+    "testsPassed": 49,
+    "filesVerified": 23,
+    "testRuns": [
+      {
+        "file": "test/controller.test.mjs",
+        "passed": 10,
+        "tapSHA256": "e1f56ab96db35f2d4225587efb5bff7564bc78229246a0e17f10eaa863eb9de6",
+        "subtests": [
+          "fixture state-dirty-error",
+          "fixture state-cancel-late",
+          "fixture state-replace-late",
+          "run while busy restarts with a new generation",
+          "edit from empty goes dirty; reset from busy discards work",
+          "cancel outside busy is a no-op; late result after reset is ignored",
+          "malformed worker outcome becomes WORKER_ERROR",
+          "worker creation failure becomes WORKER_ERROR",
+          "oversized report becomes OUTPUT_LIMIT with no downloadable result",
+          "success exposes a canonical report; edit invalidates it"
+        ]
+      },
+      {
+        "file": "test/core.test.mjs",
+        "passed": 30,
+        "tapSHA256": "7c25bd14a7f1e0d21bd8cc9f82fdf977e24aa493de91b0018e0f9cb5565c4946",
+        "subtests": [
+          "fixture tie-and-threshold",
+          "fixture same-value-alias",
+          "fixture zero-tolerance",
+          "fixture upper-bound",
+          "fixture out-of-range",
+          "fixture duplicate-name",
+          "fixture bad-unit",
+          "example draft matches the first fixture input",
+          "schema: unknown, missing, wrong-type, accessor, non-plain input",
+          "schema: missing tolerance defaults to 1",
+          "tolerance is validated before tokens and measurements",
+          "tokens errors beat measurements errors",
+          "capacity: 8193 UTF-16 units is INPUT_LIMIT",
+          "unpaired surrogate is UNICODE",
+          "empty tables are EMPTY",
+          "row limits: 65 token rows and 101 measurement rows are ROW_LIMIT",
+          "row format: column count and name grammar",
+          "duplicate names are per-table and case-sensitive",
+          "px grammar and range: every refusal class",
+          "one trailing LF is stripped; a second one is an empty row",
+          "carriage returns are not stripped (LF only, per SPEC)",
+          "per-row checks run in row order",
+          "nearest token: tie takes smaller px, then earlier row",
+          "status thresholds: exact, within at the boundary, outside past it",
+          "measurement order is preserved, not sorted by outside",
+          "canonical decimals: no trailing zeros, negative delta, 2048.000",
+          "parsePxThousandths and formatThousandths round-trip",
+          "serializeReport: sorted keys, compact, one trailing LF",
+          "serializeReport: OUTPUT_LIMIT for an oversized report",
+          "serializeReport: malformed result is SCHEMA"
+        ]
+      },
+      {
+        "file": "test/html.test.mjs",
+        "passed": 9,
+        "tapSHA256": "904632aa84fc6bda8c8d3ff5c0431cdccda6e4b5df9b52e0deab139f4dbe6880",
+        "subtests": [
+          "package contract",
+          "exact SPEC strings on both pages",
+          "preview metadata: noindex, canonical, hreflang, home links",
+          "CSP and security meta on both pages",
+          "no remote assets, no inline handlers, no inline scripts",
+          "labels, aria wiring, and required ids",
+          "app wiring uses safe DOM APIs only",
+          "core is pure and worker handler is a fragment",
+          "file inventory matches the file contract"
+        ]
+      }
+    ],
+    "excluded": [],
+    "command": "node --permission --allow-fs-read=<src> [--allow-fs-read=<pinned-spec>] --test --test-isolation=none --test-reporter=tap <file>",
+    "preview": [
+      "node",
+      "scripts/build.mjs",
+      "--mode",
+      "preview"
+    ],
+    "attempts": 2,
+    "generated": {
+      "index.html": "63625586aece4d515838980b11a3bab4fb6ea34ecb474b94e2c3068df1616598",
+      "en/index.html": "429d67a9b760eb85e6eb5474fcaec0e5d95bdbf3076bd40fd4c81b60f7ae5fb8",
+      "js/app.js": "85e5f23fe3e6ef093edad6f209a7b5c5b1f871ccc6d1934dd3adb975021398ea",
+      "js/controller.mjs": "3e855aa96f2ac55afec6f6b3b9fdb893793fe73a4a569b47b7ecd60613b02a39",
+      "styles/app.css": "3ee90090ffcf1ed9d1bde1c0102a44b1cb3fc5472a4ccd8ffb5148b60fdc4a3c",
+      "js/core/audit.mjs": "c1b8edc5cf057e8a7000c30ae50bebb2bc88b8e4ceddbf9f9d5fee5fec1ef166"
+    },
+    "checkedInFolder": "dist-preview",
+    "differences": [],
+    "browser": "NOT_RUN_USER_FOCUS_INCIDENT",
+    "authorEvidenceLine": 100
+  }
+]

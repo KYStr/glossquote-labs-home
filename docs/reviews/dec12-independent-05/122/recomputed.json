@@ -1,0 +1,208 @@
+[
+  {
+    "case": "card-sleeve-fit.reassign",
+    "input": {
+      "minGap": 0,
+      "maxGap": 20,
+      "cards": [
+        {
+          "name": "A",
+          "w": 630,
+          "h": 880,
+          "qty": 1
+        },
+        {
+          "name": "B",
+          "w": 620,
+          "h": 880,
+          "qty": 1
+        }
+      ],
+      "sleeves": [
+        {
+          "name": "S1",
+          "w": 630,
+          "h": 880,
+          "stock": 1
+        },
+        {
+          "name": "S2",
+          "w": 650,
+          "h": 880,
+          "stock": 1
+        }
+      ]
+    },
+    "field": "covered",
+    "expected": 2,
+    "actual": 2,
+    "expression": "max(sum(0<=w-x<=20 for w,x in zip(perm,[630,620])) for perm in itertools.permutations([630,650]))",
+    "pages": {
+      "public/en/index.html": {
+        "lang": "en",
+        "robots": "noindex, nofollow",
+        "links": [
+          "https://glossquote.com/en/index.html",
+          "../index.html"
+        ],
+        "fields": [
+          "min-gap",
+          "max-gap"
+        ],
+        "labels": [
+          "min-gap",
+          "max-gap"
+        ],
+        "live": [
+          "status"
+        ],
+        "external": [],
+        "duplicate": [],
+        "unresolved": []
+      },
+      "public/index.html": {
+        "lang": "zh-Hant",
+        "robots": "noindex, nofollow",
+        "links": [
+          "https://glossquote.com/index.html",
+          "./en/index.html"
+        ],
+        "fields": [
+          "min-gap",
+          "max-gap"
+        ],
+        "labels": [
+          "min-gap",
+          "max-gap"
+        ],
+        "live": [
+          "status"
+        ],
+        "external": [],
+        "duplicate": [],
+        "unresolved": []
+      }
+    },
+    "staticMatches": [],
+    "testsPassed": 53,
+    "filesVerified": 22,
+    "testRuns": [
+      {
+        "file": "test/algorithm.test.mjs",
+        "passed": 8,
+        "tapSHA256": "061cdd7b16f40cfb9e7a5842f11692542c8d2cec0436aa59b75fa4d943c6a323",
+        "subtests": [
+          "three-card reassign chain: A moves to S2 so B takes S1, C stays short",
+          "gap boundaries: exactly minGap / maxGap on each axis are compatible",
+          "no compatible sleeve: covered 0, full missing, full stock remains",
+          "conservation + compatibility on a mixed case",
+          "max case: 8x500 cards, 8x1000 sleeves, all compatible -> 4000 covered within bounds",
+          "solve is deterministic and does not mutate its input",
+          "batched solver: progress yields are multiples of 4096 and the reply matches solve()",
+          "batched solver on a small input yields no progress and returns the reply"
+        ]
+      },
+      {
+        "file": "test/fixtures.test.mjs",
+        "passed": 8,
+        "tapSHA256": "798c1ddc355193f737874fbac970ed497ca815b1b00e7b481c9928f87152941e",
+        "subtests": [
+          "card-sleeve-fit.reassign",
+          "card-sleeve-fit.short-stock",
+          "card-sleeve-fit.exact-fit",
+          "card-sleeve-fit.empty-stock",
+          "card-sleeve-fit.gap-order",
+          "card-sleeve-fit.duplicate-sleeve",
+          "card-sleeve-fit.dirty-after-edit",
+          "card-sleeve-fit.cancel-then-late"
+        ]
+      },
+      {
+        "file": "test/flow.test.mjs",
+        "passed": 11,
+        "tapSHA256": "20ff89174b15b349cbcdb98eb7ebab98f5f904da1d93ab13d0e48116dd8433b4",
+        "subtests": [
+          "initial state is empty; edit makes it dirty and clears any result",
+          "run while busy is ignored; the first runId stays active",
+          "cancel from busy returns to dirty and keeps the draft",
+          "cancel when not busy is a no-op",
+          "run with an invalid draft goes to error with the core error",
+          "blank submit (null draft) goes to error with TYPE at the root",
+          "fail() records a form-level error without touching the draft; ignored while busy",
+          "settle accepts a precomputed reply instead of re-solving",
+          "a stale error reply cannot overwrite a newer ready state",
+          "reset returns to empty and clears draft, result and error",
+          "loading the example draft is an edit: phase dirty, no result yet"
+        ]
+      },
+      {
+        "file": "test/scaffold.test.mjs",
+        "passed": 6,
+        "tapSHA256": "cd942450e148540851e1661e2d779cdbb61e4956688bb8b5fc0ee876cac4a320",
+        "subtests": [
+          "package.json names the tool and the Node 24 ESM contract",
+          "HANDOFF.md records the fixed spec source and the registry task/claim",
+          "VERIFICATION.md records results and an explicit NOT_RUN list",
+          "preview robots.txt blocks crawling",
+          "both pages carry the SPEC-pinned titles and descriptions",
+          "app.js wires the worker, the flow machine and textContent-only DOM"
+        ]
+      },
+      {
+        "file": "test/validation.test.mjs",
+        "passed": 15,
+        "tapSHA256": "e4c341be375cb2cbb30574ac65d828874e01c57ffebe7cca7049a3de8d8a45c7",
+        "subtests": [
+          "SIZE: oversized document reports SIZE at root before any field error",
+          "SHAPE: unknown root key reports the root path; missing key reports its path",
+          "TYPE: non-object inputs, string numbers, floats, -0, booleans",
+          "RANGE: each integer field accepts its endpoints and rejects one past",
+          "RANGE: card/sleeve arrays need 1-8 rows",
+          "names: U+0020 trimming + NFC make equivalents duplicates",
+          "names: case-sensitive, so A and a are different names",
+          "names: length is counted in code points, 24 ok, 25 rejected",
+          "names: first char must be a letter or digit; rest limited set",
+          "names: card and sleeve namespaces are separate",
+          "field order: minGap is reported before a later bad card field",
+          "DUPLICATE beats ORDER: a duplicate name is reported before gap order",
+          "parseTenths: integer or one decimal only",
+          "parseIntField: strict ASCII non-negative integer",
+          "formatTenths: plain one-decimal rendering"
+        ]
+      },
+      {
+        "file": "test/worker.test.mjs",
+        "passed": 5,
+        "tapSHA256": "2f208db8ff47b7b8b14877f6b69b694b61f35e10c922dcd046ea7e8799f268a3",
+        "subtests": [
+          "worker: run posts a result carrying the runId and the solve reply",
+          "worker: run with invalid input posts an error reply, never throws",
+          "worker: cancel for a finished or unknown runId posts nothing and does not crash",
+          "worker: a second run supersedes the first; each result keeps its runId",
+          "worker: unknown message types are ignored"
+        ]
+      }
+    ],
+    "excluded": [],
+    "command": "node --permission --allow-fs-read=<src> [--allow-fs-read=<pinned-spec>] --test --test-isolation=none --test-reporter=tap <file>",
+    "preview": [
+      "node",
+      "scripts/build.mjs"
+    ],
+    "attempts": 2,
+    "generated": {
+      "index.html": "a3a2bf8b29fee70fd4933a5f2ee512c378e1223471d84a87cbd171a6d5abe78e",
+      "robots.txt": "331ea9090db0c9f6f597bd9840fd5b171830f6e0b3ba1cb24dfa91f0c95aedc1",
+      "en/index.html": "4f46763fbcdc65f8850d02ecb4346f3cbb8fe0ca74dec5d2f3df9f54cbf6f269",
+      "js/app.js": "7de5f4aaa21b0a2162eb051603972a45c4fc02f95b0d92bf5eee238512d0df1c",
+      "js/worker.mjs": "9971295b0598e6047a43dd538550eee430d19db4c0ceaec20e874a15b622e53e",
+      "styles/app.css": "c4ff5af7619fda3522483972c8c292b9f7c1c3409074510ff303417c330c7f82",
+      "js/core/flow.mjs": "579fea11d7d25b443ccc0e154652c602ced89f625e75f60460f2dcaea64bad88",
+      "js/core/solve.mjs": "16083be89903f6ce6ced79d5ccffbe8db368ae28d83a1895627a693d5fb13bc6"
+    },
+    "checkedInFolder": null,
+    "differences": [],
+    "browser": "NOT_RUN_USER_FOCUS_INCIDENT",
+    "authorEvidenceLine": 85
+  }
+]

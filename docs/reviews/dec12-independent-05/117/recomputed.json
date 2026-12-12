@@ -1,0 +1,154 @@
+[
+  {
+    "case": "params-and-tail",
+    "input": {
+      "routes": "GET\t/users/:id\nGET\t/users/new\nPOST\t/users/new\nGET\t/users/*rest"
+    },
+    "field": "overlaps.0.witness",
+    "expected": "/users/new",
+    "actual": "/users/new",
+    "expression": "'/users/:id'.replace(':id','new')",
+    "pages": {
+      "public/en/index.html": {
+        "lang": "en",
+        "robots": "noindex, nofollow",
+        "links": [
+          "../../en/",
+          "../index.html",
+          "../../en/"
+        ],
+        "fields": [
+          "routes"
+        ],
+        "labels": [
+          "routes"
+        ],
+        "live": [
+          "status",
+          "error",
+          "notice",
+          "page-label"
+        ],
+        "external": [],
+        "duplicate": [],
+        "unresolved": []
+      },
+      "public/index.html": {
+        "lang": "zh-Hant",
+        "robots": "noindex, nofollow",
+        "links": [
+          "../../",
+          "./en/index.html",
+          "../../"
+        ],
+        "fields": [
+          "routes"
+        ],
+        "labels": [
+          "routes"
+        ],
+        "live": [
+          "status",
+          "error",
+          "notice",
+          "page-label"
+        ],
+        "external": [],
+        "duplicate": [],
+        "unresolved": []
+      }
+    },
+    "staticMatches": [],
+    "testsPassed": 34,
+    "filesVerified": 28,
+    "testRuns": [
+      {
+        "file": "test/controller.test.mjs",
+        "passed": 7,
+        "tapSHA256": "cccf7f928795b02dc775da0f14c8c34d25ffc961c8ad6d1fa2c10e510b4ea158",
+        "subtests": [
+          "fixture state-dirty-error: run, edit to invalid, rerun shows the error",
+          "fixture state-cancel-late: cancel keeps the draft, late reply cannot revive, reset restores empty",
+          "fixture state-replace-late: newer error survives an older late success",
+          "guards: wrong generation ignored, edit while busy terminates, run while busy ignored",
+          "guards: worker creation failure and worker error become WORKER_ERROR",
+          "run with invalid input surfaces the core error; reset from success clears the report",
+          "unchanged draft does not change state; cancel outside busy is a no-op"
+        ]
+      },
+      {
+        "file": "test/core.test.mjs",
+        "passed": 17,
+        "tapSHA256": "2b575eca499c0014ac5ed7898652161f4cf334f804b9968bf7c92c6b847b1139",
+        "subtests": [
+          "fixture params-and-tail: 三個 GET 交疊，POST 不計",
+          "fixture tail-needs-segment: tail 不符合沒有後綴的 path",
+          "fixture tail-shortest: 選最短長度，另一側 literal 固定",
+          "fixture root-duplicates: 根路徑與方法精確匹配",
+          "fixture disjoint-prefix: 不同 literal 不能增加長度修復",
+          "fixture tail-not-final: 尾段只能最後一段",
+          "fixture duplicate-param: 參數名重複拒絕",
+          "fixture unknown-method: 拒絕小寫 method",
+          "SCHEMA: non-object, wrong type, missing/extra field, accessor",
+          "capacity: length limit, surrogate, empty, row limit",
+          "trailing LF is stripped once",
+          "ROW_FORMAT before METHOD before PATTERN_LIMIT before PATTERN before DUP_PARAMETER",
+          "grammar boundaries: literal 24/25, param name 16/17, 8 segments",
+          "overlap semantics: duplicates, methods, tail extension, root",
+          "exhaustive: run() agrees with brute-force matching over {a,b,x}",
+          "serializeReport: canonical key order, trailing LF, exact bytes",
+          "serializeReport: OUTPUT_LIMIT on a synthetic oversized result"
+        ]
+      },
+      {
+        "file": "test/download.test.mjs",
+        "passed": 7,
+        "tapSHA256": "497fc1c11cfca8b74e85b8b1b8e5b0f3e350a833e160ef5c92c91d1515425620",
+        "subtests": [
+          "report filename is fixed",
+          "download bytes for fixture params-and-tail",
+          "download bytes for fixture tail-needs-segment",
+          "download bytes for fixture tail-shortest",
+          "download bytes for fixture root-duplicates",
+          "download bytes for fixture disjoint-prefix",
+          "report is stable under key reordering of the input object"
+        ]
+      },
+      {
+        "file": "test/html.test.mjs",
+        "passed": 3,
+        "tapSHA256": "c91c7639bfb2b8f87bccaee6e788e3a868d0e8f1d46dbc6777d718cd2e4545ac",
+        "subtests": [
+          "page zh-Hant: metadata, controls, links",
+          "page en: metadata, controls, links",
+          "messages: zh and en carry identical keys"
+        ]
+      }
+    ],
+    "excluded": [
+      "test/build.test.mjs"
+    ],
+    "command": "node --permission --allow-fs-read=<src> [--allow-fs-read=<pinned-spec>] --test --test-isolation=none --test-reporter=tap <file>",
+    "preview": [
+      "node",
+      "scripts/build.mjs",
+      "--mode",
+      "preview"
+    ],
+    "attempts": 2,
+    "generated": {
+      "index.html": "9182ceecb81be6e22f2b87f7d1ea0f3238d52e278df4fcb166a7d7c7c8280e72",
+      "en/index.html": "a2989e8162f65f11f4c82e6e60b5c8a2cef2168cf3599a058c26256845674c7f",
+      "js/app.js": "3793dd54ea99a8592ed2e628d9e02448ccffb633ea982e61dd702e26992cd778",
+      "js/controller.mjs": "0f0adffb1c0b2276b293d8447f2614bbcb1f2cf8db6dd66f4a842fc6d1e2e696",
+      "js/messages.mjs": "b1dd3b2d6ae8cce8e1f233b5cfe6f60503c52e00d1adf3b53bb76cca96368890",
+      "js/worker-source.mjs": "a50731790581b07ae43cd25afa82ef15aa906f1c21f02c42ebf7afe6e58b8f0a",
+      "styles/app.css": "fef09cf217ac5477cdd5321b45484270e3fa26044b4cf070c685618dc13db73f",
+      "js/core/core.mjs": "5831686284e194673e967ef71137895b5d7c72f77fcdea8c3469b4314c4c2896"
+    },
+    "checkedInFolder": "dist-preview",
+    "differences": [],
+    "browser": "NOT_RUN_USER_FOCUS_INCIDENT",
+    "authorEvidenceLine": 61
+  }
+]

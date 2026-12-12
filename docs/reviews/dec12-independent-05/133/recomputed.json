@@ -1,0 +1,218 @@
+[
+  {
+    "case": "service-block-breakpoints.multiple-crossings",
+    "input": {
+      "maxVisits": 4,
+      "plans": [
+        {
+          "name": "A",
+          "type": "blocks",
+          "baseMinor": 0,
+          "included": 0,
+          "blockSize": 2,
+          "blockMinor": 600
+        },
+        {
+          "name": "B",
+          "type": "progressive",
+          "baseMinor": 0,
+          "included": 0,
+          "bands": [
+            {
+              "upTo": null,
+              "rateMinor": 350
+            }
+          ]
+        }
+      ]
+    },
+    "field": "visits.1.aMinor",
+    "expected": 600,
+    "actual": 600,
+    "expression": "ceil(1/2)*600",
+    "pages": {
+      "public/en/index.html": {
+        "lang": "en",
+        "robots": "noindex, nofollow",
+        "links": [
+          "https://glossquote.com/en/index.html",
+          "../index.html"
+        ],
+        "fields": [
+          "max-visits",
+          "a-name",
+          "a-type-progressive",
+          "a-type-blocks",
+          "a-base",
+          "a-included",
+          "a-block-size",
+          "a-block-minor",
+          "b-name",
+          "b-type-progressive",
+          "b-type-blocks",
+          "b-base",
+          "b-included",
+          "b-block-size",
+          "b-block-minor"
+        ],
+        "labels": [
+          "max-visits",
+          "a-name",
+          null,
+          null,
+          "a-base",
+          "a-included",
+          "a-block-size",
+          "a-block-minor",
+          "b-name",
+          null,
+          null,
+          "b-base",
+          "b-included",
+          "b-block-size",
+          "b-block-minor"
+        ],
+        "live": [
+          "status"
+        ],
+        "external": [],
+        "duplicate": [],
+        "unresolved": []
+      },
+      "public/index.html": {
+        "lang": "zh-Hant",
+        "robots": "noindex, nofollow",
+        "links": [
+          "https://glossquote.com/index.html",
+          "./en/index.html"
+        ],
+        "fields": [
+          "max-visits",
+          "a-name",
+          "a-type-progressive",
+          "a-type-blocks",
+          "a-base",
+          "a-included",
+          "a-block-size",
+          "a-block-minor",
+          "b-name",
+          "b-type-progressive",
+          "b-type-blocks",
+          "b-base",
+          "b-included",
+          "b-block-size",
+          "b-block-minor"
+        ],
+        "labels": [
+          "max-visits",
+          "a-name",
+          null,
+          null,
+          "a-base",
+          "a-included",
+          "a-block-size",
+          "a-block-minor",
+          "b-name",
+          null,
+          null,
+          "b-base",
+          "b-included",
+          "b-block-size",
+          "b-block-minor"
+        ],
+        "live": [
+          "status"
+        ],
+        "external": [],
+        "duplicate": [],
+        "unresolved": []
+      }
+    },
+    "staticMatches": [],
+    "testsPassed": 51,
+    "filesVerified": 24,
+    "testRuns": [
+      {
+        "file": "test/core.test.mjs",
+        "passed": 51,
+        "tapSHA256": "3a2b0363ba9c6a9fcd58f760b00904fb70729e0238b8a4b63ec95c8c351828bf",
+        "subtests": [
+          "fixture service-block-breakpoints.multiple-crossings",
+          "fixture service-block-breakpoints.allowance",
+          "fixture service-block-breakpoints.zero-visits",
+          "fixture service-block-breakpoints.tie-range",
+          "fixture service-block-breakpoints.ascending",
+          "fixture service-block-breakpoints.closed-tail",
+          "fixture service-block-breakpoints.dirty-after-edit",
+          "fixture service-block-breakpoints.cancel-then-late",
+          "SIZE at exactly 65536 / 65537 UTF-8 bytes",
+          "SIZE precedes SHAPE and name validation",
+          "unknown root key -> SHAPE at root",
+          "missing maxVisits -> SHAPE at /maxVisits",
+          "missing plans -> SHAPE at /plans",
+          "non-object root -> SHAPE at root",
+          "plans not an array -> TYPE at /plans",
+          "plans length != 2 -> RANGE at /plans",
+          "plan not an object -> TYPE at /plans/0",
+          "unknown plan key -> SHAPE at /plans/0",
+          "progressive plan with blockSize -> SHAPE at /plans/0",
+          "blocks plan with bands -> SHAPE at /plans/0",
+          "missing bands -> SHAPE at /plans/0/bands",
+          "missing blockSize -> SHAPE at /plans/0/blockSize",
+          "missing blockMinor -> SHAPE at /plans/0/blockMinor",
+          "bands not an array -> TYPE at /plans/0/bands",
+          "bands length 0 or 6 -> RANGE at /plans/0/bands",
+          "band not an object -> TYPE at /plans/0/bands/0",
+          "unknown band key -> SHAPE at /plans/0/bands/0",
+          "missing band upTo -> SHAPE at /plans/0/bands/0/upTo",
+          "missing band rateMinor -> SHAPE at /plans/0/bands/0/rateMinor",
+          "string numbers, fractions and -0 -> TYPE",
+          "integer bounds -> RANGE at the fixed path",
+          "boundary values are accepted",
+          "unknown plan type -> ENUM at /plans/0/type",
+          "name rules: trim, NFC, first character, charset, length",
+          "duplicate plan names -> DUPLICATE at /plans/1/name",
+          "blank name -> RANGE at /plans/0/name",
+          "non-last null upTo -> BAND_ORDER at that band",
+          "decreasing finite bounds -> BAND_ORDER at the later band",
+          "BAND_ORDER is checked on the second plan too",
+          "DUPLICATE is reported before BAND_ORDER",
+          "blocks round up per block; included visits are free",
+          "progressive bands are marginal on extra visits only",
+          "blocks at x=0 buy zero blocks but keep the base fee",
+          "maximum case: 240 visits, 5 bands, full rates stay in safe integers",
+          "solve does not mutate its input",
+          "validate returns the data on success and the error on failure",
+          "flow: reset returns to empty",
+          "flow: fail then edit returns to dirty and keeps the new draft",
+          "flow: stale error reply cannot overwrite a newer ready state",
+          "flow: run while busy is ignored; cancel while idle is a no-op",
+          "flow: sample load stays dirty until run"
+        ]
+      }
+    ],
+    "excluded": [],
+    "command": "node --permission --allow-fs-read=<src> [--allow-fs-read=<pinned-spec>] --test --test-isolation=none --test-reporter=tap <file>",
+    "preview": [
+      "node",
+      "scripts/build.mjs",
+      "--mode",
+      "preview"
+    ],
+    "attempts": 2,
+    "generated": {
+      "index.html": "05a598357613f8d147844af6d433e264019ac1073af2b98769d75041ad1655c8",
+      "robots.txt": "331ea9090db0c9f6f597bd9840fd5b171830f6e0b3ba1cb24dfa91f0c95aedc1",
+      "en/index.html": "ed232e2fbdc27b4ea4f825ba3489460a972791b9ba7102e81d5bd1b53a2cf2ac",
+      "js/app.js": "e5b6ea6a8230f0e589ad565b2bfffc95d84b5b9bf2445e89aefcf0797eaf3137",
+      "styles/app.css": "e28c9323b4abc69f092f2838007c4166d478ab4a4092e9c94fba7c23a317e0f3",
+      "js/core/flow.mjs": "8541a8fdc63be5e91884f23e544ad6bac904c07e68c55654d5004c3655d8468c",
+      "js/core/i18n.mjs": "995895ea14e2266cf655592ba02a56aa52414c16307b67bbd865b4ecef526582",
+      "js/core/solve.mjs": "600c19fed84fdef1563e817eadf0456851ec1d8718ef277906fde9617ab2a0b1"
+    },
+    "checkedInFolder": "dist",
+    "differences": [],
+    "browser": "NOT_RUN_USER_FOCUS_INCIDENT",
+    "authorEvidenceLine": 59
+  }
+]

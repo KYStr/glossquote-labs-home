@@ -1,0 +1,149 @@
+[
+  {
+    "case": "endian-and-sign",
+    "input": {
+      "hex": "FF 80 00 01",
+      "layout": "a\t0\tu16be\nb\t0\tu16le\nc\t1\ti8"
+    },
+    "field": "fields.0.value",
+    "expected": "65408",
+    "actual": "65408",
+    "expression": "str(int.from_bytes(bytes.fromhex('ff80'),'big'))",
+    "pages": {
+      "public/en/index.html": {
+        "lang": "en",
+        "robots": "noindex, nofollow",
+        "links": [
+          "../../en/",
+          "../index.html"
+        ],
+        "fields": [
+          "hex-input",
+          "file-input",
+          "layout-input"
+        ],
+        "labels": [
+          "hex-input",
+          "file-input",
+          "layout-input"
+        ],
+        "live": [
+          "file-error",
+          "status",
+          "error-box",
+          "page-info"
+        ],
+        "external": [],
+        "duplicate": [],
+        "unresolved": []
+      },
+      "public/index.html": {
+        "lang": "zh-Hant",
+        "robots": "noindex, nofollow",
+        "links": [
+          "../../",
+          "en/index.html"
+        ],
+        "fields": [
+          "hex-input",
+          "file-input",
+          "layout-input"
+        ],
+        "labels": [
+          "hex-input",
+          "file-input",
+          "layout-input"
+        ],
+        "live": [
+          "file-error",
+          "status",
+          "error-box",
+          "page-info"
+        ],
+        "external": [],
+        "duplicate": [],
+        "unresolved": []
+      }
+    },
+    "staticMatches": [],
+    "testsPassed": 37,
+    "filesVerified": 24,
+    "testRuns": [
+      {
+        "file": "test/controller.test.mjs",
+        "passed": 7,
+        "tapSHA256": "7be74eb884702a97b23168165a13f01902b20336f18e654bdd4dd888a0c8bd32",
+        "subtests": [
+          "fixture state-dirty-error",
+          "fixture state-cancel-late",
+          "fixture state-replace-late",
+          "edit during busy terminates the worker and discards its late reply",
+          "worker creation failure becomes WORKER_ERROR",
+          "loadExample fills the endian-and-sign case and goes dirty",
+          "clearing both fields back to the default returns to empty"
+        ]
+      },
+      {
+        "file": "test/core.test.mjs",
+        "passed": 30,
+        "tapSHA256": "b9a7d1f587f6ea5bf83708754ede04c3d1ffda3d7a469df1504fd1133e20ef04",
+        "subtests": [
+          "fixture endian-and-sign: 共用前兩 bytes，比較不同 endian",
+          "fixture u64-precision: 精確超過 Number safe integer",
+          "fixture last-byte: 剛好取至末端且保留欄順",
+          "fixture i32-minimum: i32le 最小負值",
+          "fixture split-nibble: 不跨 token 拼成一 byte",
+          "fixture offset-oob: 欄橫跨末端則拒絕",
+          "fixture bad-type: 拒省略 16-bit endian",
+          "hex capacity: 16,385 units is INPUT_LIMIT",
+          "hex capacity: exactly 16,384 units passes capacity, then BYTE_LIMIT",
+          "byte limit: exactly 4,096 bytes is accepted",
+          "byte limit: 4,097 bytes is BYTE_LIMIT",
+          "layout capacity: 4,097 units is INPUT_LIMIT",
+          "layout rows: exactly 64 rows are accepted",
+          "layout rows: 65 rows is ROW_LIMIT",
+          "lone surrogate in hex is UNICODE",
+          "lone surrogate in layout is UNICODE",
+          "empty hex is EMPTY, including separators only",
+          "empty layout is EMPTY",
+          "hex format: 0x prefix, odd nibble, CR separator are HEX_FORMAT",
+          "layout format: leading-zero offset, 5-digit offset, negative offset",
+          "layout format: bad label and wrong field count",
+          "duplicate label is DUP_LABEL on the later row",
+          "unknown types are TYPE",
+          "bounds: offset exactly at the end is BOUNDS, last byte is fine",
+          "signed extremes: i16be min, u32le max, i64le min",
+          "fields keep layout order and may overlap",
+          "schema: null, array, missing field, extra field, wrong type, accessor",
+          "serializeReport: canonical key order, trailing LF",
+          "serializeReport: nested keys sorted by UTF-16 code units",
+          "serializeReport: over the 2 MB cap is OUTPUT_LIMIT"
+        ]
+      }
+    ],
+    "excluded": [
+      "test/worker.test.mjs"
+    ],
+    "command": "node --permission --allow-fs-read=<src> [--allow-fs-read=<pinned-spec>] --test --test-isolation=none --test-reporter=tap <file>",
+    "preview": [
+      "node",
+      "scripts/build.mjs",
+      "--mode",
+      "preview"
+    ],
+    "attempts": 2,
+    "generated": {
+      "index.html": "cd7ce6364b4306c79758f9e62ba163ec5537eb18689fde070082b88a4c8545aa",
+      "en/index.html": "bf29782499c29728a8714d956eebf5da84507c1a2496d947a212af0116509a7a",
+      "js/app.js": "a5faf04296c7bd3630b7a2bdb91629e876273a798f22d8ccd19c3f0baade8ab8",
+      "js/controller.mjs": "6faf3d6f5984d5a1828dc1c25bf97c665ea386b8c4ccf7aac1fb89a68ac8c96c",
+      "js/worker-source.js": "ee1358bc2c28bc2baa0cfb9accdd6497fe5ede5185b9419011c38c81e2fad559",
+      "styles/app.css": "6be4db23269ee8a07ac5bf34c86542c744d53f09365dcca48203d14b9b0deeab",
+      "js/core/inspector.mjs": "67a7a2bb9cb7751e22bba3a521c90e43434fa2e06d7367c17c503e7fae0ecb97"
+    },
+    "checkedInFolder": "dist-preview",
+    "differences": [],
+    "browser": "NOT_RUN_USER_FOCUS_INCIDENT",
+    "authorEvidenceLine": 51
+  }
+]

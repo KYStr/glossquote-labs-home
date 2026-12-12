@@ -1,0 +1,172 @@
+[
+  {
+    "case": "gap-and-overlap",
+    "input": {
+      "start": "0",
+      "end": "10",
+      "intervals": "0\t4\n3\t6\n8\t10"
+    },
+    "field": "spans.1.depth",
+    "expected": 2,
+    "actual": 2,
+    "expression": "sum(a<=3<b for a,b in [(0,4),(3,6),(8,10)])",
+    "pages": {
+      "public/en/index.html": {
+        "lang": "en",
+        "robots": "noindex,nofollow",
+        "links": [
+          "../index.html",
+          "../../en/"
+        ],
+        "fields": [
+          "domain-start",
+          "domain-end",
+          "intervals"
+        ],
+        "labels": [
+          "domain-start",
+          "domain-end",
+          "intervals"
+        ],
+        "live": [
+          "status-text",
+          "error-box"
+        ],
+        "external": [],
+        "duplicate": [],
+        "unresolved": []
+      },
+      "public/index.html": {
+        "lang": "zh-Hant",
+        "robots": "noindex,nofollow",
+        "links": [
+          "./en/index.html",
+          "../../"
+        ],
+        "fields": [
+          "domain-start",
+          "domain-end",
+          "intervals"
+        ],
+        "labels": [
+          "domain-start",
+          "domain-end",
+          "intervals"
+        ],
+        "live": [
+          "status-text",
+          "error-box"
+        ],
+        "external": [],
+        "duplicate": [],
+        "unresolved": []
+      }
+    },
+    "staticMatches": [],
+    "testsPassed": 41,
+    "filesVerified": 27,
+    "testRuns": [
+      {
+        "file": "test/controller.test.mjs",
+        "passed": 11,
+        "tapSHA256": "76b81692f74a065b3fe7408d828e4bf341ba78bbe4ffc525ae2965331d2bc4ba",
+        "subtests": [
+          "initial state is empty with the default draft",
+          "run success moves empty to success with the result and a report",
+          "run while busy is ignored",
+          "state-dirty-error: success, edit to invalid, rerun shows the error",
+          "state-cancel-late: cancel keeps the draft, a late result cannot resurrect, reset restores defaults",
+          "state-replace-late: newer error stands when the older success arrives late",
+          "edit while busy terminates the old work and a late result is dropped",
+          "cancel from a non-busy state is a no-op",
+          "a rejecting runner surfaces WORKER_ERROR and keeps the draft",
+          "loadExample fills the draft and marks it dirty",
+          "DEFAULT_DRAFT matches the SPEC reset values"
+        ]
+      },
+      {
+        "file": "test/core.test.mjs",
+        "passed": 21,
+        "tapSHA256": "d39d19bab019d41b2fc2f367c52eba552766559d9d26b6e28ee98e3c563959e0",
+        "subtests": [
+          "gap-and-overlap: one overlap and one gap",
+          "negative-touch: negative decimals across zero, touching is not overlap",
+          "duplicate-interval: same interval twice keeps depth 2, -0.0 normalises",
+          "triple-depth: overlap length is not multiplied by depth",
+          "no-intervals: empty list shows the whole domain as a gap",
+          "outside: interval beyond the domain is refused, never clipped",
+          "zero-length: zero-length interval refused",
+          "parseDecimal accepts the pinned grammar and range",
+          "parseDecimal rejects non-grammar and out-of-range values",
+          "formatDecimal strips zeros and never shows negative zero",
+          "SCHEMA for wrong shape, unknown/missing fields, wrong types, accessors",
+          "EMPTY for missing domain content; ENDPOINT then DOMAIN_ORDER",
+          "capacity, surrogate, row-count checks run before per-row checks",
+          "per-row errors report the physical 1-based row",
+          "one trailing LF is dropped; a bare LF means zero intervals",
+          "hasUnpairedSurrogate distinguishes paired from lone surrogates",
+          "adjacent spans with identical lines merge",
+          "covered + uncovered equals domain length; overlapped never exceeds covered",
+          "negative domain and sub-thousandth precision stay exact",
+          "serializeReport produces canonical sorted-key compact JSON with one LF",
+          "buildReport enforces the 2,097,152-byte cap"
+        ]
+      },
+      {
+        "file": "test/html.test.mjs",
+        "passed": 5,
+        "tapSHA256": "6d344ae81ede90803ea986e1ff6b7e16fb6c59895c0fc73594a6b11d1ddc5b6d",
+        "subtests": [
+          "zh page carries the exact SPEC metadata and controls",
+          "en page carries the exact SPEC metadata and controls",
+          "pages use relative canonical/hreflang only — no fabricated production domain",
+          "app.js carries the worker placeholder and no dangerous sinks",
+          "package.json declares the file contract"
+        ]
+      },
+      {
+        "file": "test/worker.test.mjs",
+        "passed": 4,
+        "tapSHA256": "39cba3018058022414574738e78a0e0936165439b265850ec1a823887d4030f4",
+        "subtests": [
+          "worker returns the core result for a valid snapshot",
+          "worker returns the core error for an invalid snapshot",
+          "worker maps malformed messages to WORKER_ERROR",
+          "worker maps a schema-shaped input failure to its core error, not a crash"
+        ]
+      }
+    ],
+    "excluded": [
+      "test/build.test.mjs"
+    ],
+    "command": "node --permission --allow-fs-read=<src> [--allow-fs-read=<pinned-spec>] --test --test-isolation=none --test-reporter=tap <file>",
+    "preview": [
+      "node",
+      "scripts/build.mjs",
+      "--mode",
+      "preview"
+    ],
+    "attempts": 2,
+    "generated": {
+      "build-info.json": "44a8592c9afe128c7aabb3d55cf34857d9f991cd7c12cccca0cb3cbf57e54c5c",
+      "index.html": "b3da7cfab837446f4179b3e809a8907b30a2643de7b946ec24113ba524aab9a6",
+      "en/index.html": "5b5393586184c9483490849c116b715f09b14465d977427c34190bd6d4ae0c27",
+      "js/app.js": "5c9746d0379ba87dde74f9a881f543e7b635dbc8dcb63f6dbd6e7b62185cf84a",
+      "js/worker-source.mjs": "8098abaffb8f072f8b8f5f81e27f282b6d4469b8a0194fabd561da70b4b61822",
+      "styles/app.css": "e7d7fd5c1591e3bdbabbb3c071f0db52c962b6ef85f1bfc56b307c6ea9944b4f",
+      "js/core/controller.mjs": "afa8d4f61d14cb9646c7f0db8d64aafaa5e0bda17c866697ba379f0a6f846571",
+      "js/core/range.mjs": "c505e880cb62b89aa71259b37774d14a29b16f1800e8a8db3a564dde8379a169"
+    },
+    "checkedInFolder": "dist-preview",
+    "differences": [
+      {
+        "file": "dist-preview/build-info.json",
+        "committedSHA256": "db929ebda9a198dd90cf9f8e8d9bd2a77a13d698f503a94cedabeb08afddbf38",
+        "rebuiltSHA256": "44a8592c9afe128c7aabb3d55cf34857d9f991cd7c12cccca0cb3cbf57e54c5c",
+        "pathSeparatorOnly": true
+      }
+    ],
+    "browser": "NOT_RUN_USER_FOCUS_INCIDENT",
+    "authorEvidenceLine": 76
+  }
+]

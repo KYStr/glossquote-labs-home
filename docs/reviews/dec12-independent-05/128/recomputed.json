@@ -1,0 +1,150 @@
+[
+  {
+    "case": "loan-kit-turnover.turnover-overlap",
+    "input": {
+      "kits": [
+        {
+          "name": "K",
+          "count": 4,
+          "turnMin": 10
+        }
+      ],
+      "loans": [
+        {
+          "name": "A",
+          "kit": "K",
+          "start": 10,
+          "end": 30,
+          "qty": 2
+        },
+        {
+          "name": "B",
+          "kit": "K",
+          "start": 30,
+          "end": 50,
+          "qty": 3
+        }
+      ]
+    },
+    "field": "kits.0.minExtra",
+    "expected": 1,
+    "actual": 1,
+    "expression": "2+3-4",
+    "pages": {
+      "public/en/index.html": {
+        "lang": "en",
+        "robots": "noindex, nofollow",
+        "links": [
+          "https://glossquote.com/en/index.html",
+          "../index.html"
+        ],
+        "fields": [],
+        "labels": [],
+        "live": [
+          "status"
+        ],
+        "external": [],
+        "duplicate": [],
+        "unresolved": []
+      },
+      "public/index.html": {
+        "lang": "zh-Hant",
+        "robots": "noindex, nofollow",
+        "links": [
+          "https://glossquote.com/index.html",
+          "./en/index.html"
+        ],
+        "fields": [],
+        "labels": [],
+        "live": [
+          "status"
+        ],
+        "external": [],
+        "duplicate": [],
+        "unresolved": []
+      }
+    },
+    "staticMatches": [],
+    "testsPassed": 47,
+    "filesVerified": 24,
+    "testRuns": [
+      {
+        "file": "test/core.test.mjs",
+        "passed": 47,
+        "tapSHA256": "8cd0905edc891d876a14873e8d1821a6ce693ef08bb9d123b576f9962cd3bb36",
+        "subtests": [
+          "fixture loan-kit-turnover.turnover-overlap",
+          "fixture loan-kit-turnover.touching",
+          "fixture loan-kit-turnover.after-midnight",
+          "fixture loan-kit-turnover.split-shortage",
+          "fixture loan-kit-turnover.unknown-kit",
+          "fixture loan-kit-turnover.zero-length",
+          "fixture loan-kit-turnover.dirty-after-edit",
+          "fixture loan-kit-turnover.cancel-then-late",
+          "unknown root key -> SHAPE at root",
+          "missing loans -> SHAPE at /loans",
+          "root not an object -> TYPE at root",
+          "unknown kit row key -> SHAPE at the row",
+          "missing turnMin -> SHAPE at /kits/0/turnMin",
+          "unknown loan row key -> SHAPE at the row",
+          "missing qty -> SHAPE at /loans/0/qty",
+          "oversized JSON -> SIZE at root",
+          "1,000-character name -> RANGE, proving SIZE precedes name rules",
+          "kits not an array -> TYPE /kits",
+          "loans not an array -> TYPE /loans",
+          "zero kits -> RANGE /kits",
+          "13 kits -> RANGE /kits",
+          "61 loans -> RANGE /loans",
+          "kit row not an object -> TYPE /kits/0",
+          "count as string -> TYPE",
+          "count 1.5 -> TYPE; count -0 -> TYPE",
+          "count 1001 -> RANGE; turnMin 121 -> RANGE; turnMin -1 -> RANGE",
+          "start 1440 -> RANGE; end 0 -> RANGE; end 1441 -> RANGE; qty 0 -> RANGE",
+          "empty name -> RANGE; 25-code-point name -> RANGE",
+          "name starting with '-' -> RANGE; markup in name -> RANGE",
+          "NFC duplicate kit names -> DUPLICATE at the second name",
+          "duplicate loan names -> DUPLICATE at the second name",
+          "kit name is case-sensitive: K and k are different kits",
+          "surrounding U+0020 trims before matching a kit reference",
+          "REF is checked for all loans before any ORDER check",
+          "end == start -> ORDER at /loans/0/end; end < start -> ORDER",
+          "turnaround keeps the kit occupied past the return",
+          "segment loan names follow loan input order, not start order",
+          "loans on different kits never interact",
+          "loan ending exactly at 1440 with no turnaround",
+          "maximum size input solves: 12 kits, 60 loans on one kit",
+          "validate() returns the normalized draft for a valid input",
+          "formatMinute: 24:00 and next-day marks",
+          "flow: reset returns to empty; run with no draft is ignored",
+          "flow: run while busy is ignored; cancel while idle is a no-op",
+          "flow: a stale error reply cannot overwrite a newer ready state",
+          "flow: fail then edit returns to dirty with the error cleared",
+          "flow: settle of a core error enters the error phase"
+        ]
+      }
+    ],
+    "excluded": [],
+    "command": "node --permission --allow-fs-read=<src> [--allow-fs-read=<pinned-spec>] --test --test-isolation=none --test-reporter=tap <file>",
+    "preview": [
+      "node",
+      "scripts/build.mjs",
+      "--mode",
+      "preview"
+    ],
+    "attempts": 2,
+    "generated": {
+      "index.html": "0cc9a49d87b6373a8cb6adc652702b125980e1d690393ba39f98e4182be2eff3",
+      "robots.txt": "331ea9090db0c9f6f597bd9840fd5b171830f6e0b3ba1cb24dfa91f0c95aedc1",
+      "en/index.html": "f7cdcf0ac69746a5283580bc0d6f08d06003e00b361e36b7f5bcc44756c312d4",
+      "js/app.js": "9bf491ca1dbb590ea241de872d030829e6ae4955f7cf4409cb00eef1fd8bc53a",
+      "styles/app.css": "b8191dfa949765a31c07a8509e2018b62602caec3451eaf435e304c78f45cdb0",
+      "js/core/flow.mjs": "d79927bffe1ca45841e32ffa9b01c0de30d8208c8afb3aaf59c7b0cc0aa04eeb",
+      "js/core/i18n.mjs": "44bb30b76e0a6917ced53fd7c0007c57ba084d4ce75a6f67da8b502c24dc4312",
+      "js/core/solve.mjs": "27ff16a4b1e23172e6179122e094bbc1be501b70d64b1932a1943fa9e05742fb"
+    },
+    "checkedInFolder": "dist",
+    "differences": [],
+    "browser": "NOT_RUN_USER_FOCUS_INCIDENT",
+    "authorEvidenceLine": 43
+  }
+]
