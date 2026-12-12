@@ -63,7 +63,7 @@
    - 否則收縮壓 ≥ 120 → `elevated`（到此舒張壓必 < 80，否則已落入 stage1）；
    - 否則 → `normal`。
    收縮壓與舒張壓落在不同級時取較高者（此判定順序即實現該規則）。
-4. 結果 `{systolic, diastolic, category, categoryZh, categoryEn, adviceZh, adviceEn}`；`category` 為 `normal`／`elevated`／`stage1`／`stage2`／`crisis` 之一；中英名稱與提醒文字一字不差取自 §5 釘版表。輸出數值均為驗過的小安全整數。機器值不隨 locale 改。
+4. 結果 `{systolic, diastolic, category, categoryZh, categoryEn, adviceZh, adviceEn, disclaimerZh, disclaimerEn}`；`category` 為 `normal`／`elevated`／`stage1`／`stage2`／`crisis` 之一；中英名稱與提醒文字一字不差取自 §5 釘版表。輸出數值均為驗過的小安全整數。機器值不隨 locale 改。
 
 固定下載 `blood-pressure-report.json`。內容為 result 的 compact JSON、object own keys 按 UTF-16 code units 升序遞迴排列，array 順序不改，末尾一個 LF、UTF-8 無 BOM。字串用 JSON 字面轉義，不呼叫輸入的 toJSON。報告上限 2,097,152 bytes，超過 OUTPUT_LIMIT 並停用所有產物。其他副本只依上列精確規則。
 
@@ -123,7 +123,9 @@
 
 ## tests
 
-驗收輸入見 [fixtures.json](fixtures.json)。17 個字面核心案例與 3 個 controller 案例。對每個 expected 深度比對，下載用獨立序列化驗 bytes 和 SHA-256。不得用產品程式產生 expected。
+所有成功 result 必含 disclaimerZh、disclaimerEn，逐字取自釘版雙語聲明。下載後解碼並逐欄核對完整 result，含聲明與各級適用的提醒。
+
+驗收輸入見 [fixtures.json](fixtures.json)。18 個字面核心案例與 3 個 controller 案例。對每個 expected 深度比對，下載用獨立序列化驗 bytes 和 SHA-256。不得用產品程式產生 expected。
 
 | 案例 ID | 驗證行為 |
 | --- | --- |
@@ -141,12 +143,15 @@
 | `crisis-systolic` | 危象：收縮壓 >180 |
 | `crisis-diastolic` | 危象：舒張壓 >120 |
 | `crisis-boundary-not` | 危象邊界：180/120 不屬危象（嚴格大於），為第二期 |
-| `decimal-systolic` | 不接受小數收縮壓 |
+| `decimal-systolic` | 120.5 長五單元，先報 INPUT_LIMIT |
 | `diastolic-above-systolic` | 舒張壓高於收縮壓不合理，跨欄錯誤 |
 | `systolic-out-of-range` | 收縮壓超出 40–300 範圍 |
+| `short-decimal` | 12.5 未超限，拒絕小數 INTEGER_FORMAT |
 | `state-dirty-error` | 先產出真結果，再改為無效輸入，舊結果及所有下載立即失效。 |
 | `state-cancel-late` | 延遲成功後取消，舊回傳不能復活，重設回預設值。 |
 | `state-replace-late` | 新工作失敗後收到上一份工作的成功，保留目前錯誤。 |
+
+lateResult、olderLateResult 為假 Worker 的注入值，非額外輸入欄。依固定 draft 135/75（stage1）及 olderDraft 118/76（normal）分別用 §5 表逐字組成成功回覆，含兩語提醒與聲明，不呼叫產品產生預期。
 
 狀態測例使用可控制完成時間的假 Worker。state-dirty-error 先 run initial，再 edit 成 edit 並重新執行。state-cancel-late 先 run draft、在回傳前取消、注入舊世代 lateResult，最後重設。state-replace-late 先掛起 olderDraft，再以 newerDraft 啟動新工作，先令新工作出錯，再注入舊世代 olderLateResult。每個 expected checkpoint 分別檢查畫面與下載。
 
@@ -171,7 +176,7 @@
 
 ## handoff
 
-本份交付文件。固定保存 [SPEC.md](SPEC.md)、[BRIEF.md](BRIEF.md)、[fixtures.json](fixtures.json) 及 [AUTHOR-CHECK.md](AUTHOR-CHECK.md)，registry document 指向實際 GitHub commit。主頁基線 [固定 README](https://github.com/KYStr/glossquote-labs-home/blob/c8ca5fd3bdfd3322891e58e42d710cc2ca4fe33a/README.md)。開工與送審前重讀遠端規則、registry、基線和既有 owner，檢查新增範圍。
+本份交付文件。固定保存 [SPEC.md](SPEC.md)、[BRIEF.md](BRIEF.md)、[fixtures.json](fixtures.json) 及 [AUTHOR-CHECK.md](AUTHOR-CHECK.md)，registry document 指向實際 GitHub commit。主頁基線 [固定 README](https://github.com/KYStr/glossquote-labs-home/blob/26525d5f6380915ea95dde879dec769442db0d95/README.md)。原工作分支基點 c8ca5fd。開工與送審前重讀遠端規則、registry、基線和既有 owner，檢查新增範圍。
 
 非作者 reviewer 核對同一固定文件候選的八節及字面案例，保存 evidence。八節皆實核才可 mark-spec-ready。產品檢查獨立。缺陷交原作者修訂，重審新 head。
 
