@@ -435,6 +435,19 @@ Reset restores the factory default input
 `{ "weight": "60", "durationMinutes": "30", "activities": ["walking-moderate"] }`,
 clears the result and any error, and returns focus to the weight field.
 
+### Reproducible offline preview
+Use Node.js 24 with npm and no installed dependencies. From a clean checkout of the production candidate in KYStr/glossquote-labs-home, run the following with synthetic inputs and networking disabled.
+
+```sh
+cd tools/calories-burned-calculator
+npm test
+npm run check
+npm run build:preview
+npm run check:generated:preview
+```
+
+The implementation must supply all four scripts. Require zero exit codes and no skipped required tests. Save the sorted output paths and SHA-256 of each preview file, rebuild from clean output and repeat the generated check. Both manifests must match byte for byte. Record the runtime, commands and candidate SHA. Browser checks and verification of the source table remain separate.
+
 ## 5. Test plan
 
 All suites run with the repository's Node test setup; every test names the
@@ -520,6 +533,8 @@ passing by default.
   editorial choice.
 
 ## 8. Handoff and evidence
+
+Retain the original specification ID, author and claim. Bind the corrected document and all supporting files to a fixed commit on an open PR and obtain fresh non-author review. Recheck every table entry against its cited source and record the edition and evidence for each row. Do not count an unverified entry as confirmed. Production requires a separate registered task, authorized claim and matching operation, owner and claim readback before work begins.
 
 The implementation handoff MUST include:
 
