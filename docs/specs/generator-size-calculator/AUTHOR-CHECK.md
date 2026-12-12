@@ -47,3 +47,7 @@
 （每組依序為 totalRunningW／maxSurgeExtraW／peakW／largestSurgeRow／requiredRunningW／requiredKva／peakKva／recommendedKva／recommendedSizeKva／oversize。）
 
 另以同一腳本邏輯逐項比對 `fixtures.json` 內 9 筆數值核心案例的完整 expected（含 rows 回顯）：0 項不一致；17 筆案例皆可解析，core 14、controller 3。
+
+
+## 主統籌修訂（原自查僅限舊版）
+Distinguish largest incremental surge from highest starting load。新增 different-maxima，共 18 案，待獨審，未驗產品。
