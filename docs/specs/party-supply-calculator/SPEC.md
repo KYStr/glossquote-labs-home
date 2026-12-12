@@ -50,7 +50,7 @@
 
 核心 `run(input)` 為同步純資料轉換。參數含下列確切欄位的普通物件，只讀 own data。未知、缺欄、錯型別、accessor 皆 SCHEMA，field,row=null。JSON fixture 即介面。textarea 以 DOM 的 LF 值為準。明示檔案欄才處理原始 bytes。
 
-- 欄位順序為 guests、durationHours、mealType。guests 為 ASCII 十進整數字串，0 或非零開頭，無空白／符號／小數／指數，raw 最多 8 單元，範圍 1–500（含）。durationHours 為 ASCII 十進小數字串：至少一位整數位、最多一位小數位，小數位只可為 0 或 5，無空白／符號／指數，raw 最多 8 單元，範圍 0.5–12（含）且必須是 0.5 的倍數。mealType 為確切字串 `snacks`、`light`、`full` 三者之一。
+- 欄位順序為 guests、durationHours、mealType。guests 為 ASCII 十進整數字串，0 或非零開頭，無空白／符號／小數／指數，raw 最多 8 單元，範圍 1–500（含）。durationHours 為 ASCII 十進小數字串：至少一位整數位、最多一位小數位，文法接受小數位 0 至 9，非 0 或 5 再回 STEP，無空白／符號／指數，raw 最多 8 單元，範圍 0.5–12（含）且必須是 0.5 的倍數。mealType 為確切字串 `snacks`、`light`、`full` 三者之一。
 - 預設 guests 20、durationHours 3、mealType full。
 
 先容量、再 surrogate、再該欄文法，跨欄順序依下文。未另外指明時容量 INPUT_LIMIT、缺內容 EMPTY、超列 ROW_LIMIT、不成對 surrogate UNICODE。整份失敗回 `{ok:false,error:{code,field,row}}`，field 為欄位名或 null，row 為明示 1-based 來源列／操作序號或 null。成功僅為 `{ok:true,result}`。資源或 Worker 失敗用固定 INTERNAL/WORKER_ERROR，不回傳堆疊。
@@ -91,7 +91,7 @@
 
 ## tests
 
-驗收輸入見 [fixtures.json](fixtures.json)。10 個字面核心案例、3 個字面錯誤案例與 2 個 controller 案例。對每個 expected 深度比對，下載用獨立序列化驗 bytes 和 SHA-256。不得用產品程式產生 expected。
+驗收輸入見 [fixtures.json](fixtures.json)。10 個字面核心案例、3 個字面錯誤案例與 3 個 controller 案例。對每個 expected 深度比對，下載用獨立序列化驗 bytes 和 SHA-256。不得用產品程式產生 expected。
 
 | 案例 ID | 驗證行為 |
 | --- | --- |
@@ -108,10 +108,11 @@
 | `guests-zero` | 人數 0 為 RANGE 錯誤 |
 | `duration-step` | 時長 2.3 小時為 STEP 錯誤（非 0.5 倍數） |
 | `meal-enum` | 餐型不在三者之內為 ENUM 錯誤 |
+| `state-replace-late` | 新工作 RANGE 後舊成功不能復活 |
 | `state-dirty-error` | 先產出真結果，再改為無效輸入，舊結果及所有下載立即失效。 |
 | `state-cancel-late` | 延遲成功後取消，舊回傳不能復活，重設回預設值。 |
 
-狀態測例使用可控制完成時間的假 Worker。state-dirty-error 先 run initial，再 edit 成 edit 並重新執行。state-cancel-late 先 run draft、在回傳前取消、注入舊世代 lateResult，最後重設。
+狀態測例使用可控制完成時間的假 Worker。state-dirty-error 先 run initial，再 edit 成 edit 並重新執行。state-cancel-late 先 run draft、在回傳前取消、注入舊世代 lateResult，最後重設。state-replace-late 掛起 olderDraft，執行 newerDraft，待錯誤後注入 olderLateResult，保留錯誤且不可下載。
 
 另測合法上限、剛好超限、錯型別、額外欄、單獨 surrogate、惡意字串、快速改值及晚到訊息。驗證 guests=1、500、501；durationHours=0.5、12、12.5、0.25；mealType 三種與未知值；h2=4、5、8、9 的係數切換；h2=6、7 的杯子切換。所有總量皆為向上取整，移除備量後盤子數不會變多。
 
@@ -128,13 +129,13 @@
 - 繁中 lang=zh-Hant，H1「派對採購試算」，title「派對採購試算｜Gloss Tools」，description「輸入賓客人數、派對時長與餐型，算出食物、飲料、杯子、盤子與冰塊各要買多少。」。英文 lang=en，H1 “Party Supply Calculator”，title “Party Supply Calculator | Gloss Tools”，description “Enter guest count, party duration and meal type to work out how much food, drink, cups, plates and ice to buy.”。兩頁靜態呈現操作、限制、FAQ。全部狀態及錯誤使用對等本地化訊息。
 - FAQ。這些數字是保證嗎？不是，是餐飲業常用估算規則的規劃量，實際依菜單與賓客調整。 / Are these quantities guaranteed? No. They are planning estimates from common catering rules of thumb; adjust for your menu and guests.
 - FAQ。飲料為什麼是首小時 2 份、之後每小時 1 份？這是餐飲業常用的 2-1 規則：第一小時每人 2 份，之後每小時每人 1 份，每份以 350 毫升計。 / Why 2 drinks in the first hour and 1 per hour after? That is the caterers' 2-1 rule: 2 servings per person in the first hour, 1 per hour after, at 350 ml per serving.
-- FAQ。冰塊 0.5 公斤是怎麼來的？約為每人 1 磅冰的常用規則，時長超過 4 小時再乘 1.5。 / Where does 0.5 kg of ice per person come from? It is the common rule of about 1 lb of ice per person, times 1.5 for parties over 4 hours.
+- FAQ。冰塊 0.5 公斤是怎麼來的？約為每人 1 磅冰的常用規則，不超過 2 小時乘 1，超過 2 至 4 小時（含）乘 1.2，超過 4 小時乘 1.5。 / Where does 0.5 kg of ice per person come from? It is the common rule of about 1 lb of ice per person, with a factor of 1 up to 2 hours, 1.2 above 2 through 4 hours, and 1.5 above 4 hours.
 - 候選 /index.html、/en/index.html 帶 robots meta 與 X-Robots-Tag noindex,nofollow。無 production canonical、hreflang 或 sitemap。語言連結只帶路徑。
 - 正式以實際核對的 HTTPS origin 生成兩個 self-canonical、互惠 zh-Hant/en、zh-Hant x-default、robots.txt/sitemap、正確 MIME、安全標頭、404 及 root redirects。規劃 origin https://party-supply-calculator.glossquote.com 尚未配置。首頁回鏈為 https://glossquote.com/index.html 或 https://glossquote.com/en/index.html。比對實際上線 bytes、標頭、雙語連結後再由主代理整合目錄。
 
 ## handoff
 
-本份交付文件。固定保存 [SPEC.md](SPEC.md)、[BRIEF.md](BRIEF.md)、[fixtures.json](fixtures.json) 及 [AUTHOR-CHECK.md](AUTHOR-CHECK.md)，registry document 指向實際 GitHub commit。主頁基線以開工時遠端 `codex/initial-publication` 的最新 commit 為準。開工與送審前重讀遠端規則、registry、基線和既有 owner，檢查新增範圍。
+本份交付文件。固定保存 [SPEC.md](SPEC.md)、[BRIEF.md](BRIEF.md)、[fixtures.json](fixtures.json) 及 [AUTHOR-CHECK.md](AUTHOR-CHECK.md)，registry document 指向實際 GitHub commit。主頁基線 [固定 README](https://github.com/KYStr/glossquote-labs-home/blob/26525d5f6380915ea95dde879dec769442db0d95/README.md)。修訂前候選 `f813c866551715f84ac30929511f3acd5b44e088`。開工與送審前重讀遠端規則、registry、基線和既有 owner，檢查新增範圍。
 
 非作者 reviewer 核對同一固定文件候選的八節及字面案例，保存 evidence。八節皆實核才可 mark-spec-ready。產品檢查獨立。缺陷交原作者修訂，重審新 head。
 
