@@ -24,3 +24,7 @@ fixtures.json 共 18 筆（15 核心＋3 controller）。所有成功案例的�
 
 - 產品交驗、Chrome/Edge 真實瀏覽器、正式 HTTPS/SEO、Network/Storage、原生對話及部署皆 NOT_RUN。
 - 本文件未經任何非作者審查；未固定候選或未獨評前不計 ready。
+
+
+## 主統籌修訂補註
+保留原作者自查範圍。新版 16 筆核心、3 筆狀態，新增 custom-source-equal-target。自訂目標與已知距離同為 15000 m，第五列等於 4050 秒。待獨立複驗。

@@ -42,7 +42,7 @@ MVP 必做：單筆已知成績（距離＋時間）輸入；Riegel 公式預測
 | empty | 初載／重設，無結果，提示輸入或載入範例。 |
 | dirty | 任一輸入、選項、來源或範例改變，立即撤銷舊結果和下載。顯示「輸入已變更，請重新執行 / Input changed. Run again.」。 |
 | busy | 明確執行時處理快照，顯示「處理中 / Working」及「取消 / Cancel」。無下載。編輯終止舊工作並回 dirty。 |
-| success | 報告對應目前快照。預測表含已知距離本身一列，其值與輸入完全相同。 |
+| success | 報告對應目前快照。只有目標距離等於已知距離時，該列時間才須與輸入一致。自訂來源不會自動追加目標列。 |
 | error | 保留草稿，沒有結果。顯示本地化錯誤、欄位及適用列號。只有提交失敗才移焦首錯欄。 |
 | cancelled | 保留草稿，終止並告知「已取消，可重新執行 / Cancelled. You can run again.」。舊結果仍無效。 |
 
@@ -66,7 +66,7 @@ MVP 必做：單筆已知成績（距離＋時間）輸入；Riegel 公式預測
 1. D1 = 已知距離公尺數（預設查表或自訂解析值），T1 = 已知時間總秒數（整數）。
 2. 對每個目標距離 Dt（依序 5000、10000、21097.5、42195，若有自訂目標再加其值）：以 IEEE-754 雙精度浮點計算 `ratio = Dt / D1`、`factor = Math.pow(ratio, 1.06)`、`rawSeconds = T1 * factor`，中間值不捨入。
 3. `predictedSeconds = floor(rawSeconds + 0.5)`（四捨五入至整秒，只捨入一次）。`paceSecPerKm = floor(rawSeconds / (Dt / 1000) * 10 + 0.5) / 10`，即由未捨入的 rawSeconds 除以公里數、四捨五入至 0.1 秒，只捨入一次；不得由 predictedSeconds 反推配速。
-4. 已知距離本身必為預測列之一：Dt = D1 時 factor 恰為 1，predictedSeconds 恰等於 T1。
+4. 僅對存在的目標列檢查：Dt = D1 時 factor 恰為 1，predictedSeconds 恰等於 T1。
 5. 結果 `{knownDistanceM, knownTimeSeconds, knownPaceSecPerKm, predictions}`。`knownPaceSecPerKm = floor(T1 / (D1 / 1000) * 10 + 0.5) / 10`。`predictions` 每列 `{key, distanceM, predictedSeconds, paceSecPerKm}`，key 依序為 `5k`、`10k`、`half`、`marathon`，自訂列 key 為 `custom` 且恆列最後。distanceM 為數字（half 為 21097.5，其餘標準距離與整數自訂值為整數）。
 
 顯示格式（app 層釘版，不影響核心數值）：predictedSeconds ≥ 3600 顯示 `H:MM:SS`（H 無前導零，MM／SS 兩位），否則 `M:SS`。配速顯示把 paceSecPerKm 再四捨五入至整秒後以 `M:SS` 呈現，繁中加後綴「／公里」，英文加後綴「/km」。機器值不隨 locale 改。
@@ -103,7 +103,7 @@ MVP 必做：單筆已知成績（距離＋時間）輸入；Riegel 公式預測
 
 ## tests
 
-驗收輸入見 [fixtures.json](fixtures.json)。15 個字面核心案例與 3 個 controller 案例。對每個 expected 深度比對，下載用獨立序列化驗 bytes 和 SHA-256。不得用產品程式產生 expected；fixtures 的數值由作者以高精度運算手算推導、再以 IEEE-754 雙精度腳本獨立重算，雙推導紀錄見 [AUTHOR-CHECK.md](AUTHOR-CHECK.md)。
+驗收輸入見 [fixtures.json](fixtures.json)。16 個字面核心案例與 3 個 controller 案例。對每個 expected 深度比對，下載用獨立序列化驗 bytes 和 SHA-256。不得用產品程式產生 expected；fixtures 的數值由作者以高精度運算手算推導、再以 IEEE-754 雙精度腳本獨立重算，雙推導紀錄見 [AUTHOR-CHECK.md](AUTHOR-CHECK.md)。
 
 | 案例 ID | 驗證行為 |
 | --- | --- |
@@ -111,6 +111,7 @@ MVP 必做：單筆已知成績（距離＋時間）輸入；Riegel 公式預測
 | `five-k-source` | 5K 20:00 向上預測，已知列恰等於輸入 |
 | `marathon-source` | 全馬 3:30:00 向下預測短距離 |
 | `half-with-custom-target` | 半馬成績加自訂目標 30000 m，自訂列恆最後 |
+| `custom-source-equal-target` | 自訂目標與已知距離同為 15000 m，第五列等於 4050 秒 |
 | `custom-source` | 自訂已知距離 15000 m 成績 |
 | `min-custom-boundary` | 自訂距離下限 400 m 端點合法 |
 | `inactive-custom-ignored` | 非自訂預設時 knownCustomM 內容被忽略 |
@@ -128,7 +129,7 @@ MVP 必做：單筆已知成績（距離＋時間）輸入；Riegel 公式預測
 
 狀態測例使用可控制完成時間的假 Worker。state-dirty-error 先 run initial，再 edit 成 edit 並重新執行。state-cancel-late 先 run draft、在回傳前取消、注入舊世代 lateResult，最後重設。state-replace-late 先掛起 olderDraft，再以 newerDraft 啟動新工作，先令新工作出錯，再注入舊世代 olderLateResult。每個 expected checkpoint 分別檢查畫面與下載。
 
-另測合法上限（自訂距離 42195、時間 359999 秒）、剛好超限（42195.01、總秒 360000、SS／MM = 60 的三段式）、錯型別、缺欄、單獨 surrogate、惡意字串、快速改值及晚到訊息。驗證：已知列 predictedSeconds 恆等於輸入秒數；Dt 遞增時 predictedSeconds 不遞減；自訂列只在 targetCustomM 非空時出現且恆為最後一列。
+另測合法上限（自訂距離 42195、時間 359999 秒）、剛好超限（42195.01、總秒 360000、SS／MM = 60 的三段式）、錯型別、缺欄、單獨 surrogate、惡意字串、快速改值及晚到訊息。驗證：若存在 Dt = D1 的列，該列 predictedSeconds 等於輸入秒數；Dt 遞增時 predictedSeconds 不遞減；自訂列只在 targetCustomM 非空時出現且恆為最後一列。
 
 候選 gate（均 NOT_RUN）
 
