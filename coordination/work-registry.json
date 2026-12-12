@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "contractVersion": "2026-10-29.1",
-  "revision": 1957,
+  "revision": 1959,
   "repository": "KYStr/glossquote-labs-home",
   "branch": "codex/initial-publication",
   "baseline": {
@@ -47975,7 +47975,7 @@
       "contributors": [
         "cloud-dot:3d64a845-35f8-4dbf-8f30-96e603f6cdc7:/home/hatch/workspace/glossquote-factory"
       ],
-      "status": "reviewing",
+      "status": "revision",
       "owner": {
         "actorId": "cloud-dot:3d64a845-35f8-4dbf-8f30-96e603f6cdc7:/home/hatch/workspace/glossquote-factory",
         "executor": "cloud-dot",
@@ -48002,7 +48002,25 @@
         "claimId": "muse-r4-battery-runtime-ca-claim-20261109T154030Z-31ba0",
         "submittedAt": "2026-11-09T15:41:04.699Z"
       },
-      "acceptance": null,
+      "acceptance": {
+        "verdict": "revision",
+        "reviewerId": "local-codex:01a0c75e-24c2-76e1-8c70-536ae1ad1fbf",
+        "candidate": {
+          "repository": "KYStr/glossquote-labs-home",
+          "commit": "13ccc1ccb1d24ca1ec70b1912ad25c65521aa2e9",
+          "path": "docs/specs/battery-runtime-calculator/SPEC.md"
+        },
+        "evidence": "BAT-01 原版缺安全整數限制。solve 1000000 W、100000 h、3 V、放電深度 0.00001% 導致所需 mAh 超過安全整數。BAT-02 需明示容量與電壓的同一額定口徑。請依 #318 修訂，保留 31 案並重驗新增 9 案。",
+        "evidenceRef": {
+          "repository": "KYStr/glossquote-labs-home",
+          "commit": "7a154c54dc326ce034c1618dfbc7323c1b9d0d96",
+          "path": "docs/reviews/integration-20261208/battery.json"
+        },
+        "rubricComplete": false,
+        "requiredChecksComplete": false,
+        "aspects": [],
+        "reviewedAt": "2026-12-12T06:57:30.663Z"
+      },
       "publication": null,
       "registeredAt": "2026-11-09T15:40:15.246Z",
       "lastObservation": {
@@ -51371,7 +51389,7 @@
       "contributors": [
         "local-codex:01a1c8a3-9150-7bd0-aac8-4b7495c2da91"
       ],
-      "status": "reviewing",
+      "status": "accepted",
       "owner": {
         "actorId": "local-codex:01a1c8a3-9150-7bd0-aac8-4b7495c2da91",
         "executor": "local-codex",
@@ -51398,7 +51416,41 @@
         "claimId": "fh-battery-claim-7c3dca5b-6821-4bad-b870-791e86eb8e64",
         "submittedAt": "2026-11-11T07:06:42.390Z"
       },
-      "acceptance": null,
+      "acceptance": {
+        "verdict": "accepted",
+        "reviewerId": "local-codex:01a0c75e-24c2-76e1-8c70-536ae1ad1fbf",
+        "candidate": {
+          "repository": "KYStr/glossquote-labs-home",
+          "commit": "75ecdbdff3c5b3b8e2d5c097df517c6a75466776",
+          "path": "docs/specs/battery-runtime-calculator/SPEC.md"
+        },
+        "evidence": "僅接受 #318 的 BAT-01/02 文件修訂。40/40 獨立比對，產品及正式站未測。",
+        "evidenceRef": {
+          "repository": "KYStr/glossquote-labs-home",
+          "commit": "7a154c54dc326ce034c1618dfbc7323c1b9d0d96",
+          "path": "docs/reviews/integration-20261208/battery.json"
+        },
+        "rubricComplete": true,
+        "requiredChecksComplete": true,
+        "aspects": [
+          {
+            "id": "spec-corrections",
+            "score": 97,
+            "evidence": "SPEC 先精確檢查 9007199254740991 再轉型、錯誤排序與雙語同電芯額定值均明確。理想模型無法推定實機損耗。"
+          },
+          {
+            "id": "exact-fixtures",
+            "score": 100,
+            "evidence": "Node 24 重跑獨立驗算 40/40，含原31、solve/pack越界、分鐘邊界前中後、首錯與兩種額定口徑。"
+          },
+          {
+            "id": "provenance-and-scope",
+            "score": 100,
+            "evidence": "從 #253 到 #318 只改 SPEC、BRIEF、AUTHOR-CHECK、fixtures 四檔，原承接人與歷史不變，未變更產品。"
+          }
+        ],
+        "reviewedAt": "2026-12-12T06:57:30.664Z"
+      },
       "publication": null,
       "registeredAt": "2026-11-11T05:14:31.707Z",
       "lastObservation": {
@@ -79248,6 +79300,28 @@
       "executor": "cloud-dot",
       "observedAt": "2026-11-30T09:31:27.421Z",
       "taskId": "labs-swimming-pace-calculator-spec-20261130",
+      "specId": null
+    },
+    {
+      "operationId": "dec12-battery-review-253-13ccc1ccb1d2",
+      "requestHash": "dc2a29c558d950c6f185a66749f31b32374f2ee2ca9f2a080d783cc3882e3d17",
+      "revision": 1958,
+      "action": "review",
+      "actorId": "local-codex:01a0c75e-24c2-76e1-8c70-536ae1ad1fbf",
+      "executor": "local-codex",
+      "observedAt": "2026-12-12T06:57:30.663Z",
+      "taskId": "labs-battery-runtime-calculator-spec-20261109",
+      "specId": null
+    },
+    {
+      "operationId": "dec12-battery-review-318-75ecdbdff3c5",
+      "requestHash": "fe845368303dd5921c7adc385f08056b989dcb4b81e27d26741c611d37aff4b3",
+      "revision": 1959,
+      "action": "review",
+      "actorId": "local-codex:01a0c75e-24c2-76e1-8c70-536ae1ad1fbf",
+      "executor": "local-codex",
+      "observedAt": "2026-12-12T06:57:30.664Z",
+      "taskId": "labs-five-hour-repair-battery-20261111",
       "specId": null
     }
   ],
