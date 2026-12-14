@@ -765,6 +765,46 @@ export function applyOperation(input, command) {
       if (!task.contributors.includes(command.actor.id)) task.contributors.push(command.actor.id);
       break;
     }
+    // One-time, ordered replay only. Each digest binds the actor, old task, claim,
+    // PR candidate, revision and review evidence. Normal submit ownership stays intact.
+    case 'primary-resubmit-20261214': {
+      const approved = [
+        "037c2b494c6ee38e468091257aa2f058bfe19912fc29ada86097f2c4af0c6d70",
+        "1621df28625ade73e60aea8a5b02e636e74f32eeca410ae0e234dc08e264b81f",
+        "9e6a3bdb8f2151821b5532d4a77f6242dd19b21db5110de086d1683115961d01",
+        "605abe76b2b016eaa39d8e143819e5e8f33937b03b4160cc982e3515bf317894",
+        "1e0bece3834430e017f498af93d4104762009b70c3d4810c32793a461ea91309",
+        "53bc618701d5b92f665a2344a1e0ac7eddd4440fd9765dd52917fa460acddc10",
+        "b6b3f0c50401d11e2c163af87a3b70917c1e5d29e369abb9f7449886343f8b0e",
+        "2e8065b8efeacfce6f95f15d14e8b99b9a854ec67858f0cafae1768505e5cc20",
+        "09651b9cfaa214660197376a22392b639cbe0d5b2eb100d163dfc651161a07f6",
+        "1a7ee78d36613b31df30ef0e5b0c0e2b8be7cfb3b29893044c41a549e395d751",
+        "0f091ad376726a5271a37be57aa8561959fab4dcb474a27c80a0aa7d4efbca7e",
+        "cad9f9e41681cc9f55757091fcf1ba946ea744aaa4ba1ebb7a8cc3f3635fe68f",
+        "102637db7bc06eb9b3bc5cd7b3d0d8fe6b0826d4fb5083c773835eb44a051b92",
+        "52af6c03cad3d91db57c43a54d623bca934e57d2f14a5d53923f95ea307f4b0b",
+        "7bcfc7bf0f95375dac54fcabc62cf14d333aaf1c27540cf3dc2a42d5d888bc26",
+        "73b318ab3985695dd502e5a174526e166948cd13c2119b58612627f9556c89e4",
+        "355dbe36b03f46163796370a2d78723c4afe72c1b9b8a051cbdf3e9bddef974a",
+        "deb0d008c14a7469da2cef2be40b9af722ed190704ca9aeda84e8ee9be0614ce",
+        "0cc94353cd09e29d945c349f63d4a590fb16a983336bf3a46af9d03dba85fec3",
+        "d5c0649ab75823b2a29ab0b40e5ae58a144d70f1eda186e55c7bfba3ece78f46"
+      ];
+      check(approved[registry.revision - 2084] === digest, 'NOT_AUTHORIZED', 'Unapproved repair submission.');
+      const task = taskById(registry, command.taskId);
+      check(task.workType === 'spec' && task.status === 'revision' && !task.handoff &&
+        task.owner.claimId === command.claimId && fingerprint(task) === command.previous,
+        'STALE_CLAIM', 'Repair no longer matches the approved task.');
+      githubRef(command.candidate, 'candidate');
+      githubRef(command.evidenceRef, 'evidenceRef');
+      if (!task.contributors.includes(command.actor.id)) task.contributors.push(command.actor.id);
+      task.submission = {...task.submission, candidate: command.candidate, authorId: command.actor.id,
+        submittedAt: command.observedAt, evidenceRef: command.evidenceRef,
+        evidence: 'Primary submitted verified repairs. Prior submission and review archived at r2084.'};
+      task.status = 'reviewing';
+      task.acceptance = null;
+      break;
+    }
     case 'submit': {
       const task = ownedTask(registry, command); check(task.status === 'working' || task.status === 'revision', 'INVALID_STATE', 'Only finished work can be submitted.');
       check(!task.handoff, 'HANDOFF_PENDING', 'Resolve the handoff before submission.');

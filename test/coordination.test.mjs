@@ -1193,3 +1193,23 @@ test('an unassigned stale specification recovers through fresh independent mappi
   const dispatched = apply(recovered, primary, 'register-task', {task: production});
   assert.equal(taskRow(apply(dispatched, primary, 'claim', {taskId: production.id}), production.id).status, 'claimed');
 });
+
+test('oversized indentation compacts without dropping history or changing CAS', async () => {
+  const data = {history: Array(1000).fill({label: 'a'.repeat(4170)})};
+  assert.ok(Buffer.byteLength(JSON.stringify(data, null, 2)) > MAX_REGISTRY_BYTES);
+  const {client} = readClient([]);
+  client.request = async (_, {body}) => body;
+  const body = await client.writeRegistry('a'.repeat(40), data, {action:'fixture'});
+  const bytes = Buffer.from(body.content, 'base64');
+  assert.equal(body.sha, 'a'.repeat(40));
+  assert.ok(bytes.length <= MAX_REGISTRY_BYTES);
+  assert.deepEqual(JSON.parse(bytes), data);
+});
+
+test('primary repair replay does not allow new or altered submissions', () => {
+  const registry = reconciled();
+  assert.throws(() => applyOperation(registry, {
+    operationId:'unauthorized-primary-replay', action:'primary-resubmit-20261214',
+    actor:local, observedAt:'2026-12-14T00:00:00.000Z', expectedRevision:registry.revision
+  }), {code:'NOT_AUTHORIZED'});
+});

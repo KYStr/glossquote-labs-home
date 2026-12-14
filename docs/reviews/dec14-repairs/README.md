@@ -2,7 +2,7 @@
 
 20 件固定候選，合計 370 筆案例。主統籌核對登記冊 r2084 的原交驗版本、修正與合併版本、規格與測資 blob、案例 ID 唯一性與索引、首頁基線。各案計算及限定範圍見獨立複核檔。
 
-[版本對照](index.json) 的 mergedCandidate 是原 PR 修正後版本，base 是舊交驗。原承接者請在同一 claim 恢復並以新版本重交，由非作者審查全部八節。技術複核不改原退修判定，未驗產品、專業內容或正式部署。
+[版本對照](index.json) 的 mergedCandidate 是原 PR 修正後版本，base 是舊交驗。主統籌依使用者指示接手這 20 筆交驗與最終驗收，原承接者無須再送。原作者、claim、r2084 的舊退修歷史保留。固定操作見 [commands.json](commands.json)，由非作者核對八節後交主統籌整合。這次僅驗規格，不含產品、專業內容或部署。
 
 - [#368](https://github.com/KYStr/glossquote-labs-home/pull/368) · [docs/specs/blood-pressure-checker](368/recheck-497.json)
 - [#369](https://github.com/KYStr/glossquote-labs-home/pull/369) · [docs/specs/cholesterol-checker](369/recheck-498.json)
