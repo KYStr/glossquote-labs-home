@@ -1,0 +1,137 @@
+{
+  "taskId": "labs-unix-timestamp-converter-spec-20261121",
+  "candidate": {
+    "repository": "KYStr/glossquote-labs-home",
+    "commit": "1a161233ca9ee1f06c69e037d421f76adea5a771",
+    "path": "docs/specs/unix-timestamp-converter/SPEC.md"
+  },
+  "reviewer": "local-codex:01a26923-d0ca-7123-a51d-30a8f03c8661",
+  "ackOperation": "dec12-ack-review-01a26923-d0ca-7123",
+  "prNumber": 392,
+  "pr": {
+    "state": "open",
+    "head": "1a161233ca9ee1f06c69e037d421f76adea5a771",
+    "repo": "KYStr/glossquote-labs-home",
+    "base": "codex/initial-publication",
+    "draft": true
+  },
+  "repairPR": 516,
+  "repairHead": "102b2b7f69e1f50acdf864191f64b4c9634dca07",
+  "mergedCandidate": "1a161233ca9ee1f06c69e037d421f76adea5a771",
+  "tree": "d08e68aa278041155a56df3c09d749afe9338092",
+  "files": {
+    "AUTHOR-CHECK.md": "30ceb1e28d447f596ef2800d6256aa579afb5e62",
+    "BRIEF.md": "3232fd39410eb4cff0d0ddf65d387f2537a8fcfb",
+    "SPEC.md": "527476fbd2551bb6b5c8f0e6fa4ba8fe5e0d45e6",
+    "fixtures.json": "113ff45d6ae03027f697acefeb0c811538c74d22"
+  },
+  "registrySnapshot": {
+    "commit": "b7c734112b79393bb01137966fae9cf3d402e881",
+    "revision": 2104,
+    "blob": "56937a7caa3a9b3e7f9d7a785a2f253748db1974"
+  },
+  "makerExclusionChecked": true,
+  "contractVersion": "2026-10-29.1",
+  "baseline": {
+    "repository": "KYStr/glossquote-labs-home",
+    "commit": "26525d5f6380915ea95dde879dec769442db0d95",
+    "path": "README.md"
+  },
+  "priorEvidence": {
+    "repository": "KYStr/glossquote-labs-home",
+    "commit": "1a755e74ad7c1f481e9b408531334bef99c23da3",
+    "path": "docs/reviews/dec14-repairs/392/recheck-516.json"
+  },
+  "priorEvidenceBlob": "4e1a20db9da6d684032e5b26cca7ad5c751d9688",
+  "lines": {
+    "goal": 7,
+    "scope": 16,
+    "userFlow": 32,
+    "inputsOutputs": 54,
+    "implementation": 95,
+    "acceptance": 104,
+    "tests": 120,
+    "handoff": 169
+  },
+  "fixtureCount": 21,
+  "checks": {
+    "success": 12,
+    "errors": 6,
+    "controller": 3,
+    "reportHashes": 12,
+    "semanticOnly": [],
+    "productCriteria": [
+      "functionality",
+      "boundaries",
+      "privacy",
+      "security",
+      "usability",
+      "accessibility",
+      "localization-seo",
+      "toolchain-provenance",
+      "compatibility"
+    ]
+  },
+  "aspects": [
+    {
+      "id": "goal",
+      "score": 94,
+      "evidence": "SPEC.md L7 起。秒與毫秒雙向轉換，固定 UTC 和台北對照。"
+    },
+    {
+      "id": "scope",
+      "score": 94,
+      "evidence": "SPEC.md L16 起。自動單位、九時區與自訂格式，排除閏秒。"
+    },
+    {
+      "id": "userFlow",
+      "score": 93,
+      "evidence": "SPEC.md L32 起。重設清空時間戳，自動模式有灰區，重疊取較早。"
+    },
+    {
+      "id": "inputsOutputs",
+      "score": 96,
+      "evidence": "SPEC.md L54 起。毫秒 −1、−999、−1000、−1001 對應秒 −1、−1、−1、−2。必要顯示列均須保留四位年份。"
+    },
+    {
+      "id": "implementation",
+      "score": 93,
+      "evidence": "SPEC.md L95 起。以整數毫秒及兩個 fold 反向比對，驗重疊、缺時段及負數。 §5 區分純核心、controller、DOM，§7 有 Node 24 離線檢查與重建命令。"
+    },
+    {
+      "id": "acceptance",
+      "score": 95,
+      "evidence": "SPEC.md L104 起。九項涵蓋 UTC、台北、選定時區與反向轉換。台北跨入 10000 年時回 RANGE。"
+    },
+    {
+      "id": "tests",
+      "score": 95,
+      "evidence": "SPEC.md L120 起。253402271999999 毫秒可顯示，增加 1 毫秒後回 RANGE，field 為 timestamp。另驗夏令重疊與缺時段。 本次核對 12 成功、6 錯誤、3 狀態及 12 份報告雜湊。"
+    },
+    {
+      "id": "handoff",
+      "score": 94,
+      "evidence": "SPEC.md L169 起。首頁釘版 README 與 registry 的 26525d5f 一致。四份文件齊全，列明 tools/unix-timestamp-converter/、另案 claim、固定 PR、交驗及停止條件。"
+    }
+  ],
+  "sections": {
+    "goal": true,
+    "scope": true,
+    "userFlow": true,
+    "inputsOutputs": true,
+    "implementation": true,
+    "acceptance": true,
+    "tests": true,
+    "handoff": true
+  },
+  "rubricComplete": true,
+  "requiredChecksComplete": true,
+  "verdict": "accepted",
+  "registryWritten": false,
+  "reviewEvidenceOnly": true,
+  "productChecks": "NOT_RUN",
+  "release": "NOT_RELEASED",
+  "defects": [],
+  "scope": "限固定規格的完整性、內部一致性和可驗證性。未認證外部專業內容、醫療或安全主張，未執行產品與瀏覽器驗收。",
+  "evidence": "原 PR #392 的 head 與 r2104 交驗一致。修正 PR #516 與合併候選的規格目錄 Git tree 相同。已逐一核對四個 blob、八節、九項產品驗收要求和 21 個案例。沿用同樹獨立重算值，逐筆比對 expected，另以 Node 重算 12 份報告的長度與 SHA-256。"
+}
