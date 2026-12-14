@@ -55,7 +55,9 @@ export class GitHubClient {
     return {registry, sha: content.sha, url: content.html_url};
   }
   async writeRegistry(sha, registry, command) {
-    const bytes = Buffer.from(`${JSON.stringify(registry, null, 2)}\n`, 'utf8');
+    let bytes = Buffer.from(`${JSON.stringify(registry, null, 2)}\n`, 'utf8');
+    // Keep the same hard bound without dropping history when indentation alone overflows it.
+    if (bytes.length > MAX_REGISTRY_BYTES) bytes = Buffer.from(JSON.stringify(registry) + '\n', 'utf8');
     if (bytes.length > MAX_REGISTRY_BYTES) fail('REGISTRY_TOO_LARGE', 'Proposed registry exceeds 4 MiB; stop before writing, never truncate history.');
     return this.request(endpoint, {method: 'PUT', body: {branch: BRANCH, sha, message: `coordination: ${command.action} ${command.taskId ?? command.specId ?? command.operationId}`, content: bytes.toString('base64')}});
   }
