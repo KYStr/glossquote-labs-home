@@ -1,0 +1,137 @@
+{
+  "taskId": "labs-food-storage-guide-spec-20261121",
+  "candidate": {
+    "repository": "KYStr/glossquote-labs-home",
+    "commit": "715678a417b4273fe9593d3c7cd4f7cb6a9e2e37",
+    "path": "docs/specs/food-storage-guide/SPEC.md"
+  },
+  "reviewer": "local-codex:01a26923-d0ca-7123-a51d-30a8f03c8661",
+  "ackOperation": "dec12-ack-review-01a26923-d0ca-7123",
+  "prNumber": 404,
+  "pr": {
+    "state": "open",
+    "head": "715678a417b4273fe9593d3c7cd4f7cb6a9e2e37",
+    "repo": "KYStr/glossquote-labs-home",
+    "base": "codex/initial-publication",
+    "draft": true
+  },
+  "repairPR": 518,
+  "repairHead": "6ad4269abe3949bc22a02f7360fc1ebabd62357e",
+  "mergedCandidate": "715678a417b4273fe9593d3c7cd4f7cb6a9e2e37",
+  "tree": "b33ad3bdac48cf77ff977bc47b0dc18ab79bb693",
+  "files": {
+    "AUTHOR-CHECK.md": "e58e66bf18322519ee3003d8f6af4e045f685506",
+    "BRIEF.md": "b4ffd87d0f0c2dd2d09b5fa543f68984cb07b8d1",
+    "SPEC.md": "90797ceee41b9016940e49479a8826a451ba5334",
+    "fixtures.json": "77687bfb8ce275b32a6ad426954a4787a2ce2f51"
+  },
+  "registrySnapshot": {
+    "commit": "b7c734112b79393bb01137966fae9cf3d402e881",
+    "revision": 2104,
+    "blob": "56937a7caa3a9b3e7f9d7a785a2f253748db1974"
+  },
+  "makerExclusionChecked": true,
+  "contractVersion": "2026-10-29.1",
+  "baseline": {
+    "repository": "KYStr/glossquote-labs-home",
+    "commit": "26525d5f6380915ea95dde879dec769442db0d95",
+    "path": "README.md"
+  },
+  "priorEvidence": {
+    "repository": "KYStr/glossquote-labs-home",
+    "commit": "1a755e74ad7c1f481e9b408531334bef99c23da3",
+    "path": "docs/reviews/dec14-repairs/404/recheck-518.json"
+  },
+  "priorEvidenceBlob": "e34f85b88d76670710b8736e80fb41b09e85d765",
+  "lines": {
+    "goal": 7,
+    "scope": 16,
+    "userFlow": 30,
+    "inputsOutputs": 55,
+    "implementation": 86,
+    "acceptance": 138,
+    "tests": 154,
+    "handoff": 201
+  },
+  "fixtureCount": 19,
+  "checks": {
+    "success": 9,
+    "errors": 6,
+    "controller": 4,
+    "reportHashes": 9,
+    "semanticOnly": [],
+    "productCriteria": [
+      "functionality",
+      "boundaries",
+      "privacy",
+      "security",
+      "usability",
+      "accessibility",
+      "localization-seo",
+      "toolchain-provenance",
+      "compatibility"
+    ]
+  },
+  "aspects": [
+    {
+      "id": "goal",
+      "score": 93,
+      "evidence": "SPEC.md L7 起。比較固定起算日和查詢日。限表內運算，未驗食品安全或期限來源。"
+    },
+    {
+      "id": "scope",
+      "score": 93,
+      "evidence": "SPEC.md L16 起。30 項與三地點表，包裝日期、空格及不適用分開。"
+    },
+    {
+      "id": "userFlow",
+      "score": 94,
+      "evidence": "SPEC.md L30 起。空白查詢日每次送出才取一次當地日。跨午夜再送保留空白草稿、前次快照與明填日期。"
+    },
+    {
+      "id": "inputsOutputs",
+      "score": 95,
+      "evidence": "SPEC.md L55 起。送入純核心時缺 todayDate 回 SCHEMA，空字串回 DATE_FORMAT。控制層先補齊未指定的日期。"
+    },
+    {
+      "id": "implementation",
+      "score": 95,
+      "evidence": "SPEC.md L86 起。假時鐘只注入控制層，純核心以固定日期相減，零、負值及包裝日期分支可重現。 §5 區分純核心、controller、DOM，§7 有 Node 24 離線檢查與重建命令。"
+    },
+    {
+      "id": "acceptance",
+      "score": 94,
+      "evidence": "SPEC.md L138 起。九項要求的三種工作狀態之外，§7 另有 midnight 專驗日期快照及跨日重送。"
+    },
+    {
+      "id": "tests",
+      "score": 95,
+      "evidence": "SPEC.md L154 起。11/20、11/21 重送剩餘天數為 1、0。明填日期時讀時鐘零次，兩次皆剩 2 天。 本次核對 9 成功、6 錯誤、4 狀態及 9 份報告雜湊。"
+    },
+    {
+      "id": "handoff",
+      "score": 94,
+      "evidence": "SPEC.md L201 起。首頁釘版 README 與 registry 的 26525d5f 一致。四份文件齊全，列明 tools/food-storage-guide/、另案 claim、固定 PR、交驗及停止條件。"
+    }
+  ],
+  "sections": {
+    "goal": true,
+    "scope": true,
+    "userFlow": true,
+    "inputsOutputs": true,
+    "implementation": true,
+    "acceptance": true,
+    "tests": true,
+    "handoff": true
+  },
+  "rubricComplete": true,
+  "requiredChecksComplete": true,
+  "verdict": "accepted",
+  "registryWritten": false,
+  "reviewEvidenceOnly": true,
+  "productChecks": "NOT_RUN",
+  "release": "NOT_RELEASED",
+  "defects": [],
+  "scope": "限固定規格的完整性、內部一致性和可驗證性。未認證外部專業內容、醫療或安全主張，未執行產品與瀏覽器驗收。",
+  "evidence": "原 PR #404 的 head 與 r2104 交驗一致。修正 PR #518 與合併候選的規格目錄 Git tree 相同。已逐一核對四個 blob、八節、九項產品驗收要求和 19 個案例。沿用同樹獨立重算值，逐筆比對 expected，另以 Node 重算 9 份報告的長度與 SHA-256。"
+}
