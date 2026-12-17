@@ -3,17 +3,64 @@ import { copyFileSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSy
 import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
-import { buildProject, expectedFilesForProject, verifyGeneratedTree } from "../scripts/generated.mjs";
+import { defaultProjectRoot, readIcons, buildProject, expectedFilesForProject, verifyGeneratedTree } from "../scripts/generated.mjs";
 import { guides } from "../scripts/guides.mjs";
 import { generateSiteFiles } from "../scripts/site.mjs";
 
 const originalCatalog = JSON.parse(readFileSync(new URL("../catalog.json", import.meta.url), "utf8"));
 
+test("both locales and guides share reviewed, passive, same-origin icons", () => {
+  for (const mode of ["preview","production"]) {
+    const files = expectedFilesForProject(defaultProjectRoot(),mode);
+    const svg = files.get("favicon.svg").toString();
+    assert.match(svg,/viewBox="0 0 32 32"/);
+    assert.ok(svg.includes('M31 13H16v6h15v12H16A15 15 0 1 1 31 13Z'));
+    assert.ok(svg.includes('#111410') && svg.includes('#c8f56a'));
+    assert.doesNotMatch(svg,/<script|href=|url\(|on\w+=|<foreignObject/i);
+    const png = files.get("favicon.png");
+    assert.equal(png.subarray(0,8).toString("hex"),"89504e470d0a1a0a");
+    assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[96,96]);
+    const ico=files.get("favicon.ico");
+    assert.deepEqual([ico.readUInt16LE(2),ico.readUInt16LE(4),ico[6],ico[22],ico[38]],[1,3,16,32,48]);
+    const pages = [...files.keys()].filter(k=>k.endsWith(".html"));
+    assert.equal(pages.length,12);
+    for (const page of pages) {
+      const html=files.get(page).toString();
+      assert.equal(occurrences(html,'rel="icon"'),2);
+      assert.equal(occurrences(html,'sizes="96x96" href="/favicon.png"'),1);
+      assert.equal(occurrences(html,'sizes="any" href="/favicon.svg"'),1);
+      assert.equal(occurrences(html,'class="brand-mark" src="/favicon.svg"'),1);
+    }
+  }
+});
+
+test("tampering with a favicon stops both source and output checks", t=>{
+  const {root}=createFixtureProject(t);
+  const files=expectedFilesForProject(root,"production");
+  buildProject(root,"production");
+  writeFileSync(join(root,"dist-production","favicon.ico"),"broken");
+  assert.throws(()=>verifyGeneratedTree(root,"production",files));
+  writeFileSync(join(root,"public","favicon.svg"),"<svg/>");
+  assert.throws(()=>expectedFilesForProject(root,"production"),/Unexpected brand asset/);
+});
+
+test("date counts cover cross-year, same-day, leap day and metre equivalents",()=>{
+  const dates=guides.find(g=>g.host==="date");
+  for(const [index,[a,b]] of [["2026-12-30","2027-01-02"],["2027-01-02","2027-01-02"],["2028-02-28","2028-03-01"]].entries()){
+    const diff=(Date.parse(b)-Date.parse(a))/86400000;
+    assert.ok(dates.rows[index][1].includes("相隔 "+diff+" 天，含起訖日共 "+(diff+1)+" 天"));
+  }
+  for(const [key,text] of guides.find(g=>g.host==="units").rows) {
+    const m=parseFloat(key);
+    assert.equal(text, (m*100)+" 公分 ＝ "+(m*1000)+" 毫米");
+  }
+});
+
 test("published guides are linked, unique and indexable only on the live site", () => {
-  assert.equal(guides.length, 8);
+  assert.equal(guides.length, 10);
   for (const key of ["title","slug","summary","host"]) assert.equal(new Set(guides.map(g=>g[key])).size, guides.length);
   for (const mode of ["production","preview"]) {
-    const files = generateSiteFiles({catalogInput: JSON.stringify(originalCatalog), mode, cssText: "body {}"});
+    const files = generateSiteFiles({catalogInput: JSON.stringify(originalCatalog), mode, cssText: "body {}", icons: readIcons(defaultProjectRoot())});
     const home = files.get("index.html").toString();
     const live = mode === "production";
     for (const g of guides) {
@@ -90,6 +137,7 @@ function createFixtureProject(t) {
   const root = join(area, "project");
   mkdirSync(root, { recursive: false });
   mkdirSync(join(root, "public", "styles"), { recursive: true });
+  for (const [file,data] of readIcons(defaultProjectRoot())) writeFileSync(join(root,"public",file),data);
   copyFileSync(new URL("../public/styles/site.css", import.meta.url), join(root, "public", "styles", "site.css"));
 
   const catalog = JSON.parse(JSON.stringify(originalCatalog));
