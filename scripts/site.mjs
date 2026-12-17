@@ -1,4 +1,5 @@
 import { validateCatalog } from "./catalog.mjs";
+import { guides } from "./guides.mjs";
 
 export const PRODUCTION_ORIGIN = "https://glossquote.com";
 export const OUTPUT_DIRECTORY = Object.freeze({ preview: "dist", production: "dist-production" });
@@ -80,6 +81,7 @@ function toolRows(tools, locale, copy) {
   return `<ul class="tool-list">${tools.map((tool) => {
     const content = tool[locale];
     const url = tool.urls[copy.lang];
+    const guide = locale === "zh" && guides.find(item => toolUrl(item) === url);
     return `<li class="tool-list-item">
       <article class="tool-row">
         <div class="tool-copy">
@@ -87,6 +89,7 @@ function toolRows(tools, locale, copy) {
           <p class="tool-description">${escapeHtml(content.description)}</p>
           <p class="tool-use-case">${escapeHtml(content.useCase)}</p>
           <a class="tool-action" href="${escapeHtml(url)}">${escapeHtml(copy.openTool)}：${escapeHtml(content.name)}</a>
+          ${guide ? `<p class="guide-hint"><a href="/${guideFile(guide)}">${escapeHtml(guide.title)}</a></p>` : ""}
         </div>
         <div class="tool-example">
           <span class="example-label">${escapeHtml(content.example.label)}</span>
@@ -135,7 +138,64 @@ function metadata(locale, mode) {
     ${canonical}`;
 }
 
-function renderPage(locale, mode, tools) {
+const guideFile = g => "guides/" + g.slug + ".html";
+const toolUrl = g => "https://" + g.host + ".glossquote.com/index.html";
+function renderGuide(g, available, mode, name) {
+  const title = escapeHtml(g.title + "｜GlossQuote");
+  const canonical = PRODUCTION_ORIGIN + "/" + guideFile(g);
+  const next = available.find(x => x.slug === g.related);
+  const link = `<a class="primary-action" href="${toolUrl(g)}">開啟${escapeHtml(name)}</a>`;
+  return `<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>${title}</title>
+    <meta name="description" content="${escapeHtml(g.summary)}">
+    <meta name="robots" content="${mode === "production" ? "index, follow" : "noindex, nofollow"}">
+    <meta name="referrer" content="no-referrer">
+    <meta property="og:locale" content="zh_TW">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="${title}">
+    <meta property="og:description" content="${escapeHtml(g.summary)}">
+    ${mode === "production" ? `<link rel="canonical" href="${canonical}"><meta property="og:url" content="${canonical}">` : ""}
+    <link rel="stylesheet" href="/styles/site.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳至文章</a>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="/index.html"><span class="brand-mark" aria-hidden="true"></span>GlossQuote</a>
+        <nav class="primary-nav" aria-label="主要導覽"><a href="/index.html#guides">實作指南</a><a href="/index.html#all-tools">所有工具</a></nav>
+      </header>
+      <main id="main" class="guide-body">
+        <article>
+          <p class="guide-topic">${escapeHtml(g.topic)}　／　實作指南</p>
+          <h1>${escapeHtml(g.title)}</h1>
+          <p class="guide-answer">${escapeHtml(g.summary)}</p>
+          ${link}
+          <h2>${escapeHtml(g.question)}</h2>
+          <p>${escapeHtml(g.method)}</p>
+          <figure>
+            <figcaption>${escapeHtml(g.label)}</figcaption>
+            <dl>${g.rows.map(([key, value]) => `<div><dt>${escapeHtml(key)}</dt><dd>${escapeHtml(value)}</dd></div>`).join("")}</dl>
+          </figure>
+          <h2>跟著範例試一次</h2>
+          <p>${escapeHtml(g.use)}</p>
+          <h2>${escapeHtml(g.edge)}</h2>
+          <p>${escapeHtml(g.note)}</p>
+          ${link}
+        </article>
+        ${next ? `<aside><strong>延伸閱讀</strong><br><a href="/${guideFile(next)}">${escapeHtml(next.title)}</a></aside>` : ""}
+      </main>
+      <footer class="site-footer"><span>GlossQuote</span><a href="/index.html#guides">其他實作指南</a></footer>
+    </div>
+  </body>
+</html>
+`;
+}
+
+function renderPage(locale, mode, tools, available) {
   const copy = COPY[locale];
   const otherLocale = locale === "zh" ? "en" : "zh";
   const currentHref = locale === "zh" ? "/index.html" : "/en/index.html";
@@ -165,6 +225,7 @@ function renderPage(locale, mode, tools) {
         <nav class="header-nav" aria-label="${locale === "zh" ? "主要導覽" : "Primary navigation"}">
           <div class="primary-nav">
             <a href="#all-tools">${escapeHtml(copy.toolsHeading)}</a>
+            ${available.length && locale === "zh" ? '<a href="#guides">實作指南</a>' : ""}
             <a href="https://review.glossquote.com${locale === "en" ? "/en/index.html" : "/index.html"}">${locale === "zh" ? "新工具檢查區" : "New tool previews"}</a>
             <a href="#about">${locale === "zh" ? "資料與隱私" : "Privacy"}</a>
           </div>
@@ -184,6 +245,10 @@ function renderPage(locale, mode, tools) {
           </div>
         </section>
 
+        ${available.length && locale === "zh" ? `<section class="guide-index" id="guides" aria-labelledby="guides-title">
+          <h2 id="guides-title">實作指南</h2>
+          <ul>${available.map(g => `<li><a href="/${guideFile(g)}">${escapeHtml(g.title)}</a></li>`).join("")}</ul>
+        </section>` : ""}
         <section id="all-tools" aria-labelledby="tools-title">
           <header class="section-heading">
             <div>
@@ -253,8 +318,9 @@ function robotsFile(mode) {
   return `User-agent: *\nAllow: /\nSitemap: ${PRODUCTION_ORIGIN}/sitemap.xml\n`;
 }
 
-function sitemapFile() {
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${PRODUCTION_ORIGIN}/index.html</loc></url>\n  <url><loc>${PRODUCTION_ORIGIN}/en/index.html</loc></url>\n</urlset>\n`;
+function sitemapFile(available) {
+  const paths = ["index.html", "en/index.html", ...available.map(guideFile)];
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.map(path => `  <url><loc>${PRODUCTION_ORIGIN}/${path}</loc></url>`).join("\n")}\n</urlset>\n`;
 }
 
 export function generateSiteFiles({ catalogInput, mode, cssText }) {
@@ -262,15 +328,18 @@ export function generateSiteFiles({ catalogInput, mode, cssText }) {
   validateStylesheet(cssText);
   const catalog = validateCatalog(catalogInput);
   const tools = sortPublished(catalog.tools);
+  const published = new Map(tools.map(tool => [tool.urls["zh-Hant"], tool.zh.name]));
+  const available = guides.filter(g => published.has(toolUrl(g)));
   const files = new Map([
-    ["index.html", Buffer.from(renderPage("zh", mode, tools), "utf8")],
-    ["en/index.html", Buffer.from(renderPage("en", mode, tools), "utf8")],
+    ["index.html", Buffer.from(renderPage("zh", mode, tools, available), "utf8")],
+    ["en/index.html", Buffer.from(renderPage("en", mode, tools, available), "utf8")],
     ["styles/site.css", Buffer.from(cssText, "utf8")],
     ["_headers", Buffer.from(headersFile(mode), "utf8")],
     ["_redirects", Buffer.from("/ /index.html 301\n/en /en/index.html 301\n/en/ /en/index.html 301\n", "utf8")],
     ["robots.txt", Buffer.from(robotsFile(mode), "utf8")]
   ]);
-  if (mode === "production") files.set("sitemap.xml", Buffer.from(sitemapFile(), "utf8"));
+  for (const g of available) files.set(guideFile(g), Buffer.from(renderGuide(g, available, mode, published.get(toolUrl(g))), "utf8"));
+  if (mode === "production") files.set("sitemap.xml", Buffer.from(sitemapFile(available), "utf8"));
   return files;
 }
 

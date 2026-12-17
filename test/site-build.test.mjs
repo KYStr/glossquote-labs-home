@@ -4,8 +4,50 @@ import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 import { buildProject, expectedFilesForProject, verifyGeneratedTree } from "../scripts/generated.mjs";
+import { guides } from "../scripts/guides.mjs";
+import { generateSiteFiles } from "../scripts/site.mjs";
 
 const originalCatalog = JSON.parse(readFileSync(new URL("../catalog.json", import.meta.url), "utf8"));
+
+test("published guides are linked, unique and indexable only on the live site", () => {
+  assert.equal(guides.length, 8);
+  for (const key of ["title","slug","summary","host"]) assert.equal(new Set(guides.map(g=>g[key])).size, guides.length);
+  for (const mode of ["production","preview"]) {
+    const files = generateSiteFiles({catalogInput: JSON.stringify(originalCatalog), mode, cssText: "body {}"});
+    const home = files.get("index.html").toString();
+    const live = mode === "production";
+    for (const g of guides) {
+      const path = "guides/" + g.slug + ".html";
+      const page = files.get(path).toString();
+      assert.equal(home.split('href="/'+path+'"').length, 3);
+      assert.ok(page.includes('href="https://'+g.host+'.glossquote.com/index.html"'));
+      assert.equal(page.match(/<h1>/g)?.length,1);
+      assert.ok(page.includes(g.title) && page.includes(g.summary) && page.includes(g.question));
+      assert.equal(page.includes('name="robots" content="index, follow"'),live);
+      assert.equal(page.includes('name="robots" content="noindex, nofollow"'),!live);
+      assert.equal(page.includes('rel="canonical"'),live);
+      assert.ok(page.includes('href="/guides/'+g.related+'.html"'));
+      for (const [, href] of page.matchAll(/href="\/([^"]+)"/g)) assert.ok(files.has(href.split("#")[0]),href);
+      if (live) {
+        const url = "https://glossquote.com/" + path;
+        assert.ok(page.includes('rel="canonical" href="'+url+'"'));
+        assert.equal(files.get("sitemap.xml").toString().split("<loc>"+url+"</loc>").length,2);
+      }
+    }
+  }
+});
+
+test("worked examples agree with the published guide text", () => {
+  const byHost = host => guides.find(g=>g.host===host);
+  assert.ok(byHost("printsize").method.includes(String(Math.ceil(300/25.4*300))));
+  assert.ok(byHost("tiles").rows[2][1].includes(Math.ceil(11*1.1/0.36/4)+" 箱"));
+  assert.ok(byHost("cuts").rows[0][1].includes((2400-2*5-3*790-2*3)+" mm"));
+  assert.ok(byHost("hours").summary.includes(((80+375-45)/60).toFixed(2)));
+  assert.ok(byHost("restock").summary.includes(Math.ceil(((112/14)*(3+7)+8-31)/12)+" 包"));
+  assert.ok(byHost("subtitles").rows[1][1].includes((15.750-1.25).toFixed(3).replace(".",",")));
+  assert.ok(byHost("bilingual-subs").rows[0][1].includes((2.5/3.5*100).toFixed(1)+"%"));
+  assert.ok(byHost("reconcile").rows[1][1].includes("僅左"));
+});
 const testDirectory = resolve(fileURLToPath(new URL(".", import.meta.url)));
 const temporaryDirectory = join(testDirectory, ".tmp");
 

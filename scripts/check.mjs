@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { validateCatalog } from "./catalog.mjs";
 import { generateSiteFiles } from "./site.mjs";
+import { guides } from "./guides.mjs";
 
 try {
   const packageJson = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
@@ -38,8 +39,9 @@ try {
 
   for (const mode of ["preview", "production"]) {
     const files = generateSiteFiles({ catalogInput: catalog, mode, cssText: css });
-    assert.deepEqual([...files.keys()].filter((name) => name.endsWith(".html")).sort(), ["en/index.html", "index.html"]);
-    for (const name of ["index.html", "en/index.html"]) {
+    const pages = ["en/index.html", "index.html", ...guides.map(g => "guides/" + g.slug + ".html")];
+    assert.deepEqual([...files.keys()].filter((name) => name.endsWith(".html")).sort(), pages.sort());
+    for (const name of pages) {
       const html = files.get(name).toString("utf8");
       assert.doesNotMatch(html, /<script\b|<form\b|<iframe\b|\son[a-z]+\s*=|javascript:/iu);
       assert.match(html, /<meta name="description"/u);
