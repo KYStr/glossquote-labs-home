@@ -1,4 +1,5 @@
 import { lstatSync, mkdirSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { catalogLimits, validateCatalog } from "./catalog.mjs";
@@ -152,12 +153,27 @@ export function verifyGeneratedTree(projectRoot, mode, expectedFiles) {
   return output;
 }
 
+// The mark and raster fallbacks must match the reviewed, same-origin source files.
+const iconHashes = [
+  ["favicon.ico", "ae2b07d5f10326ffbf1d704919611ce7c3ce52f77e5a5416c1e2e112c1954472"],
+  ["favicon.png", "7819c4e96dfa279ed1456759d777c09a664a762f12b479d6342e79c13928b7fb"],
+  ["favicon.svg", "03e8598dfff6481332cd716d6dfd38e2e850283e9f71fc6ced5b9bf1b0e399e6"]
+];
+
+export function readIcons(root) {
+  return iconHashes.map(([file, sha]) => {
+    const data = readRegularSourceFile(root, "public/" + file, 32768);
+    if (createHash("sha256").update(data).digest("hex") !== sha) throw new Error("Unexpected brand asset: " + file);
+    return [file, data];
+  });
+}
+
 export function expectedFilesForProject(projectRoot, mode) {
   const root = assertProjectRoot(projectRoot);
   const catalogText = readRegularSourceFile(root, "catalog.json", catalogLimits.maxBytes).toString("utf8");
   const catalog = validateCatalog(catalogText);
   const cssText = readRegularSourceFile(root, "public/styles/site.css", STYLESHEET_MAX_BYTES).toString("utf8");
-  return generateSiteFiles({ catalogInput: catalog, mode, cssText });
+  return generateSiteFiles({ catalogInput: catalog, mode, cssText, icons: readIcons(root) });
 }
 
 export function buildProject(projectRoot, mode) {

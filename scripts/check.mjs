@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { validateCatalog } from "./catalog.mjs";
-import { generateSiteFiles } from "./site.mjs";
+import { defaultProjectRoot, expectedFilesForProject } from "./generated.mjs";
 import { guides } from "./guides.mjs";
 
 try {
@@ -38,7 +38,7 @@ try {
   assert.doesNotMatch(css, /@import\b|url\s*\(|@font-face\b/iu, "stylesheet must not load external or embedded assets");
 
   for (const mode of ["preview", "production"]) {
-    const files = generateSiteFiles({ catalogInput: catalog, mode, cssText: css });
+    const files = expectedFilesForProject(defaultProjectRoot(), mode);
     const pages = ["en/index.html", "index.html", ...guides.map(g => "guides/" + g.slug + ".html")];
     assert.deepEqual([...files.keys()].filter((name) => name.endsWith(".html")).sort(), pages.sort());
     for (const name of pages) {
@@ -69,7 +69,7 @@ try {
     ...catalog.tools.filter((tool) => tool.status === "published").flatMap((tool) => Object.values(tool.urls))
   ]);
   for (const mode of ["preview", "production"]) {
-    const files = generateSiteFiles({ catalogInput: catalog, mode, cssText: css });
+    const files = expectedFilesForProject(defaultProjectRoot(), mode);
     for (const name of ["index.html", "en/index.html"]) {
       const html = files.get(name).toString("utf8");
       const inspectionUrl = `https://review.glossquote.com/${name}`;

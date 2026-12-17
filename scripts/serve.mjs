@@ -10,6 +10,9 @@ const expected = expectedFilesForProject(root, "preview");
 const output = verifyGeneratedTree(root, "preview", expected);
 const mimeTypes = new Map([
   [".html", "text/html; charset=utf-8"],
+  [".svg", "image/svg+xml"],
+  [".png", "image/png"],
+  [".ico", "image/x-icon"],
   [".css", "text/css; charset=utf-8"],
   [".txt", "text/plain; charset=utf-8"],
   [".xml", "application/xml; charset=utf-8"]

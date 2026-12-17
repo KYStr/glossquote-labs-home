@@ -5,6 +5,9 @@ export const PRODUCTION_ORIGIN = "https://glossquote.com";
 export const OUTPUT_DIRECTORY = Object.freeze({ preview: "dist", production: "dist-production" });
 export const STYLESHEET_MAX_BYTES = 256 * 1024;
 
+const iconLinks = '<link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">\n    <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg">';
+const brandMark = '<img class="brand-mark" src="/favicon.svg" width="22" height="22" alt="" aria-hidden="true">';
+
 const COPY = Object.freeze({
   zh: {
     lang: "zh-Hant",
@@ -159,13 +162,14 @@ function renderGuide(g, available, mode, name) {
     <meta property="og:title" content="${title}">
     <meta property="og:description" content="${escapeHtml(g.summary)}">
     ${mode === "production" ? `<link rel="canonical" href="${canonical}"><meta property="og:url" content="${canonical}">` : ""}
+    ${iconLinks}
     <link rel="stylesheet" href="/styles/site.css">
   </head>
   <body>
     <a class="skip-link" href="#main">跳至文章</a>
     <div class="page-shell">
       <header class="site-header">
-        <a class="brand" href="/index.html"><span class="brand-mark" aria-hidden="true"></span>GlossQuote</a>
+        <a class="brand" href="/index.html">${brandMark}GlossQuote</a>
         <nav class="primary-nav" aria-label="主要導覽"><a href="/index.html#guides">實作指南</a><a href="/index.html#all-tools">所有工具</a></nav>
       </header>
       <main id="main" class="guide-body">
@@ -212,6 +216,7 @@ function renderPage(locale, mode, tools, available) {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>${escapeHtml(copy.title)}</title>
     ${metadata(locale, mode)}
+    ${iconLinks}
     <link rel="stylesheet" href="/styles/site.css">
   </head>
   <body id="top">
@@ -219,7 +224,7 @@ function renderPage(locale, mode, tools, available) {
     <div class="page-shell">
       <header class="site-header">
         <a class="brand" href="${currentHref}" aria-label="GlossQuote — ${currentName}">
-          <span class="brand-mark" aria-hidden="true"></span>
+          ${brandMark}
           <span>GlossQuote</span>
         </a>
         <nav class="header-nav" aria-label="${locale === "zh" ? "主要導覽" : "Primary navigation"}">
@@ -323,7 +328,7 @@ function sitemapFile(available) {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.map(path => `  <url><loc>${PRODUCTION_ORIGIN}/${path}</loc></url>`).join("\n")}\n</urlset>\n`;
 }
 
-export function generateSiteFiles({ catalogInput, mode, cssText }) {
+export function generateSiteFiles({ catalogInput, mode, cssText, icons }) {
   if (mode !== "preview" && mode !== "production") throw new Error("Mode must be preview or production");
   validateStylesheet(cssText);
   const catalog = validateCatalog(catalogInput);
@@ -333,6 +338,7 @@ export function generateSiteFiles({ catalogInput, mode, cssText }) {
   const files = new Map([
     ["index.html", Buffer.from(renderPage("zh", mode, tools, available), "utf8")],
     ["en/index.html", Buffer.from(renderPage("en", mode, tools, available), "utf8")],
+    ...icons,
     ["styles/site.css", Buffer.from(cssText, "utf8")],
     ["_headers", Buffer.from(headersFile(mode), "utf8")],
     ["_redirects", Buffer.from("/ /index.html 301\n/en /en/index.html 301\n/en/ /en/index.html 301\n", "utf8")],
