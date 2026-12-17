@@ -12,6 +12,14 @@ FROZEN = HERE.parent / 'remaining-audit-2026-11-10/manifest.json'
 DIGEST = 'eae0359a7d0d1eb5e3dffd1a05e23c9a09ef284a59010f6d5f8110eedf9cccb0'
 HOST = 'review.glossquote.com'
 SCRIPT = 'glossquote-inspection-tools'
+# Apply these literal, pinned edits to the shared copy only. The complete digest
+# list is checked before any rewrites. Keep local zone output including seconds.
+STARTUP = {
+    'bmi-tdee-calculator/js/app.js': ('state.sexInputs.find(', 'els.sexInputs.find('),
+    'jwt-decoder/js/app.mjs': ('dateStyle: "medium",\n    timeStyle: "medium",',
+        'year: "numeric", month: "short", day: "numeric",\n'
+        '    hour: "numeric", minute: "2-digit", second: "2-digit",')
+}
 LANGUAGE_SCRIPTS = {
     'clip-path-polygon/assets/app.mjs', 'css-box-model-sizing/assets/app.mjs',
     'css-specificity/assets/texts.mjs', 'steps-easing/assets/app.mjs',
@@ -48,6 +56,32 @@ def rewrite(raw, slug, path, names):
     text = raw.decode('utf8')
     if path.endswith(('.js','.mjs')):
         require(not re.search(r'\b(localStorage|sessionStorage|indexedDB|serviceWorker|SharedWorker|BroadcastChannel|caches|document\.cookie)\b', text), 'storage requires review')
+        if slug + path in STARTUP:
+            before, after = STARTUP[slug+path]
+            require(text.count(before) == 1, 'startup patch no longer matches')
+            text = text.replace(before, after)
+            if slug == 'bmi-tdee-calculator':
+                # A unit toggle displays rounded values, but it is not a user edit.
+                # Keep each unrounded dimension until its own field is edited.
+                patches = [
+                    ('function readInputs() {', '''let convertedHeight = false, convertedWeight = false;
+for (const el of [els.heightCm, els.heightFt, els.heightIn]) {
+  el.addEventListener('input', () => { convertedHeight = false; });
+}
+for (const el of [els.weightKg, els.weightLb]) {
+  el.addEventListener('input', () => { convertedWeight = false; });
+}
+function readInputs() {'''),
+                    ('  return { sex, age, height, weight };', '''  if (convertedHeight) height = { ok: true, value: state.lastValid.heightCm };
+  if (convertedWeight) weight = { ok: true, value: state.lastValid.weightKg };
+  return { sex, age, height, weight };'''),
+                    ('    convertDisplayedValues();', '''    convertDisplayedValues();
+    convertedHeight = convertedWeight = true;''')
+                ]
+                for old, new in patches:
+                    require(text.count(old) == 1, 'unit display source changed')
+                    text = text.replace(old, new)
+            return text.encode()
         if slug + path in LANGUAGE_SCRIPTS:
             return re.sub(r'''(['"])(/(?:en/)?index\.html)\1''', lambda m: m[1]+'/'+slug+m[2]+m[1], text).encode()
         return raw
@@ -98,7 +132,7 @@ def build(archive, stage):
                 out['assets/__paths/'+slug+p] = new
                 if p.endswith(('.js','.mjs')):
                     changed_scripts.add(slug+p)
-    require(changed_scripts == LANGUAGE_SCRIPTS, 'script scope changed')
+    require(changed_scripts == LANGUAGE_SCRIPTS | set(STARTUP), 'script scope changed')
     require({f for f in out if f.startswith('assets/__sites/')} == {f for f in original if f.startswith('assets/')},'unexpected asset')
     for file, obj in [('sites.json',sites), ('wrangler.jsonc',cfg)]:
         out[file] = (json.dumps(obj, ensure_ascii=False, indent=2)+'\n').encode()
@@ -116,7 +150,8 @@ def build(archive, stage):
     manifest = {name:sha(data) for name,data in sorted(out.items())}
     with stage.with_suffix('.manifest.json').open('x',encoding='utf8',newline='\n') as stream:
         stream.write(json.dumps(manifest,indent=2)+'\n')
-    print('Tools',len(sites)-1,'files',len(out),'changed',len(out)-len(original),'language scripts',len(changed_scripts))
+    print('Tools',len(sites)-1,'files',len(out),'changed',len(out)-len(original),
+          'language scripts',len(LANGUAGE_SCRIPTS),'startup fixes',len(STARTUP))
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()

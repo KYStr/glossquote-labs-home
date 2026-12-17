@@ -101,8 +101,21 @@ for(const [host,site] of Object.entries(sites)){
       for(const m of text.matchAll(/(?:import|new URL)\(\s*['"](\.{0,2}\/[^'"]+)['"]/g))ref(m[1],'dynamic');
       if(site.overrides.includes(p)){
         const old=files.get(from).toString();
-        assert(text.includes(root+'/') && !/['"]\/(?:en\/)?index\.html['"]/.test(text));
-        assert.equal(text.replaceAll(root+'/','/'),old);
+        if(site.slug+p==='bmi-tdee-calculator/js/app.js'){
+          assert(text.includes('els.sexInputs.find(') && text.includes('convertedHeight = convertedWeight = true;'));
+          assert.equal(text.replace(/let convertedHeight = false,[\s\S]*?function readInputs/, 'function readInputs')
+            .replace(/^  if \(converted(?:Height|Weight)\).*\n/gm,'')
+            .replace('    convertedHeight = convertedWeight = true;\n',''),
+            old.replace('state.sexInputs.find(', 'els.sexInputs.find('));
+          assert(!text.includes('state.sexInputs'));
+        }else if(site.slug+p==='jwt-decoder/js/app.mjs'){
+          assert.equal(text,old.replace('dateStyle: "medium",\n    timeStyle: "medium",',
+            'year: "numeric", month: "short", day: "numeric",\n    hour: "numeric", minute: "2-digit", second: "2-digit",'));
+          assert(!text.includes('timeStyle:')&&!text.includes('dateStyle:')&&text.includes('timeZoneName: "short"'));
+        }else{
+          assert(text.includes(root+'/') && !/['"]\/(?:en\/)?index\.html['"]/.test(text));
+          assert.equal(text.replaceAll(root+'/','/'),old);
+        }
       }
       modules++;
     }
