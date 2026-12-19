@@ -1,0 +1,55 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { dateGuide, imageGuide } from './content.mjs';
+
+const read = root => readFileSync(join(root,'dist','index.html'),'utf8');
+const code = (root,name) => import(pathToFileURL(join(root,'dist','js','core',name + '.mjs')).href);
+const openings = source => source.match(/<(?:form|label|input|select|option|button|script|link|style|h[1-6]|details|a|textarea|canvas|img|video|audio|iframe)\b[^>]*>/gi);
+const controlText = source => source.match(/<(?:label|button|option|summary)\b[^>]*>[\s\S]*?<\/(?:label|button|option|summary)>/gi);
+
+export async function verify(id, base, candidate) {
+  const before = read(base), after = read(candidate);
+  const guide = id === 'date' ? dateGuide : imageGuide;
+  const href = '<a href="' + guide + '">';
+  assert.equal(after.split(href).length, 2);
+  assert.deepEqual(openings(after.replace(href,'')), openings(before));
+  assert.deepEqual(controlText(after),controlText(before));
+  assert.deepEqual(after.match(/<meta (?!name="description")[^>]*>/g),before.match(/<meta (?!name="description")[^>]*>/g));
+  assert.deepEqual(after.match(/\b(?:id|aria-[a-z-]+|role|tabindex)="[^"]*"/g),before.match(/\b(?:id|aria-[a-z-]+|role|tabindex)="[^"]*"/g));
+  assert.equal(after.match(/<title>/g)?.length,1);
+  assert.equal(after.match(/<h1\b/g)?.length,1);
+  assert.equal(after.match(/<meta name="description"/g)?.length,1);
+  assert.ok(after.includes('<link rel="canonical" href="https://' + id + '.glossquote.com/index.html">'));
+  assert.doesNotMatch(after, /\bnoindex\b|\bon[a-z]+[ \t]*=|\bping=|<base\b/i);
+  if (id === 'date') {
+    assert.match(after, /<title>日期計算機 · 日期差與加減天數｜/);
+    assert.match(after, /<h1 id="page-title">日期差與加減天數<\/h1>/);
+    assert.ok(after.includes('用日期計算機安排跨月行程'));
+    assert.ok(after.includes('2027-01-30 入住，2027-02-02 退房，兩個日期相隔 3 天，住 3 晚'));
+    assert.ok(after.includes('行程共 4 天'));
+    const {dateDifference,addDays} = await code(candidate,'calculator');
+    for (const [start,end,deltaDays,inclusiveDays] of [
+      ['2027-01-30','2027-02-02',3,4], ['2027-02-02','2027-01-30',-3,4],
+      ['2027-01-30','2027-01-30',0,1], ['2028-02-28','2028-03-01',2,3]
+    ]) {
+      const diff = dateDifference({start,end});
+      assert.ok(diff.ok);
+      assert.equal(diff.value.deltaDays,deltaDays);
+      assert.equal(diff.value.inclusiveDays,inclusiveDays);
+      assert.equal(addDays({date:start,days:String(deltaDays)}).value.iso,end);
+    }
+  } else {
+    assert.match(after, /<title>線上縮圖片，等比例縮小照片/);
+    assert.match(after, /<h1>線上縮圖片<\/h1>/);
+    for (const text of ['縮照片','2400 × 1800 px','800 × 600 px','200 kB＝200,000 bytes','200 KiB＝204,800 bytes','PNG 無法靠調整品質縮小檔案','若仍超過上限']) assert.ok(after.includes(text));
+    const {deriveDimensions} = await code(candidate,'dimensions');
+    const {normalizeTargetSize} = await code(candidate,'target-size');
+    assert.deepEqual(deriveDimensions({width:2400,height:1800,mode:'width',value:'800'}),{ok:true,value:{width:800,height:600}});
+    assert.equal(deriveDimensions({width:400,height:300,mode:'width',value:'800'}).ok,false);
+    assert.deepEqual(normalizeTargetSize('200','kB'),{ok:true,value:200000});
+    assert.deepEqual(normalizeTargetSize('200','KiB'),{ok:true,value:204800});
+    assert.equal(normalizeTargetSize('200','KB').ok,false);
+  }
+}
