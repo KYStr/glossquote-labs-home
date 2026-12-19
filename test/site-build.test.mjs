@@ -400,3 +400,51 @@ test("linked catalog and stylesheet paths, plus remote CSS, fail before either o
   for (const mode of ["preview", "production"]) verifyGeneratedTree(root, mode, expectedByMode.get(mode));
   writeFileSync(stylesheetPath, originalCssText, "utf8");
 });
+
+test("context links stay inside the three worked examples in both modes", () => {
+  const targets = new Map([
+    ["tile-boxes", "https://visuals.glossquote.com/zh-hant/works/sill/#gq-note"],
+    ["restock-packs", "https://demo.glossquote.com/guides/inventory-shortage/"],
+    ["csv-composite-key", "https://demo.glossquote.com/guides/restaurant-pos/"]
+  ]);
+  assert.deepEqual(guides.filter(g => g.context).map(g => g.slug).sort(), [...targets.keys()].sort());
+  assert.equal((4 * 3 * 0.3025).toFixed(2), "3.63");
+  assert.equal(((4 * 3 - 1) * 0.3025).toFixed(2), "3.33");
+  assert.equal(70 - 64, 6);
+  assert.equal(70 + 30 - 64, 36);
+  assert.equal(180 + 165, 345);
+  for (const mode of ["preview", "production"]) {
+    const files = expectedFilesForProject(defaultProjectRoot(), mode);
+    for (const [slug, href] of targets) {
+      for (const [path, bytes] of files) {
+        assert.equal(bytes.toString().split(`href="${href}"`).length - 1, Number(path === `guides/${slug}.html`));
+      }
+      const page = files.get(`guides/${slug}.html`).toString();
+      assert.doesNotMatch(page, /<script|<form|undefined|\[object Object\]/);
+    }
+    const room = files.get("guides/tile-boxes.html").toString();
+    assert.match(room, /12 平方公尺，約 3.63 坪.*11 平方公尺，約 3.33 坪/);
+    assert.match(files.get("guides/restock-packs.html").toString(), /70 公斤.*64 公斤.*6 公斤.*30 公斤.*36 公斤/);
+    assert.match(files.get("guides/csv-composite-key.html").toString(), /第 8 桌.*單號不同.*180 ＋ 165 ＝ 345.*不能單用桌號/);
+    assert.ok(files.get("guides/resize-image.html").toString().includes('href="https://visuals.glossquote.com/zh-hant/works/forma/"'));
+  }
+});
+
+test("context renderer rejects arbitrary destinations and escapes all prose", () => {
+  const guide = guides.find(g => g.context);
+  const original = guide.context;
+  try {
+    for (const destination of ["javascript:alert(1)", "https://example.com", "__proto__", "toString"]) {
+      guide.context = { ...original, destination };
+      assert.throws(() => expectedFilesForProject(defaultProjectRoot(), "preview"), /Unknown guide context destination/);
+    }
+    guide.context = { ...original, before: '<img src=x onerror="alert(1)">', label: '<b>link</b>', after: '<script>bad</script>' };
+    const page = expectedFilesForProject(defaultProjectRoot(), "preview").get(`guides/${guide.slug}.html`).toString();
+    assert.ok(page.includes('&lt;img src=x onerror=&quot;alert(1)&quot;&gt;'));
+    assert.ok(page.includes('&lt;b&gt;link&lt;/b&gt;'));
+    assert.ok(page.includes('&lt;script&gt;bad&lt;/script&gt;'));
+    assert.doesNotMatch(page, /<img src=x|<script|<b>/);
+  } finally {
+    guide.context = original;
+  }
+});

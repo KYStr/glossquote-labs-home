@@ -143,6 +143,17 @@ function metadata(locale, mode) {
 
 const guideFile = g => "guides/" + g.slug + ".html";
 const toolUrl = g => "https://" + g.host + ".glossquote.com/index.html";
+const contextDestinations = new Map([
+  ["room-area", "https://visuals.glossquote.com/zh-hant/works/sill/#gq-note"],
+  ["inventory-shortage", "https://demo.glossquote.com/guides/inventory-shortage/"],
+  ["restaurant-pos", "https://demo.glossquote.com/guides/restaurant-pos/"]
+]);
+function renderContext(context) {
+  if (!context) return "";
+  const href = contextDestinations.get(context.destination);
+  if (!href) throw new Error("Unknown guide context destination");
+  return `\n          <p>${escapeHtml(context.before)}<a href="${href}">${escapeHtml(context.label)}</a>${escapeHtml(context.after)}</p>`;
+}
 function renderGuide(g, available, mode, name) {
   const title = escapeHtml(g.title + "｜GlossQuote");
   const canonical = PRODUCTION_ORIGIN + "/" + guideFile(g);
@@ -193,7 +204,7 @@ function renderGuide(g, available, mode, name) {
           <p>${escapeHtml(g.example.text)}</p>` : ""}
           <h2>${escapeHtml(g.edge)}</h2>
           <p>${escapeHtml(g.note)}</p>${g.visual ? `
-          <p><a href="https://visuals.glossquote.com/zh-hant/works/${escapeHtml(g.visual.work)}/">${escapeHtml(g.visual.label)}</a>${escapeHtml(g.visual.text)}</p>` : ""}
+          <p><a href="https://visuals.glossquote.com/zh-hant/works/${escapeHtml(g.visual.work)}/">${escapeHtml(g.visual.label)}</a>${escapeHtml(g.visual.text)}</p>` : ""}${renderContext(g.context)}
           ${link}
         </article>
         ${next ? `<aside><strong>延伸閱讀</strong><br><a href="/${guideFile(next)}">${escapeHtml(next.title)}</a></aside>` : ""}
