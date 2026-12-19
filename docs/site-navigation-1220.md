@@ -4,6 +4,10 @@
 
 可修改 scripts/site.mjs、test/site-build.test.mjs 和本次維護文件。僅在首頁內容後面加入一組具名導覽，使用既有的響應式列表與靜態連結。只連到繁中的 https://demo.glossquote.com/ 與 https://visuals.glossquote.com/zh-hant/，英文用 https://demo.glossquote.com/?lang=en 與 https://visuals.glossquote.com/en/。不進入私人工作區，不載入其他網站的程式或資料。
 
+## 建置檢查補充
+
+首次試建置發現 scripts/check.mjs 另有獨立的首頁連結清單，拒絕了這四個預定的同站群入口。因此連結測試範圍補入該檔案，只能逐語言核對上述兩個固定 HTTPS 目的地及各自的數量。原有清單、未允許的外站和私人網址限制都要保留。驗收條件和公開檔案範圍不變。另以反例確認錯語言、重複與非公開網址都不能通過。
+
 ## 固定驗收要求
 
 1. **scope**　Only index.html and en/index.html may change in each build, with one dedicated navigation block each.

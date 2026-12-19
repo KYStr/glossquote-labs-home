@@ -9,6 +9,40 @@ import { generateSiteFiles } from "../scripts/site.mjs";
 
 const originalCatalog = JSON.parse(readFileSync(new URL("../catalog.json", import.meta.url), "utf8"));
 
+test("each home links to both public directories in the reader's language", () => {
+  const destinations = [
+    ["index.html", "更多 GlossQuote 網站", "範例資料",
+      ["https://demo.glossquote.com/", "https://visuals.glossquote.com/zh-hant/"], ["點餐", "選配鍵盤"]],
+    ["en/index.html", "More from GlossQuote", "sample data",
+      ["https://demo.glossquote.com/?lang=en", "https://visuals.glossquote.com/en/"], ["inventory", "custom keyboards"]]
+  ];
+  for (const mode of ["preview", "production"]) {
+    const files = expectedFilesForProject(defaultProjectRoot(), mode);
+    for (const [file, title, notice, expected, labels] of destinations) {
+      const home = files.get(file).toString();
+      const nav = home.match(/<nav class="guide-index" aria-labelledby="more-sites-title">[\s\S]+?<\/nav>/)?.[0];
+      assert.ok(nav, file);
+      assert.equal(occurrences(home, 'id="more-sites-title"'), 1);
+      assert.equal(occurrences(home, 'aria-labelledby="more-sites-title"'), 1);
+      assert.ok(nav.includes(`<h2 id="more-sites-title">${title}</h2>`) && nav.includes(notice));
+      assert.ok(home.indexOf(nav) > home.indexOf("</main>") && home.indexOf(nav) < home.indexOf("<footer"));
+      const links = [...nav.matchAll(/<li><a href="([^"]+)">([^<]+)<\/a><\/li>/g)];
+      assert.equal(occurrences(nav, "<a "), 2);
+      assert.deepEqual(links.map(link => link[1]), expected);
+      for (const [i, link] of links.entries()) {
+        assert.equal(occurrences(home, `href="${link[1]}"`), 1);
+        assert.ok(link[2].includes(labels[i]));
+      }
+      assert.doesNotMatch(nav, /<(?:script|iframe|img|form|input|style|link)\b|\b(?:on\w+|target|hidden|tabindex|style)=/i);
+    }
+    for (const [path, body] of files) {
+      if (path.endsWith(".html") && !destinations.some(([home]) => home === path)) {
+        assert.ok(!body.toString().includes("more-sites-title"), path);
+      }
+    }
+  }
+});
+
 test("both locales and guides share reviewed, passive, same-origin icons", () => {
   for (const mode of ["preview","production"]) {
     const files = expectedFilesForProject(defaultProjectRoot(),mode);

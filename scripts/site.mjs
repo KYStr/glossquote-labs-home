@@ -31,6 +31,10 @@ const COPY = Object.freeze({
     localQuestion: "這個首頁會替我計算嗎？",
     localAnswer: "不會。請開啟對應工具，在工具頁面輸入資料並查看計算規則。",
     backToTools: "回到工具",
+    moreSites: "更多 GlossQuote 網站",
+    studioLink: "試用商業系統，練習點餐、美髮預約和進銷存",
+    visualsLink: "探索互動作品，試擺家具、估算裝修費或選配鍵盤",
+    siteNotice: "各網站的資料處理方式不同。試用時請使用範例資料。",
     toTop: "回到頁首",
   },
   en: {
@@ -55,6 +59,10 @@ const COPY = Object.freeze({
     localQuestion: "Does this homepage calculate anything?",
     localAnswer: "No. Open a tool to enter your values and read the calculation rules on its page.",
     backToTools: "Back to tools",
+    moreSites: "More from GlossQuote",
+    studioLink: "Try business software for orders, salon appointments and inventory",
+    visualsLink: "Explore interactive sites for room layouts, renovation costs and custom keyboards",
+    siteNotice: "Each site handles data separately. Use sample data when trying a demo.",
     toTop: "Back to top",
   }
 });
@@ -309,6 +317,15 @@ function renderPage(locale, mode, tools, available) {
           </div>
         </section>
       </main>
+
+      <nav class="guide-index" aria-labelledby="more-sites-title">
+        <h2 id="more-sites-title">${escapeHtml(copy.moreSites)}</h2>
+        <ul>
+          <li><a href="${locale === "zh" ? "https://demo.glossquote.com/" : "https://demo.glossquote.com/?lang=en"}">${escapeHtml(copy.studioLink)}</a></li>
+          <li><a href="${locale === "zh" ? "https://visuals.glossquote.com/zh-hant/" : "https://visuals.glossquote.com/en/"}">${escapeHtml(copy.visualsLink)}</a></li>
+        </ul>
+        <p class="guide-hint">${escapeHtml(copy.siteNotice)}</p>
+      </nav>
 
       <footer class="site-footer">
         <span>GlossQuote</span>
