@@ -23,7 +23,7 @@ test("both locales and guides share reviewed, passive, same-origin icons", () =>
     const ico=files.get("favicon.ico");
     assert.deepEqual([ico.readUInt16LE(2),ico.readUInt16LE(4),ico[6],ico[22],ico[38]],[1,3,16,32,48]);
     const pages = [...files.keys()].filter(k=>k.endsWith(".html"));
-    assert.equal(pages.length,12);
+    assert.equal(pages.length,13);
     for (const page of pages) {
       const html=files.get(page).toString();
       assert.equal(occurrences(html,'rel="icon"'),2);
@@ -46,8 +46,11 @@ test("tampering with a favicon stops both source and output checks", t=>{
 
 test("date counts cover cross-year, same-day, leap day and metre equivalents",()=>{
   const dates=guides.find(g=>g.host==="date");
-  for(const [index,[a,b]] of [["2026-12-30","2027-01-02"],["2027-01-02","2027-01-02"],["2028-02-28","2028-03-01"]].entries()){
+  const ranges = [["2026-12-30","2027-01-02"],["2027-01-02","2027-01-02"],["2027-02-28","2027-03-01"],["2028-02-28","2028-03-01"]];
+  assert.equal(dates.rows.length, ranges.length);
+  for(const [index,[a,b]] of ranges.entries()){
     const diff=(Date.parse(b)-Date.parse(a))/86400000;
+    assert.equal(dates.rows[index][0], (a+" 至 "+b).replaceAll("-","/"));
     assert.ok(dates.rows[index][1].includes("相隔 "+diff+" 天，含起訖日共 "+(diff+1)+" 天"));
   }
   for(const [key,text] of guides.find(g=>g.host==="units").rows) {
@@ -57,7 +60,7 @@ test("date counts cover cross-year, same-day, leap day and metre equivalents",()
 });
 
 test("published guides are linked, unique and indexable only on the live site", () => {
-  assert.equal(guides.length, 10);
+  assert.equal(guides.length, 11);
   for (const key of ["title","slug","summary","host"]) assert.equal(new Set(guides.map(g=>g[key])).size, guides.length);
   for (const mode of ["production","preview"]) {
     const files = generateSiteFiles({catalogInput: JSON.stringify(originalCatalog), mode, cssText: "body {}", icons: readIcons(defaultProjectRoot())});
@@ -112,6 +115,59 @@ test("length guide explains equivalent units and usable conversions before the s
     assert.ok(page.includes('property="og:description" content="' + guide.summary + '"'));
     assert.doesNotMatch(page, /<script|<form|undefined/);
     assert.equal([...files].filter(([path, html]) => path.endsWith(".html") && html.toString().includes(guide.example.heading)).length, 1);
+  }
+});
+
+test("calendar examples distinguish reversed dates, lead time and counting today as day one", () => {
+  const date = guides.find(g => g.slug === "date-calculator-days");
+  assert.match(date.use.at(-1), /交換日期.*−3 天.*仍是 4 天/);
+  assert.ok(date.example.text.includes("輸入 -7"));
+  const offset = (start, days) => new Date(Date.parse(start) + days * 86400000).toISOString().slice(0, 10);
+  for (const start of ["2027-03-01", "2028-03-01"]) {
+    assert.ok(date.example.text.includes(start));
+    assert.ok(date.example.text.includes(offset(start, -7)));
+  }
+  for (const days of [6, 7]) {
+    const [, month, day] = offset("2026-12-30", days).split("-").map(Number);
+    assert.ok(date.note.includes(`${month} 月 ${day} 日`));
+  }
+});
+
+test("image examples use the selected axis, byte units and original pixels for printing", () => {
+  const image = guides.find(g => g.slug === "resize-image");
+  const cases = [[3000, 2000, "寬"], [2000, 3000, "寬"], [2000, 3000, "最長邊"]];
+  assert.equal(image.rows.length, cases.length);
+  for (const [i, [width, height, axis]] of cases.entries()) {
+    const factor = 1200 / (axis === "寬" ? width : Math.max(width, height));
+    assert.ok(image.rows[i][0].endsWith(`${width} × ${height}`));
+    assert.equal(image.rows[i][1], `選「${axis}」，得到 ${width * factor} × ${height * factor}`);
+  }
+  const number = n => n.toLocaleString("en-US");
+  assert.ok(image.example.heading.includes(number(201000)));
+  assert.ok(image.example.text.includes(`200 kB 是 ${number(200 * 1000)} bytes`));
+  assert.ok(image.example.text.includes(`超出 ${number(201000 - 200 * 1000)} bytes`));
+  assert.ok(image.example.text.includes(`200 KiB，上限是 ${number(200 * 1024)} bytes`));
+  assert.match(image.note, /超過上限時無法下載.*JPEG.*白色.*PNG/);
+  for (const width of [3000, 1200]) assert.ok(image.visual.text.includes(`${width / 10} PPI`));
+});
+
+test("date and image instructions are accessible without scripts in both builds", () => {
+  const visual = "https://visuals.glossquote.com/zh-hant/works/forma/";
+  for (const mode of ["preview", "production"]) {
+    const files = expectedFilesForProject(defaultProjectRoot(), mode);
+    for (const [slug, host, count] of [["date-calculator-days", "date", 3], ["resize-image", "images", 4]]) {
+      const page = files.get("guides/" + slug + ".html").toString();
+      assert.match(page, /<ol><li>.*<\/li><\/ol>/u);
+      assert.equal(occurrences(page, "<li>"), count);
+      assert.equal(occurrences(page, `href="https://${host}.glossquote.com/index.html"`), 2);
+      assert.equal(occurrences(page, visual), Number(host === "images"));
+      assert.doesNotMatch(page, /<script|<form|undefined|\[object Object\]/);
+    }
+    const image = files.get("guides/resize-image.html").toString();
+    assert.match(image, /縮放基準.*最長邊.*目標尺寸.*設定容量上限.*產生圖片.*下載圖片/);
+    assert.ok(image.includes('href="/guides/photo-print-ppi.html"'));
+    assert.ok(files.get("guides/photo-print-ppi.html").toString().includes('href="/guides/resize-image.html"'));
+    assert.equal([...files.values()].filter(bytes => bytes.toString().includes(visual)).length, 1);
   }
 });
 

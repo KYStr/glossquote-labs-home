@@ -147,6 +147,9 @@ function renderGuide(g, available, mode, name) {
   const title = escapeHtml(g.title + "｜GlossQuote");
   const canonical = PRODUCTION_ORIGIN + "/" + guideFile(g);
   const next = available.find(x => x.slug === g.related);
+  const instructions = Array.isArray(g.use)
+    ? `<ol>${g.use.map(step => `<li>${escapeHtml(step)}</li>`).join("")}</ol>`
+    : `<p>${escapeHtml(g.use)}</p>`;
   const link = `<a class="primary-action" href="${toolUrl(g)}">開啟${escapeHtml(name)}</a>`;
   return `<!doctype html>
 <html lang="zh-Hant">
@@ -185,11 +188,12 @@ function renderGuide(g, available, mode, name) {
             <dl>${g.rows.map(([key, value]) => `<div><dt>${escapeHtml(key)}</dt><dd>${escapeHtml(value)}</dd></div>`).join("")}</dl>
           </figure>
           <h2>跟著範例試一次</h2>
-          <p>${escapeHtml(g.use)}</p>${g.example ? `
+          ${instructions}${g.example ? `
           <h2>${escapeHtml(g.example.heading)}</h2>
           <p>${escapeHtml(g.example.text)}</p>` : ""}
           <h2>${escapeHtml(g.edge)}</h2>
-          <p>${escapeHtml(g.note)}</p>
+          <p>${escapeHtml(g.note)}</p>${g.visual ? `
+          <p><a href="https://visuals.glossquote.com/zh-hant/works/${escapeHtml(g.visual.work)}/">${escapeHtml(g.visual.label)}</a>${escapeHtml(g.visual.text)}</p>` : ""}
           ${link}
         </article>
         ${next ? `<aside><strong>延伸閱讀</strong><br><a href="/${guideFile(next)}">${escapeHtml(next.title)}</a></aside>` : ""}
