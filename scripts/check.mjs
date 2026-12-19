@@ -75,8 +75,14 @@ try {
       const inspectionUrl = `https://review.glossquote.com/${name}`;
       assert.equal(html.includes(`href="${inspectionUrl}"`), true, "inspection link must match the page language");
       const hrefs = [...html.matchAll(/\shref="([^"]+)"/gu)].map((match) => match[1]);
+      const directories = name === "en/index.html"
+        ? ["https://demo.glossquote.com/?lang=en", "https://visuals.glossquote.com/en/"]
+        : ["https://demo.glossquote.com/", "https://visuals.glossquote.com/zh-hant/"];
+      for (const url of directories) {
+        assert.equal(hrefs.filter((href) => href === url).length, 1, `expected one directory link to ${url} in ${name}`);
+      }
       for (const href of hrefs) {
-        if (/^https?:/u.test(href)) assert.equal(permittedExternalUrls.has(href), true, `unexpected external URL in ${name}`);
+        if (/^https?:/u.test(href)) assert.equal(permittedExternalUrls.has(href) || directories.includes(href), true, `unexpected external URL in ${name}`);
       }
     }
   }
