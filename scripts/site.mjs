@@ -185,7 +185,9 @@ function renderGuide(g, available, mode, name) {
             <dl>${g.rows.map(([key, value]) => `<div><dt>${escapeHtml(key)}</dt><dd>${escapeHtml(value)}</dd></div>`).join("")}</dl>
           </figure>
           <h2>跟著範例試一次</h2>
-          <p>${escapeHtml(g.use)}</p>
+          <p>${escapeHtml(g.use)}</p>${g.example ? `
+          <h2>${escapeHtml(g.example.heading)}</h2>
+          <p>${escapeHtml(g.example.text)}</p>` : ""}
           <h2>${escapeHtml(g.edge)}</h2>
           <p>${escapeHtml(g.note)}</p>
           ${link}

@@ -84,6 +84,37 @@ test("published guides are linked, unique and indexable only on the live site", 
   }
 });
 
+test("length guide explains equivalent units and usable conversions before the shopping example", () => {
+  const guide = guides.find(g => g.slug === "metres-to-centimetres");
+  assert.equal(guide.title, "1 米是幾公分？公尺、公分和毫米換算表");
+  assert.match(guide.summary, /^1 米就是 1 公尺，等於 100 公分或 1000 毫米/);
+  const metres = guide.rows.map(([label]) => parseFloat(label));
+  assert.deepEqual(metres, [...new Set(metres)].sort((a, b) => a - b));
+  for (const value of [0.5, 1, 1.5, 1.8, 2, 15, 50]) assert.ok(metres.includes(value));
+  const clothCm = 135 + 2 * 15;
+  const orderCm = Math.ceil(clothCm / 10) * 10;
+  assert.ok(guide.example.text.includes(`${clothCm} ÷ 100 ＝ ${clothCm / 100} 米`));
+  assert.ok(guide.example.text.includes(`買 ${orderCm / 100} 米就夠，還會多出 ${orderCm - clothCm} 公分`));
+  for (const mode of ["preview","production"]) {
+    const files = generateSiteFiles({catalogInput: JSON.stringify(originalCatalog), mode, cssText: "body {}", icons: readIcons(defaultProjectRoot())});
+    const page = files.get("guides/metres-to-centimetres.html").toString();
+    const article = page.split("<article>")[1].split("</article>")[0];
+    const parts = [guide.summary, guide.question, guide.method, "<figure>", "1500 公分 ＝ 15000 毫米",
+      "互換單位", "165 公分等於 1.65 公尺", guide.example.heading, guide.example.text, guide.edge];
+    let last = -1;
+    for (const part of parts) {
+      const position = article.indexOf(part);
+      assert.ok(position > last, part);
+      last = position;
+    }
+    assert.equal(article.split('href="https://units.glossquote.com/index.html"').length, 3);
+    assert.ok(page.includes('name="description" content="' + guide.summary + '"'));
+    assert.ok(page.includes('property="og:description" content="' + guide.summary + '"'));
+    assert.doesNotMatch(page, /<script|<form|undefined/);
+    assert.equal([...files].filter(([path, html]) => path.endsWith(".html") && html.toString().includes(guide.example.heading)).length, 1);
+  }
+});
+
 test("worked examples agree with the published guide text", () => {
   const byHost = host => guides.find(g=>g.host===host);
   assert.ok(byHost("printsize").method.includes(String(Math.ceil(300/25.4*300))));
