@@ -198,7 +198,7 @@ test("date and image instructions are accessible without scripts in both builds"
       assert.doesNotMatch(page, /<script|<form|undefined|\[object Object\]/);
     }
     const image = files.get("guides/resize-image.html").toString();
-    assert.match(image, /縮放基準.*最長邊.*目標尺寸.*設定容量上限.*產生圖片.*下載圖片/);
+    assert.match(image, /縮放基準.*最長邊.*目標尺寸.*設定容量上限.*嘗試壓到容量上限.*下載圖片/);
     assert.ok(image.includes('href="/guides/photo-print-ppi.html"'));
     assert.ok(files.get("guides/photo-print-ppi.html").toString().includes('href="/guides/resize-image.html"'));
     assert.equal([...files.values()].filter(bytes => bytes.toString().includes(visual)).length, 1);
@@ -480,5 +480,20 @@ test("context renderer rejects arbitrary destinations and escapes all prose", ()
     assert.doesNotMatch(page, /<img src=x|<script|<b>/);
   } finally {
     guide.context = original;
+  }
+});
+
+
+test("image capacity instructions match the selected format and limit state", () => {
+  for (const mode of ["preview", "production"]) {
+    const page = expectedFilesForProject(defaultProjectRoot(), mode).get("guides/resize-image.html").toString();
+    assert.ok(page.includes('按「嘗試壓到容量上限」，查看實際尺寸和容量'));
+    assert.ok(page.includes('PNG 按「產生並核對容量」，只檢查一次'));
+    assert.ok(page.includes('未開啟容量上限時，按「產生圖片」'));
+    assert.ok(page.includes('瀏覽器支援的 WebP 可沿用上述 JPEG 步驟'));
+    assert.ok(page.includes('符合上限後才可按「下載圖片」'));
+    assert.ok(!page.includes('按「產生圖片」，核對實際尺寸和容量'));
+    assert.ok(!page.includes('；'));
+    assert.equal(page.split('「嘗試壓到容量上限」').length - 1, 1);
   }
 });
