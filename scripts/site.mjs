@@ -152,6 +152,7 @@ function metadata(locale, mode) {
 const guideFile = g => "guides/" + g.slug + ".html";
 const toolUrl = g => "https://" + g.host + ".glossquote.com/index.html";
 const contextDestinations = new Map([
+  ["poster-size", "https://visuals.glossquote.com/zh-hant/works/afterimage-press/#gq-note"],
   ["room-area", "https://visuals.glossquote.com/zh-hant/works/sill/#gq-note"],
   ["inventory-shortage", "https://demo.glossquote.com/guides/inventory-shortage/"],
   ["restaurant-pos", "https://demo.glossquote.com/guides/restaurant-pos/"]
