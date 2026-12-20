@@ -5,6 +5,7 @@ import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { dateHtml, imageHtml, dateChecker, dateContract } from './content.mjs';
+import { calendarHtml, calendarApp, calendarChecks } from './calendar.mjs';
 import { verify } from './verify.mjs';
 
 const repo = fileURLToPath(new URL('../../', import.meta.url));
@@ -16,7 +17,14 @@ const tools = [
     id: 'date', slug: 'date-calculator', tree: 'e266742f11a89da43898bd7c1d7dcec0f62405ba',
     before: '42a57976f47d126ee2ef7cd008039c35565254f617ef51a4abde3b4f48c0a226',
     args: ['--production','--cloudflare','--site-url','https://date.glossquote.com/'],
-    patches: {'public/index.html': dateHtml, 'scripts/check.mjs': dateChecker, 'test/ui-contract.test.mjs': dateContract}
+    patches: {
+      'public/index.html': text => calendarHtml(dateHtml(text), 'zh-Hant'),
+      'public/en/index.html': text => calendarHtml(text, 'en'),
+      'public/js/app.mjs': calendarApp,
+      'scripts/check.mjs': dateChecker,
+      'test/ui-contract.test.mjs': dateContract,
+      'test/app-interactions.test.mjs': calendarChecks
+    }
   },
   {
     id: 'images', slug: 'image-resizer', tree: '9d91c1c95da756808bfe6d2534a08f3730418c89',
@@ -100,7 +108,8 @@ for (const tool of tools) {
   if (tool.id === 'images') run(after,['scripts/verify-release.mjs']);
   const output = hashes(join(after,'dist'));
   assert.deepEqual(Object.keys(input).sort(), Object.keys(output).sort());
-  assert.deepEqual(Object.keys(input).filter(k => input[k] !== output[k]), ['index.html']);
+  const changed = tool.id === 'date' ? ['en/index.html', 'index.html', 'js/app.mjs'] : ['index.html'];
+  assert.deepEqual(Object.keys(input).filter(k => input[k] !== output[k]).sort(), changed);
   await verify(tool.id, base, after);
   manifest[tool.id] = {tree:tool.tree,input,output};
   console.log(tool.id + ' checked ' + Object.keys(output).length + ' files, index.html ' + output['index.html']);
