@@ -29,6 +29,13 @@ export async function verify(id, base, candidate) {
     assert.ok(after.includes('用日期計算機安排跨月行程'));
     assert.ok(after.includes('2027-01-30 入住，2027-02-02 退房，兩個日期相隔 3 天，住 3 晚'));
     assert.ok(after.includes('行程共 4 天'));
+    const english = root => readFileSync(join(root, 'dist', 'en', 'index.html'), 'utf8');
+    const en = english(candidate);
+    assert.match(after, /<p><strong>兩個日期相隔幾年幾個月又幾天？<\/strong>.*每滿 12 個月算 1 年/);
+    assert.match(after, /<p>從 2026 年 1 月 31 日起算.*1 個月又 30 天，3 月 31 日才滿 2 個月。<\/p>/);
+    assert.match(en, /<p><strong>How many years, months and days are between two dates\?<\/strong>.*12 months/);
+    assert.match(en, /<p>Starting on 31 January 2026.*1 month and 30 days later.*2 full months on 31 March\.<\/p>/);
+    assert.equal(en.replace(/<p><strong>How many years[^<]+<\/strong>[^<]+<\/p>\s+<p>Starting on 31 January 2026[^<]+<\/p>\s+/, ''), english(base));
     const {dateDifference,addDays} = await code(candidate,'calculator');
     for (const [start,end,deltaDays,inclusiveDays] of [
       ['2027-01-30','2027-02-02',3,4], ['2027-02-02','2027-01-30',-3,4],

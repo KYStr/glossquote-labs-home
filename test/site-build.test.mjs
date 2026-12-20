@@ -189,6 +189,10 @@ test("date and image instructions are accessible without scripts in both builds"
   const visual = "https://visuals.glossquote.com/zh-hant/works/forma/";
   for (const mode of ["preview", "production"]) {
     const files = expectedFilesForProject(defaultProjectRoot(), mode);
+    const dates = files.get("guides/date-calculator-days.html").toString();
+    assert.ok(dates.includes("當月沒有這一天就算到月底"));
+    assert.match(dates, /2025-01-15 到 2026-03-17 相隔 1 年 2 個月又 2 天，合計 14 個月又 2 天/);
+    assert.ok(dates.includes("相隔 0 個月又 3 天"));
     for (const [slug, host, count] of [["date-calculator-days", "date", 3], ["resize-image", "images", 4]]) {
       const page = files.get("guides/" + slug + ".html").toString();
       assert.match(page, /<ol><li>.*<\/li><\/ol>/u);
