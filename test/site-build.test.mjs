@@ -211,7 +211,7 @@ test("date and image instructions are accessible without scripts in both builds"
 
 test("worked examples agree with the published guide text", () => {
   const byHost = host => guides.find(g=>g.host===host);
-  assert.ok(byHost("printsize").method.includes(String(Math.ceil(300/25.4*300))));
+  assert.ok(byHost("printsize").example.text.includes(String(Math.ceil(300/25.4*300))));
   assert.ok(byHost("tiles").rows[2][1].includes(Math.ceil(11*1.1/0.36/4)+" 箱"));
   assert.ok(byHost("cuts").rows[0][1].includes((2400-2*5-3*790-2*3)+" mm"));
   assert.ok(byHost("hours").summary.includes(((80+375-45)/60).toFixed(2)));
@@ -439,8 +439,9 @@ test("linked catalog and stylesheet paths, plus remote CSS, fail before either o
   writeFileSync(stylesheetPath, originalCssText, "utf8");
 });
 
-test("context links stay inside the three worked examples in both modes", () => {
+test("context links stay inside the four worked examples in both modes", () => {
   const targets = new Map([
+    ["photo-print-ppi", "https://visuals.glossquote.com/zh-hant/works/afterimage-press/#gq-note"],
     ["tile-boxes", "https://visuals.glossquote.com/zh-hant/works/sill/#gq-note"],
     ["restock-packs", "https://demo.glossquote.com/guides/inventory-shortage/"],
     ["csv-composite-key", "https://demo.glossquote.com/guides/restaurant-pos/"]
@@ -499,5 +500,21 @@ test("image capacity instructions match the selected format and limit state", ()
     assert.ok(!page.includes('按「產生圖片」，核對實際尺寸和容量'));
     assert.ok(!page.includes('；'));
     assert.equal(page.split('「嘗試壓到容量上限」').length - 1, 1);
+  }
+});
+
+test("4x6 photo guide derives print sizes and centered phone crop in both modes", () => {
+  const height = 4032 * 2 / 3;
+  const lost = 3024 - height;
+  for (const mode of ["preview", "production"]) {
+    const html = expectedFilesForProject(defaultProjectRoot(), mode).get("guides/photo-print-ppi.html").toString();
+    const lead = html.match(/<p class="guide-answer">([^<]+)<[/]p>/)[1];
+    assert.ok(lead.startsWith("4×6 照片尺寸"));
+    for (const text of [`${4 * 2.54} × ${6 * 2.54} 公分`, `直式需要 ${4 * 300} × ${6 * 300}`,
+      `橫式則是 ${6 * 300} × ${4 * 300}`, "300 PPI", "店家實際裁切尺寸"]) assert.ok(lead.includes(text), text);
+    for (const text of ["4032 × 3024", `4032 × ${height}`, `共少了 ${lost}`, `各裁掉 ${lost / 2}`,
+      "左右留白", "保留原圖", `1200 ÷ 6 ＝ ${1200 / 6} PPI`, "30 × 24", "3544", "254 PPI",
+      "A3、A2 海報的成品與出血尺寸"]) assert.ok(html.includes(text), text);
+    assert.equal(html.split('href="https://printsize.glossquote.com/index.html"').length - 1, 2);
   }
 });
