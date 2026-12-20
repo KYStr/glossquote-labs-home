@@ -1,22 +1,30 @@
 # Image capacity instruction checks
 
-Source: e6a96baabc5738341a8913e94e8dbfc4fd467917. Node 24.14.0 / npm 11.9.0, Windows, 2026-12-20.
+Based on e6a96baabc5738341a8913e94e8dbfc4fd467917. Checked on Windows with Node 24.14.0 and npm 11.9.0 on 2026-12-20.
 
-The JPEG 200 kB path now says to choose JPEG, enable capacity, enter 200 kB, press 「嘗試壓到容量上限」, and inspect dimensions/capacity before downloading. Both pages distinguish supported WebP (same attempt button), PNG (「產生並核對容量」, one check), and disabled capacity (「產生圖片」). Existing examples and failure advice remain.
+## IMG-01 revision
 
-Verified the actual fixed source app.mjs render branch and zh-Hant locale. Tool verifier imports the built locale and checks the real app branch against all three labels. Site regression checks exact instructions and rejects the old capped-flow wording. Existing image tests cover target search and blocked downloads. Browser testing by this maker: NOT_RUN; independent primary supplied production observation and owns independent review/release. No self review or deployment.
+Read the independent review at ad6f4514e6c80f9dc49beaa9a0f4682f419ee51b, docs/reviews/tw-image-limit-copy-1220.md. Resumed the same task and claim at registry revision 2192 and read back working. Shortened the same three text fragments. The JPEG 200 kB path leads with the attempt button and allows download only after success. Supported WebP follows the JPEG steps. PNG gets one check. Unlimited mode uses its own action. Each action label appears once per page where practical. New instructions have no semicolons or explanatory colons. Existing dimensions, byte examples, transparency advice and links remain.
 
-Commands (all final runs exit 0):
+Verified the fixed source app.mjs render branch and zh-Hant locale. Tool verification imports the built locale and checks the actual app branch against all three labels. Regression assertions reject the old capped-flow instruction, duplicated attempt labels and semicolons in the new instructions. Existing image tests cover target search and blocked downloads. Maker browser testing remains NOT_RUN. The primary supplies production observations and performs independent review and release.
 
-- npm test: 88/88. An initial site test correctly failed because its old expectation required the incorrect label; updated that assertion and reran the full suite.
-- npm run check: source/static/SEO/hosting pass.
-- npm run build:preview; npm run check:generated:preview: 20 files exact.
-- npm run build:production; npm run check:generated:production: 21 files exact.
-- node scripts/tool-pages/build.mjs <fresh baseline output> and <separate fresh candidate output>: date 58/58, images 38/38, release verifier and added label assertions pass. Both build fixed legacy sources from raw Git blobs.
-- git diff --check: clean.
+## Final verification
 
-Exact SHA-256 comparisons against base output: preview and production change only guides/resize-image.html. Date tool: all 12 files identical. Image tool: only index.html changes among 17 files. Both guide heads and image head are byte-identical; titles, descriptions, canonical and SEO metadata stay unchanged. UI, JS/CSS, English and other guides are unchanged. Generated tool manifest JSON necessarily records the new image index hash; it is build evidence only, not a deployed product file. No manifest/hash differences within public output.
+All final commands exited 0.
 
-Image index SHA-256: before 596efa38f3eb0dd1eb9fb39569da695b98b2e1891661628a12de11cd521f678c; after 9e6bdd3ea511f56009bf1b9cbd1675b27c05f310099e57533aa89020d0a9cf74.
+- npm test passed 88 of 88 tests.
+- npm run check passed source, static, SEO and hosting checks.
+- npm run build:preview and npm run check:generated:preview matched all 20 files.
+- npm run build:production and npm run check:generated:production matched all 21 files.
+- node scripts/tool-pages/build.mjs in a fresh revision-final-tools output passed 58 date tests and 38 image tests, the release verifier and label assertions. Fixed legacy files were reconstructed from Git blobs.
+- git diff --check passed.
 
-Release handoff: primary independently reviews this fixed candidate, merges and rebuilds the two hosts through existing release gates. Rollback: rebuild the fixed base. Post-release: confirm JPEG enabled-cap button, PNG one-check button, supported WebP state, no-limit state and success-only download on the exact deployed pages.
+An initial new punctuation assertion checked the entire tool page and caught existing unchanged semicolons. Restricted it to the changed instruction paragraph and reran the complete tool build in a separate fresh output.
+
+SHA-256 comparisons against base show only guides/resize-image.html changes in both site modes. All 12 date tool files match. Only index.html changes among the 17 image tool files. Guide heads in both modes and the image tool head match byte for byte. UI, assets, English, date and other guides match. Generated tool manifest evidence records the new image index hash outside deployed output.
+
+The image index hash changed from 596efa38f3eb0dd1eb9fb39569da695b98b2e1891661628a12de11cd521f678c to bc829db8baf8713a8559dea89d168fa2f222d51dae9e7a80441bf864b1fc4c9a.
+
+## Handoff
+
+The primary independently reviews the fixed candidate, merges and rebuilds both hosts through existing release gates. Rollback rebuilds the fixed base. After release, check the JPEG and supported WebP capacity action, PNG single-check action, unlimited action and success-only download on the exact deployed pages. This maker performed no deployment or self review.

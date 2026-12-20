@@ -487,11 +487,13 @@ test("context renderer rejects arbitrary destinations and escapes all prose", ()
 test("image capacity instructions match the selected format and limit state", () => {
   for (const mode of ["preview", "production"]) {
     const page = expectedFilesForProject(defaultProjectRoot(), mode).get("guides/resize-image.html").toString();
-    assert.ok(page.includes('按「嘗試壓到容量上限」，核對實際尺寸和容量'));
-    assert.ok(page.includes('PNG 則是「產生並核對容量」，只檢查一次'));
-    assert.ok(page.includes('未開啟容量上限時，按鈕是「產生圖片」'));
-    assert.ok(page.includes('JPEG 與瀏覽器支援的 WebP'));
-    assert.ok(page.includes('符合上限後才會出現可用的「下載圖片」'));
+    assert.ok(page.includes('按「嘗試壓到容量上限」，查看實際尺寸和容量'));
+    assert.ok(page.includes('PNG 按「產生並核對容量」，只檢查一次'));
+    assert.ok(page.includes('未開啟容量上限時，按「產生圖片」'));
+    assert.ok(page.includes('瀏覽器支援的 WebP 可沿用上述 JPEG 步驟'));
+    assert.ok(page.includes('符合上限後才可按「下載圖片」'));
     assert.ok(!page.includes('按「產生圖片」，核對實際尺寸和容量'));
+    assert.ok(!page.includes('；'));
+    assert.equal(page.split('「嘗試壓到容量上限」').length - 1, 1);
   }
 });
