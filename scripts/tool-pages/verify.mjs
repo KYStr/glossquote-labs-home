@@ -44,6 +44,14 @@ export async function verify(id, base, candidate) {
     assert.match(after, /<title>線上縮圖片，等比例縮小照片/);
     assert.match(after, /<h1>線上縮圖片<\/h1>/);
     for (const text of ['縮照片','2400 × 1800 px','800 × 600 px','200 kB＝200,000 bytes','200 KiB＝204,800 bytes','PNG 無法靠調整品質縮小檔案','若仍超過上限']) assert.ok(after.includes(text));
+    const { strings } = await import(pathToFileURL(join(candidate,'dist/js/locales/zh-Hant.mjs')).href);
+    assert.equal(strings.generate, '產生圖片');
+    assert.equal(strings.generateTry, '嘗試壓到容量上限');
+    assert.equal(strings.generateLimit, '產生並核對容量');
+    const app = readFileSync(join(candidate,'dist/js/app.mjs'),'utf8');
+    assert.ok(app.includes("limited?(state.settings.mime==='image/png'?t.generateLimit:t.generateTry):t.generate"));
+    for (const text of ['按「嘗試壓到容量上限」後看實際大小，符合上限才可按「下載圖片」', '瀏覽器支援的 WebP', 'PNG 則按「產生並核對容量」，只檢查一次', '未開啟容量上限時，按鈕是「產生圖片」']) assert.ok(after.includes(text));
+    assert.ok(!after.includes('按「產生圖片」後看實際大小'));
     const {deriveDimensions} = await code(candidate,'dimensions');
     const {normalizeTargetSize} = await code(candidate,'target-size');
     assert.deepEqual(deriveDimensions({width:2400,height:1800,mode:'width',value:'800'}),{ok:true,value:{width:800,height:600}});
