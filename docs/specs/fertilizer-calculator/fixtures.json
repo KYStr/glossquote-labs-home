@@ -1,0 +1,1205 @@
+{
+  "schemaVersion": 1,
+  "specId": "spec-fertilizer-calculator-20261130",
+  "slug": "fertilizer-calculator",
+  "productChecks": "NOT_RUN",
+  "cases": [
+    {
+      "id": "balanced-15-15-15",
+      "kind": "core",
+      "purpose": "15-15-15 以氮為目標，產品用量與三養分明細、元素態換算",
+      "input": {
+        "labelNPercent": "15",
+        "labelP2O5Percent": "15",
+        "labelK2OPercent": "15",
+        "targetNutrient": "N",
+        "targetRate": "10",
+        "targetRateUnit": "gPerM2",
+        "areaValue": "100",
+        "areaUnit": "m2",
+        "bagWeightKg": ""
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "label": {
+            "nPercent": "15.00",
+            "p2o5Percent": "15.00",
+            "k2oPercent": "15.00",
+            "elementalPPercent": "6.5464",
+            "elementalKPercent": "12.4523"
+          },
+          "targetNutrient": "N",
+          "targetRateGramsPerM2": "10.0000",
+          "productRateGramsPerM2": "66.6667",
+          "areaSquareMeters": "100.0000",
+          "totalProductGrams": "6666.67",
+          "totalProductKg": "6.6667",
+          "nutrients": [
+            {
+              "nutrient": "N",
+              "labelPercent": "15.00",
+              "appliedRateGramsPerM2": "10.0000",
+              "totalGrams": "1000.00",
+              "elementalTotalGrams": "1000.00"
+            },
+            {
+              "nutrient": "P2O5",
+              "labelPercent": "15.00",
+              "appliedRateGramsPerM2": "10.0000",
+              "totalGrams": "1000.00",
+              "elementalTotalGrams": "436.43"
+            },
+            {
+              "nutrient": "K2O",
+              "labelPercent": "15.00",
+              "appliedRateGramsPerM2": "10.0000",
+              "totalGrams": "1000.00",
+              "elementalTotalGrams": "830.15"
+            }
+          ],
+          "bags": null,
+          "warnings": [],
+          "disclaimerZh": "本工具依肥料標示的氮（N）、磷酐（P2O5）、氧化鉀（K2O）重量百分率與你輸入的目標養分量計算用量，不依作物、土壤或生育期給施肥建議。實際施肥請依產品標示說明與作物／土壤檢測建議，並注意法規與水源保護要求。",
+          "disclaimerEn": "This tool calculates amounts from the label percentages of nitrogen (N), phosphate (P2O5), and potash (K2O) by weight and the target nutrient rate you enter; it does not give crop, soil, or growth-stage fertilizer recommendations. Follow the product label directions and crop or soil-test recommendations, and observe applicable regulations and water-protection requirements."
+        }
+      }
+    },
+    {
+      "id": "urea-n-only",
+      "kind": "core",
+      "purpose": "46-0-0 單養分產品，非目標零警告兩則",
+      "input": {
+        "labelNPercent": "46",
+        "labelP2O5Percent": "0",
+        "labelK2OPercent": "0",
+        "targetNutrient": "N",
+        "targetRate": "12",
+        "targetRateUnit": "gPerM2",
+        "areaValue": "50",
+        "areaUnit": "m2",
+        "bagWeightKg": ""
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "label": {
+            "nPercent": "46.00",
+            "p2o5Percent": "0.00",
+            "k2oPercent": "0.00",
+            "elementalPPercent": "0.0000",
+            "elementalKPercent": "0.0000"
+          },
+          "targetNutrient": "N",
+          "targetRateGramsPerM2": "12.0000",
+          "productRateGramsPerM2": "26.0870",
+          "areaSquareMeters": "50.0000",
+          "totalProductGrams": "1304.35",
+          "totalProductKg": "1.3043",
+          "nutrients": [
+            {
+              "nutrient": "N",
+              "labelPercent": "46.00",
+              "appliedRateGramsPerM2": "12.0000",
+              "totalGrams": "600.00",
+              "elementalTotalGrams": "600.00"
+            },
+            {
+              "nutrient": "P2O5",
+              "labelPercent": "0.00",
+              "appliedRateGramsPerM2": "0.0000",
+              "totalGrams": "0.00",
+              "elementalTotalGrams": "0.00"
+            },
+            {
+              "nutrient": "K2O",
+              "labelPercent": "0.00",
+              "appliedRateGramsPerM2": "0.0000",
+              "totalGrams": "0.00",
+              "elementalTotalGrams": "0.00"
+            }
+          ],
+          "bags": null,
+          "warnings": [
+            {
+              "code": "NON_TARGET_ZERO",
+              "nutrient": "P2O5"
+            },
+            {
+              "code": "NON_TARGET_ZERO",
+              "nutrient": "K2O"
+            }
+          ],
+          "disclaimerZh": "本工具依肥料標示的氮（N）、磷酐（P2O5）、氧化鉀（K2O）重量百分率與你輸入的目標養分量計算用量，不依作物、土壤或生育期給施肥建議。實際施肥請依產品標示說明與作物／土壤檢測建議，並注意法規與水源保護要求。",
+          "disclaimerEn": "This tool calculates amounts from the label percentages of nitrogen (N), phosphate (P2O5), and potash (K2O) by weight and the target nutrient rate you enter; it does not give crop, soil, or growth-stage fertilizer recommendations. Follow the product label directions and crop or soil-test recommendations, and observe applicable regulations and water-protection requirements."
+        }
+      }
+    },
+    {
+      "id": "dap-p-target-kgha",
+      "kind": "core",
+      "purpose": "磷酐為目標，公斤／公頃換算與公頃面積",
+      "input": {
+        "labelNPercent": "18",
+        "labelP2O5Percent": "46",
+        "labelK2OPercent": "0",
+        "targetNutrient": "P2O5",
+        "targetRate": "92",
+        "targetRateUnit": "kgPerHectare",
+        "areaValue": "1",
+        "areaUnit": "hectare",
+        "bagWeightKg": ""
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "label": {
+            "nPercent": "18.00",
+            "p2o5Percent": "46.00",
+            "k2oPercent": "0.00",
+            "elementalPPercent": "20.0756",
+            "elementalKPercent": "0.0000"
+          },
+          "targetNutrient": "P2O5",
+          "targetRateGramsPerM2": "9.2000",
+          "productRateGramsPerM2": "20.0000",
+          "areaSquareMeters": "10000.0000",
+          "totalProductGrams": "200000.00",
+          "totalProductKg": "200.0000",
+          "nutrients": [
+            {
+              "nutrient": "N",
+              "labelPercent": "18.00",
+              "appliedRateGramsPerM2": "3.6000",
+              "totalGrams": "36000.00",
+              "elementalTotalGrams": "36000.00"
+            },
+            {
+              "nutrient": "P2O5",
+              "labelPercent": "46.00",
+              "appliedRateGramsPerM2": "9.2000",
+              "totalGrams": "92000.00",
+              "elementalTotalGrams": "40151.27"
+            },
+            {
+              "nutrient": "K2O",
+              "labelPercent": "0.00",
+              "appliedRateGramsPerM2": "0.0000",
+              "totalGrams": "0.00",
+              "elementalTotalGrams": "0.00"
+            }
+          ],
+          "bags": null,
+          "warnings": [
+            {
+              "code": "NON_TARGET_ZERO",
+              "nutrient": "K2O"
+            }
+          ],
+          "disclaimerZh": "本工具依肥料標示的氮（N）、磷酐（P2O5）、氧化鉀（K2O）重量百分率與你輸入的目標養分量計算用量，不依作物、土壤或生育期給施肥建議。實際施肥請依產品標示說明與作物／土壤檢測建議，並注意法規與水源保護要求。",
+          "disclaimerEn": "This tool calculates amounts from the label percentages of nitrogen (N), phosphate (P2O5), and potash (K2O) by weight and the target nutrient rate you enter; it does not give crop, soil, or growth-stage fertilizer recommendations. Follow the product label directions and crop or soil-test recommendations, and observe applicable regulations and water-protection requirements."
+        }
+      }
+    },
+    {
+      "id": "potash-k-ping",
+      "kind": "core",
+      "purpose": "氧化鉀為目標，坪以 400/121 精確換算",
+      "input": {
+        "labelNPercent": "0",
+        "labelP2O5Percent": "0",
+        "labelK2OPercent": "60",
+        "targetNutrient": "K2O",
+        "targetRate": "6",
+        "targetRateUnit": "gPerM2",
+        "areaValue": "10",
+        "areaUnit": "ping",
+        "bagWeightKg": ""
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "label": {
+            "nPercent": "0.00",
+            "p2o5Percent": "0.00",
+            "k2oPercent": "60.00",
+            "elementalPPercent": "0.0000",
+            "elementalKPercent": "49.8091"
+          },
+          "targetNutrient": "K2O",
+          "targetRateGramsPerM2": "6.0000",
+          "productRateGramsPerM2": "10.0000",
+          "areaSquareMeters": "33.0579",
+          "totalProductGrams": "330.58",
+          "totalProductKg": "0.3306",
+          "nutrients": [
+            {
+              "nutrient": "N",
+              "labelPercent": "0.00",
+              "appliedRateGramsPerM2": "0.0000",
+              "totalGrams": "0.00",
+              "elementalTotalGrams": "0.00"
+            },
+            {
+              "nutrient": "P2O5",
+              "labelPercent": "0.00",
+              "appliedRateGramsPerM2": "0.0000",
+              "totalGrams": "0.00",
+              "elementalTotalGrams": "0.00"
+            },
+            {
+              "nutrient": "K2O",
+              "labelPercent": "60.00",
+              "appliedRateGramsPerM2": "6.0000",
+              "totalGrams": "198.35",
+              "elementalTotalGrams": "164.66"
+            }
+          ],
+          "bags": null,
+          "warnings": [
+            {
+              "code": "NON_TARGET_ZERO",
+              "nutrient": "N"
+            },
+            {
+              "code": "NON_TARGET_ZERO",
+              "nutrient": "P2O5"
+            }
+          ],
+          "disclaimerZh": "本工具依肥料標示的氮（N）、磷酐（P2O5）、氧化鉀（K2O）重量百分率與你輸入的目標養分量計算用量，不依作物、土壤或生育期給施肥建議。實際施肥請依產品標示說明與作物／土壤檢測建議，並注意法規與水源保護要求。",
+          "disclaimerEn": "This tool calculates amounts from the label percentages of nitrogen (N), phosphate (P2O5), and potash (K2O) by weight and the target nutrient rate you enter; it does not give crop, soil, or growth-stage fertilizer recommendations. Follow the product label directions and crop or soil-test recommendations, and observe applicable regulations and water-protection requirements."
+        }
+      }
+    },
+    {
+      "id": "kg-per-1000m2",
+      "kind": "core",
+      "purpose": "公斤／1000 平方公尺與公克／平方公尺數值相等",
+      "input": {
+        "labelNPercent": "20",
+        "labelP2O5Percent": "10",
+        "labelK2OPercent": "10",
+        "targetNutrient": "K2O",
+        "targetRate": "8",
+        "targetRateUnit": "kgPer1000M2",
+        "areaValue": "250",
+        "areaUnit": "m2",
+        "bagWeightKg": ""
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "label": {
+            "nPercent": "20.00",
+            "p2o5Percent": "10.00",
+            "k2oPercent": "10.00",
+            "elementalPPercent": "4.3643",
+            "elementalKPercent": "8.3015"
+          },
+          "targetNutrient": "K2O",
+          "targetRateGramsPerM2": "8.0000",
+          "productRateGramsPerM2": "80.0000",
+          "areaSquareMeters": "250.0000",
+          "totalProductGrams": "20000.00",
+          "totalProductKg": "20.0000",
+          "nutrients": [
+            {
+              "nutrient": "N",
+              "labelPercent": "20.00",
+              "appliedRateGramsPerM2": "16.0000",
+              "totalGrams": "4000.00",
+              "elementalTotalGrams": "4000.00"
+            },
+            {
+              "nutrient": "P2O5",
+              "labelPercent": "10.00",
+              "appliedRateGramsPerM2": "8.0000",
+              "totalGrams": "2000.00",
+              "elementalTotalGrams": "872.85"
+            },
+            {
+              "nutrient": "K2O",
+              "labelPercent": "10.00",
+              "appliedRateGramsPerM2": "8.0000",
+              "totalGrams": "2000.00",
+              "elementalTotalGrams": "1660.30"
+            }
+          ],
+          "bags": null,
+          "warnings": [],
+          "disclaimerZh": "本工具依肥料標示的氮（N）、磷酐（P2O5）、氧化鉀（K2O）重量百分率與你輸入的目標養分量計算用量，不依作物、土壤或生育期給施肥建議。實際施肥請依產品標示說明與作物／土壤檢測建議，並注意法規與水源保護要求。",
+          "disclaimerEn": "This tool calculates amounts from the label percentages of nitrogen (N), phosphate (P2O5), and potash (K2O) by weight and the target nutrient rate you enter; it does not give crop, soil, or growth-stage fertilizer recommendations. Follow the product label directions and crop or soil-test recommendations, and observe applicable regulations and water-protection requirements."
+        }
+      }
+    },
+    {
+      "id": "bag-rounding-excess",
+      "kind": "core",
+      "purpose": "整包向上取整與多出超過 10% 警告",
+      "input": {
+        "labelNPercent": "10",
+        "labelP2O5Percent": "10",
+        "labelK2OPercent": "10",
+        "targetNutrient": "N",
+        "targetRate": "5",
+        "targetRateUnit": "gPerM2",
+        "areaValue": "100",
+        "areaUnit": "m2",
+        "bagWeightKg": "3"
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "label": {
+            "nPercent": "10.00",
+            "p2o5Percent": "10.00",
+            "k2oPercent": "10.00",
+            "elementalPPercent": "4.3643",
+            "elementalKPercent": "8.3015"
+          },
+          "targetNutrient": "N",
+          "targetRateGramsPerM2": "5.0000",
+          "productRateGramsPerM2": "50.0000",
+          "areaSquareMeters": "100.0000",
+          "totalProductGrams": "5000.00",
+          "totalProductKg": "5.0000",
+          "nutrients": [
+            {
+              "nutrient": "N",
+              "labelPercent": "10.00",
+              "appliedRateGramsPerM2": "5.0000",
+              "totalGrams": "500.00",
+              "elementalTotalGrams": "500.00"
+            },
+            {
+              "nutrient": "P2O5",
+              "labelPercent": "10.00",
+              "appliedRateGramsPerM2": "5.0000",
+              "totalGrams": "500.00",
+              "elementalTotalGrams": "218.21"
+            },
+            {
+              "nutrient": "K2O",
+              "labelPercent": "10.00",
+              "appliedRateGramsPerM2": "5.0000",
+              "totalGrams": "500.00",
+              "elementalTotalGrams": "415.08"
+            }
+          ],
+          "bags": {
+            "bagWeightKg": "3.00",
+            "bagsNeeded": 2,
+            "bagLeftoverKg": "1.0000",
+            "bagExcessPercent": "20.00"
+          },
+          "warnings": [
+            {
+              "code": "BAG_EXCESS_OVER_10_PERCENT",
+              "nutrient": null
+            }
+          ],
+          "disclaimerZh": "本工具依肥料標示的氮（N）、磷酐（P2O5）、氧化鉀（K2O）重量百分率與你輸入的目標養分量計算用量，不依作物、土壤或生育期給施肥建議。實際施肥請依產品標示說明與作物／土壤檢測建議，並注意法規與水源保護要求。",
+          "disclaimerEn": "This tool calculates amounts from the label percentages of nitrogen (N), phosphate (P2O5), and potash (K2O) by weight and the target nutrient rate you enter; it does not give crop, soil, or growth-stage fertilizer recommendations. Follow the product label directions and crop or soil-test recommendations, and observe applicable regulations and water-protection requirements."
+        }
+      }
+    },
+    {
+      "id": "bag-exact",
+      "kind": "core",
+      "purpose": "整包恰好用完，無警告",
+      "input": {
+        "labelNPercent": "10",
+        "labelP2O5Percent": "10",
+        "labelK2OPercent": "10",
+        "targetNutrient": "N",
+        "targetRate": "5",
+        "targetRateUnit": "gPerM2",
+        "areaValue": "100",
+        "areaUnit": "m2",
+        "bagWeightKg": "2.5"
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "label": {
+            "nPercent": "10.00",
+            "p2o5Percent": "10.00",
+            "k2oPercent": "10.00",
+            "elementalPPercent": "4.3643",
+            "elementalKPercent": "8.3015"
+          },
+          "targetNutrient": "N",
+          "targetRateGramsPerM2": "5.0000",
+          "productRateGramsPerM2": "50.0000",
+          "areaSquareMeters": "100.0000",
+          "totalProductGrams": "5000.00",
+          "totalProductKg": "5.0000",
+          "nutrients": [
+            {
+              "nutrient": "N",
+              "labelPercent": "10.00",
+              "appliedRateGramsPerM2": "5.0000",
+              "totalGrams": "500.00",
+              "elementalTotalGrams": "500.00"
+            },
+            {
+              "nutrient": "P2O5",
+              "labelPercent": "10.00",
+              "appliedRateGramsPerM2": "5.0000",
+              "totalGrams": "500.00",
+              "elementalTotalGrams": "218.21"
+            },
+            {
+              "nutrient": "K2O",
+              "labelPercent": "10.00",
+              "appliedRateGramsPerM2": "5.0000",
+              "totalGrams": "500.00",
+              "elementalTotalGrams": "415.08"
+            }
+          ],
+          "bags": {
+            "bagWeightKg": "2.50",
+            "bagsNeeded": 2,
+            "bagLeftoverKg": "0.0000",
+            "bagExcessPercent": "0.00"
+          },
+          "warnings": [],
+          "disclaimerZh": "本工具依肥料標示的氮（N）、磷酐（P2O5）、氧化鉀（K2O）重量百分率與你輸入的目標養分量計算用量，不依作物、土壤或生育期給施肥建議。實際施肥請依產品標示說明與作物／土壤檢測建議，並注意法規與水源保護要求。",
+          "disclaimerEn": "This tool calculates amounts from the label percentages of nitrogen (N), phosphate (P2O5), and potash (K2O) by weight and the target nutrient rate you enter; it does not give crop, soil, or growth-stage fertilizer recommendations. Follow the product label directions and crop or soil-test recommendations, and observe applicable regulations and water-protection requirements."
+        }
+      }
+    },
+    {
+      "id": "decimal-percent",
+      "kind": "core",
+      "purpose": "小數百分率（7.5、3.25、12.75）精確運算",
+      "input": {
+        "labelNPercent": "7.5",
+        "labelP2O5Percent": "3.25",
+        "labelK2OPercent": "12.75",
+        "targetNutrient": "P2O5",
+        "targetRate": "1.3",
+        "targetRateUnit": "gPerM2",
+        "areaValue": "20",
+        "areaUnit": "m2",
+        "bagWeightKg": ""
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "label": {
+            "nPercent": "7.50",
+            "p2o5Percent": "3.25",
+            "k2oPercent": "12.75",
+            "elementalPPercent": "1.4184",
+            "elementalKPercent": "10.5844"
+          },
+          "targetNutrient": "P2O5",
+          "targetRateGramsPerM2": "1.3000",
+          "productRateGramsPerM2": "40.0000",
+          "areaSquareMeters": "20.0000",
+          "totalProductGrams": "800.00",
+          "totalProductKg": "0.8000",
+          "nutrients": [
+            {
+              "nutrient": "N",
+              "labelPercent": "7.50",
+              "appliedRateGramsPerM2": "3.0000",
+              "totalGrams": "60.00",
+              "elementalTotalGrams": "60.00"
+            },
+            {
+              "nutrient": "P2O5",
+              "labelPercent": "3.25",
+              "appliedRateGramsPerM2": "1.3000",
+              "totalGrams": "26.00",
+              "elementalTotalGrams": "11.35"
+            },
+            {
+              "nutrient": "K2O",
+              "labelPercent": "12.75",
+              "appliedRateGramsPerM2": "5.1000",
+              "totalGrams": "102.00",
+              "elementalTotalGrams": "84.68"
+            }
+          ],
+          "bags": null,
+          "warnings": [],
+          "disclaimerZh": "本工具依肥料標示的氮（N）、磷酐（P2O5）、氧化鉀（K2O）重量百分率與你輸入的目標養分量計算用量，不依作物、土壤或生育期給施肥建議。實際施肥請依產品標示說明與作物／土壤檢測建議，並注意法規與水源保護要求。",
+          "disclaimerEn": "This tool calculates amounts from the label percentages of nitrogen (N), phosphate (P2O5), and potash (K2O) by weight and the target nutrient rate you enter; it does not give crop, soil, or growth-stage fertilizer recommendations. Follow the product label directions and crop or soil-test recommendations, and observe applicable regulations and water-protection requirements."
+        }
+      }
+    },
+    {
+      "id": "small-area-rounding",
+      "kind": "core",
+      "purpose": "小面積與公斤 half-up 捨入邊界（0.00625→0.0063）",
+      "input": {
+        "labelNPercent": "20",
+        "labelP2O5Percent": "20",
+        "labelK2OPercent": "20",
+        "targetNutrient": "N",
+        "targetRate": "2.5",
+        "targetRateUnit": "gPerM2",
+        "areaValue": "0.5",
+        "areaUnit": "m2",
+        "bagWeightKg": ""
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "label": {
+            "nPercent": "20.00",
+            "p2o5Percent": "20.00",
+            "k2oPercent": "20.00",
+            "elementalPPercent": "8.7285",
+            "elementalKPercent": "16.6030"
+          },
+          "targetNutrient": "N",
+          "targetRateGramsPerM2": "2.5000",
+          "productRateGramsPerM2": "12.5000",
+          "areaSquareMeters": "0.5000",
+          "totalProductGrams": "6.25",
+          "totalProductKg": "0.0063",
+          "nutrients": [
+            {
+              "nutrient": "N",
+              "labelPercent": "20.00",
+              "appliedRateGramsPerM2": "2.5000",
+              "totalGrams": "1.25",
+              "elementalTotalGrams": "1.25"
+            },
+            {
+              "nutrient": "P2O5",
+              "labelPercent": "20.00",
+              "appliedRateGramsPerM2": "2.5000",
+              "totalGrams": "1.25",
+              "elementalTotalGrams": "0.55"
+            },
+            {
+              "nutrient": "K2O",
+              "labelPercent": "20.00",
+              "appliedRateGramsPerM2": "2.5000",
+              "totalGrams": "1.25",
+              "elementalTotalGrams": "1.04"
+            }
+          ],
+          "bags": null,
+          "warnings": [],
+          "disclaimerZh": "本工具依肥料標示的氮（N）、磷酐（P2O5）、氧化鉀（K2O）重量百分率與你輸入的目標養分量計算用量，不依作物、土壤或生育期給施肥建議。實際施肥請依產品標示說明與作物／土壤檢測建議，並注意法規與水源保護要求。",
+          "disclaimerEn": "This tool calculates amounts from the label percentages of nitrogen (N), phosphate (P2O5), and potash (K2O) by weight and the target nutrient rate you enter; it does not give crop, soil, or growth-stage fertilizer recommendations. Follow the product label directions and crop or soil-test recommendations, and observe applicable regulations and water-protection requirements."
+        }
+      }
+    },
+    {
+      "id": "boundary-max",
+      "kind": "core",
+      "purpose": "目標量 1000 公克／平方公尺與 1000 公頃面積上限端點",
+      "input": {
+        "labelNPercent": "100",
+        "labelP2O5Percent": "0",
+        "labelK2OPercent": "0",
+        "targetNutrient": "N",
+        "targetRate": "1000",
+        "targetRateUnit": "gPerM2",
+        "areaValue": "1000",
+        "areaUnit": "hectare",
+        "bagWeightKg": ""
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "label": {
+            "nPercent": "100.00",
+            "p2o5Percent": "0.00",
+            "k2oPercent": "0.00",
+            "elementalPPercent": "0.0000",
+            "elementalKPercent": "0.0000"
+          },
+          "targetNutrient": "N",
+          "targetRateGramsPerM2": "1000.0000",
+          "productRateGramsPerM2": "1000.0000",
+          "areaSquareMeters": "10000000.0000",
+          "totalProductGrams": "10000000000.00",
+          "totalProductKg": "10000000.0000",
+          "nutrients": [
+            {
+              "nutrient": "N",
+              "labelPercent": "100.00",
+              "appliedRateGramsPerM2": "1000.0000",
+              "totalGrams": "10000000000.00",
+              "elementalTotalGrams": "10000000000.00"
+            },
+            {
+              "nutrient": "P2O5",
+              "labelPercent": "0.00",
+              "appliedRateGramsPerM2": "0.0000",
+              "totalGrams": "0.00",
+              "elementalTotalGrams": "0.00"
+            },
+            {
+              "nutrient": "K2O",
+              "labelPercent": "0.00",
+              "appliedRateGramsPerM2": "0.0000",
+              "totalGrams": "0.00",
+              "elementalTotalGrams": "0.00"
+            }
+          ],
+          "bags": null,
+          "warnings": [
+            {
+              "code": "NON_TARGET_ZERO",
+              "nutrient": "P2O5"
+            },
+            {
+              "code": "NON_TARGET_ZERO",
+              "nutrient": "K2O"
+            }
+          ],
+          "disclaimerZh": "本工具依肥料標示的氮（N）、磷酐（P2O5）、氧化鉀（K2O）重量百分率與你輸入的目標養分量計算用量，不依作物、土壤或生育期給施肥建議。實際施肥請依產品標示說明與作物／土壤檢測建議，並注意法規與水源保護要求。",
+          "disclaimerEn": "This tool calculates amounts from the label percentages of nitrogen (N), phosphate (P2O5), and potash (K2O) by weight and the target nutrient rate you enter; it does not give crop, soil, or growth-stage fertilizer recommendations. Follow the product label directions and crop or soil-test recommendations, and observe applicable regulations and water-protection requirements."
+        }
+      }
+    },
+    {
+      "id": "ping-fractional",
+      "kind": "core",
+      "purpose": "小數坪數（2.5 坪）精確分數運算",
+      "input": {
+        "labelNPercent": "5",
+        "labelP2O5Percent": "5",
+        "labelK2OPercent": "5",
+        "targetNutrient": "N",
+        "targetRate": "1",
+        "targetRateUnit": "gPerM2",
+        "areaValue": "2.5",
+        "areaUnit": "ping",
+        "bagWeightKg": ""
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "label": {
+            "nPercent": "5.00",
+            "p2o5Percent": "5.00",
+            "k2oPercent": "5.00",
+            "elementalPPercent": "2.1821",
+            "elementalKPercent": "4.1508"
+          },
+          "targetNutrient": "N",
+          "targetRateGramsPerM2": "1.0000",
+          "productRateGramsPerM2": "20.0000",
+          "areaSquareMeters": "8.2645",
+          "totalProductGrams": "165.29",
+          "totalProductKg": "0.1653",
+          "nutrients": [
+            {
+              "nutrient": "N",
+              "labelPercent": "5.00",
+              "appliedRateGramsPerM2": "1.0000",
+              "totalGrams": "8.26",
+              "elementalTotalGrams": "8.26"
+            },
+            {
+              "nutrient": "P2O5",
+              "labelPercent": "5.00",
+              "appliedRateGramsPerM2": "1.0000",
+              "totalGrams": "8.26",
+              "elementalTotalGrams": "3.61"
+            },
+            {
+              "nutrient": "K2O",
+              "labelPercent": "5.00",
+              "appliedRateGramsPerM2": "1.0000",
+              "totalGrams": "8.26",
+              "elementalTotalGrams": "6.86"
+            }
+          ],
+          "bags": null,
+          "warnings": [],
+          "disclaimerZh": "本工具依肥料標示的氮（N）、磷酐（P2O5）、氧化鉀（K2O）重量百分率與你輸入的目標養分量計算用量，不依作物、土壤或生育期給施肥建議。實際施肥請依產品標示說明與作物／土壤檢測建議，並注意法規與水源保護要求。",
+          "disclaimerEn": "This tool calculates amounts from the label percentages of nitrogen (N), phosphate (P2O5), and potash (K2O) by weight and the target nutrient rate you enter; it does not give crop, soil, or growth-stage fertilizer recommendations. Follow the product label directions and crop or soil-test recommendations, and observe applicable regulations and water-protection requirements."
+        }
+      }
+    },
+    {
+      "id": "target-zero",
+      "kind": "core",
+      "purpose": "目標養分標示 0% TARGET_NUTRIENT_ZERO",
+      "input": {
+        "labelNPercent": "20",
+        "labelP2O5Percent": "0",
+        "labelK2OPercent": "20",
+        "targetNutrient": "P2O5",
+        "targetRate": "5",
+        "targetRateUnit": "gPerM2",
+        "areaValue": "100",
+        "areaUnit": "m2",
+        "bagWeightKg": ""
+      },
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "TARGET_NUTRIENT_ZERO",
+          "field": "labelP2O5Percent",
+          "row": null
+        }
+      }
+    },
+    {
+      "id": "sum-over-100",
+      "kind": "core",
+      "purpose": "三百分率總和超過 100 SUM_OVER_100",
+      "input": {
+        "labelNPercent": "60",
+        "labelP2O5Percent": "50",
+        "labelK2OPercent": "10",
+        "targetNutrient": "N",
+        "targetRate": "5",
+        "targetRateUnit": "gPerM2",
+        "areaValue": "100",
+        "areaUnit": "m2",
+        "bagWeightKg": ""
+      },
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "SUM_OVER_100",
+          "field": null,
+          "row": null
+        }
+      }
+    },
+    {
+      "id": "percent-range",
+      "kind": "core",
+      "purpose": "百分率 100.01 RANGE",
+      "input": {
+        "labelNPercent": "100.01",
+        "labelP2O5Percent": "0",
+        "labelK2OPercent": "0",
+        "targetNutrient": "N",
+        "targetRate": "5",
+        "targetRateUnit": "gPerM2",
+        "areaValue": "100",
+        "areaUnit": "m2",
+        "bagWeightKg": ""
+      },
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "RANGE",
+          "field": "labelNPercent",
+          "row": null
+        }
+      }
+    },
+    {
+      "id": "percent-format",
+      "kind": "core",
+      "purpose": "百分率含逗號 FORMAT",
+      "input": {
+        "labelNPercent": "15",
+        "labelP2O5Percent": "10,5",
+        "labelK2OPercent": "15",
+        "targetNutrient": "N",
+        "targetRate": "5",
+        "targetRateUnit": "gPerM2",
+        "areaValue": "100",
+        "areaUnit": "m2",
+        "bagWeightKg": ""
+      },
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "FORMAT",
+          "field": "labelP2O5Percent",
+          "row": null
+        }
+      }
+    },
+    {
+      "id": "rate-zero",
+      "kind": "core",
+      "purpose": "目標量 0 RANGE",
+      "input": {
+        "labelNPercent": "15",
+        "labelP2O5Percent": "15",
+        "labelK2OPercent": "15",
+        "targetNutrient": "N",
+        "targetRate": "0",
+        "targetRateUnit": "gPerM2",
+        "areaValue": "100",
+        "areaUnit": "m2",
+        "bagWeightKg": ""
+      },
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "RANGE",
+          "field": "targetRate",
+          "row": null
+        }
+      }
+    },
+    {
+      "id": "rate-over-canonical",
+      "kind": "core",
+      "purpose": "10001 公斤／公頃換算後超過上限 RANGE",
+      "input": {
+        "labelNPercent": "15",
+        "labelP2O5Percent": "15",
+        "labelK2OPercent": "15",
+        "targetNutrient": "N",
+        "targetRate": "10001",
+        "targetRateUnit": "kgPerHectare",
+        "areaValue": "100",
+        "areaUnit": "m2",
+        "bagWeightKg": ""
+      },
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "RANGE",
+          "field": "targetRate",
+          "row": null
+        }
+      }
+    },
+    {
+      "id": "area-zero",
+      "kind": "core",
+      "purpose": "面積 0 RANGE",
+      "input": {
+        "labelNPercent": "15",
+        "labelP2O5Percent": "15",
+        "labelK2OPercent": "15",
+        "targetNutrient": "N",
+        "targetRate": "5",
+        "targetRateUnit": "gPerM2",
+        "areaValue": "0",
+        "areaUnit": "m2",
+        "bagWeightKg": ""
+      },
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "RANGE",
+          "field": "areaValue",
+          "row": null
+        }
+      }
+    },
+    {
+      "id": "enum-format",
+      "kind": "core",
+      "purpose": "目標養分 P 不在列舉 FORMAT",
+      "input": {
+        "labelNPercent": "15",
+        "labelP2O5Percent": "15",
+        "labelK2OPercent": "15",
+        "targetNutrient": "P",
+        "targetRate": "5",
+        "targetRateUnit": "gPerM2",
+        "areaValue": "100",
+        "areaUnit": "m2",
+        "bagWeightKg": ""
+      },
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "FORMAT",
+          "field": "targetNutrient",
+          "row": null
+        }
+      }
+    },
+    {
+      "id": "first-error-order",
+      "kind": "core",
+      "purpose": "多欄錯誤只報第一欄",
+      "input": {
+        "labelNPercent": "",
+        "labelP2O5Percent": "15",
+        "labelK2OPercent": "abc",
+        "targetNutrient": "N",
+        "targetRate": "5",
+        "targetRateUnit": "gPerM2",
+        "areaValue": "100",
+        "areaUnit": "m2",
+        "bagWeightKg": ""
+      },
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "EMPTY",
+          "field": "labelNPercent",
+          "row": null
+        }
+      }
+    },
+    {
+      "id": "input-limit",
+      "kind": "core",
+      "purpose": "面積 raw 13 字元 INPUT_LIMIT",
+      "input": {
+        "labelNPercent": "15",
+        "labelP2O5Percent": "15",
+        "labelK2OPercent": "15",
+        "targetNutrient": "N",
+        "targetRate": "5",
+        "targetRateUnit": "gPerM2",
+        "areaValue": "1234567890123",
+        "areaUnit": "m2",
+        "bagWeightKg": ""
+      },
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "INPUT_LIMIT",
+          "field": "areaValue",
+          "row": null
+        }
+      }
+    },
+    {
+      "id": "state-dirty-error",
+      "kind": "controller",
+      "purpose": "先產出真結果，再改為無效輸入，舊結果及所有下載立即失效。",
+      "input": {
+        "initial": {
+          "labelNPercent": "15",
+          "labelP2O5Percent": "15",
+          "labelK2OPercent": "15",
+          "targetNutrient": "N",
+          "targetRate": "10",
+          "targetRateUnit": "gPerM2",
+          "areaValue": "100",
+          "areaUnit": "m2",
+          "bagWeightKg": ""
+        },
+        "edit": {
+          "labelNPercent": "100.01",
+          "labelP2O5Percent": "0",
+          "labelK2OPercent": "0",
+          "targetNutrient": "N",
+          "targetRate": "5",
+          "targetRateUnit": "gPerM2",
+          "areaValue": "100",
+          "areaUnit": "m2",
+          "bagWeightKg": ""
+        }
+      },
+      "expected": {
+        "afterRun": {
+          "state": "success",
+          "reportAvailable": true
+        },
+        "afterEdit": {
+          "state": "dirty",
+          "reportAvailable": false
+        },
+        "afterRerun": {
+          "state": "error",
+          "reportAvailable": false,
+          "error": {
+            "code": "RANGE",
+            "field": "labelNPercent",
+            "row": null
+          }
+        }
+      }
+    },
+    {
+      "id": "state-cancel-late",
+      "kind": "controller",
+      "purpose": "延遲成功後取消，舊回傳不能復活，重設回預設值。",
+      "input": {
+        "draft": {
+          "labelNPercent": "15",
+          "labelP2O5Percent": "15",
+          "labelK2OPercent": "15",
+          "targetNutrient": "N",
+          "targetRate": "10",
+          "targetRateUnit": "gPerM2",
+          "areaValue": "100",
+          "areaUnit": "m2",
+          "bagWeightKg": ""
+        },
+        "lateResult": {
+          "label": {
+            "nPercent": "15.00",
+            "p2o5Percent": "15.00",
+            "k2oPercent": "15.00",
+            "elementalPPercent": "6.5464",
+            "elementalKPercent": "12.4523"
+          },
+          "targetNutrient": "N",
+          "targetRateGramsPerM2": "10.0000",
+          "productRateGramsPerM2": "66.6667",
+          "areaSquareMeters": "100.0000",
+          "totalProductGrams": "6666.67",
+          "totalProductKg": "6.6667",
+          "nutrients": [
+            {
+              "nutrient": "N",
+              "labelPercent": "15.00",
+              "appliedRateGramsPerM2": "10.0000",
+              "totalGrams": "1000.00",
+              "elementalTotalGrams": "1000.00"
+            },
+            {
+              "nutrient": "P2O5",
+              "labelPercent": "15.00",
+              "appliedRateGramsPerM2": "10.0000",
+              "totalGrams": "1000.00",
+              "elementalTotalGrams": "436.43"
+            },
+            {
+              "nutrient": "K2O",
+              "labelPercent": "15.00",
+              "appliedRateGramsPerM2": "10.0000",
+              "totalGrams": "1000.00",
+              "elementalTotalGrams": "830.15"
+            }
+          ],
+          "bags": null,
+          "warnings": [],
+          "disclaimerZh": "本工具依肥料標示的氮（N）、磷酐（P2O5）、氧化鉀（K2O）重量百分率與你輸入的目標養分量計算用量，不依作物、土壤或生育期給施肥建議。實際施肥請依產品標示說明與作物／土壤檢測建議，並注意法規與水源保護要求。",
+          "disclaimerEn": "This tool calculates amounts from the label percentages of nitrogen (N), phosphate (P2O5), and potash (K2O) by weight and the target nutrient rate you enter; it does not give crop, soil, or growth-stage fertilizer recommendations. Follow the product label directions and crop or soil-test recommendations, and observe applicable regulations and water-protection requirements."
+        }
+      },
+      "expected": {
+        "whilePending": {
+          "state": "busy",
+          "reportAvailable": false
+        },
+        "afterCancel": {
+          "state": "cancelled",
+          "reportAvailable": false,
+          "draft": {
+            "labelNPercent": "15",
+            "labelP2O5Percent": "15",
+            "labelK2OPercent": "15",
+            "targetNutrient": "N",
+            "targetRate": "10",
+            "targetRateUnit": "gPerM2",
+            "areaValue": "100",
+            "areaUnit": "m2",
+            "bagWeightKg": ""
+          }
+        },
+        "afterLateResult": {
+          "state": "cancelled",
+          "reportAvailable": false
+        },
+        "afterReset": {
+          "state": "empty",
+          "reportAvailable": false,
+          "draft": {
+            "labelNPercent": "15",
+            "labelP2O5Percent": "15",
+            "labelK2OPercent": "15",
+            "targetNutrient": "N",
+            "targetRate": "10",
+            "targetRateUnit": "gPerM2",
+            "areaValue": "100",
+            "areaUnit": "m2",
+            "bagWeightKg": ""
+          }
+        }
+      }
+    },
+    {
+      "id": "state-replace-late",
+      "kind": "controller",
+      "purpose": "新工作失敗後收到上一份工作的成功，保留目前錯誤。",
+      "input": {
+        "olderDraft": {
+          "labelNPercent": "15",
+          "labelP2O5Percent": "15",
+          "labelK2OPercent": "15",
+          "targetNutrient": "N",
+          "targetRate": "10",
+          "targetRateUnit": "gPerM2",
+          "areaValue": "100",
+          "areaUnit": "m2",
+          "bagWeightKg": ""
+        },
+        "newerDraft": {
+          "labelNPercent": "100.01",
+          "labelP2O5Percent": "0",
+          "labelK2OPercent": "0",
+          "targetNutrient": "N",
+          "targetRate": "5",
+          "targetRateUnit": "gPerM2",
+          "areaValue": "100",
+          "areaUnit": "m2",
+          "bagWeightKg": ""
+        },
+        "olderLateResult": {
+          "label": {
+            "nPercent": "15.00",
+            "p2o5Percent": "15.00",
+            "k2oPercent": "15.00",
+            "elementalPPercent": "6.5464",
+            "elementalKPercent": "12.4523"
+          },
+          "targetNutrient": "N",
+          "targetRateGramsPerM2": "10.0000",
+          "productRateGramsPerM2": "66.6667",
+          "areaSquareMeters": "100.0000",
+          "totalProductGrams": "6666.67",
+          "totalProductKg": "6.6667",
+          "nutrients": [
+            {
+              "nutrient": "N",
+              "labelPercent": "15.00",
+              "appliedRateGramsPerM2": "10.0000",
+              "totalGrams": "1000.00",
+              "elementalTotalGrams": "1000.00"
+            },
+            {
+              "nutrient": "P2O5",
+              "labelPercent": "15.00",
+              "appliedRateGramsPerM2": "10.0000",
+              "totalGrams": "1000.00",
+              "elementalTotalGrams": "436.43"
+            },
+            {
+              "nutrient": "K2O",
+              "labelPercent": "15.00",
+              "appliedRateGramsPerM2": "10.0000",
+              "totalGrams": "1000.00",
+              "elementalTotalGrams": "830.15"
+            }
+          ],
+          "bags": null,
+          "warnings": [],
+          "disclaimerZh": "本工具依肥料標示的氮（N）、磷酐（P2O5）、氧化鉀（K2O）重量百分率與你輸入的目標養分量計算用量，不依作物、土壤或生育期給施肥建議。實際施肥請依產品標示說明與作物／土壤檢測建議，並注意法規與水源保護要求。",
+          "disclaimerEn": "This tool calculates amounts from the label percentages of nitrogen (N), phosphate (P2O5), and potash (K2O) by weight and the target nutrient rate you enter; it does not give crop, soil, or growth-stage fertilizer recommendations. Follow the product label directions and crop or soil-test recommendations, and observe applicable regulations and water-protection requirements."
+        }
+      },
+      "expected": {
+        "afterNewerResult": {
+          "state": "error",
+          "reportAvailable": false,
+          "error": {
+            "code": "RANGE",
+            "field": "labelNPercent",
+            "row": null
+          }
+        },
+        "afterOlderLateResult": {
+          "state": "error",
+          "reportAvailable": false,
+          "error": {
+            "code": "RANGE",
+            "field": "labelNPercent",
+            "row": null
+          }
+        }
+      }
+    }
+  ]
+}
