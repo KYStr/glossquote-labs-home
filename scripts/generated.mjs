@@ -173,7 +173,8 @@ export function expectedFilesForProject(projectRoot, mode) {
   const catalogText = readRegularSourceFile(root, "catalog.json", catalogLimits.maxBytes).toString("utf8");
   const catalog = validateCatalog(catalogText);
   const cssText = readRegularSourceFile(root, "public/styles/site.css", STYLESHEET_MAX_BYTES).toString("utf8");
-  return generateSiteFiles({ catalogInput: catalog, mode, cssText, icons: readIcons(root) });
+  const businessCss = readRegularSourceFile(root, "public/styles/business.css", STYLESHEET_MAX_BYTES).toString("utf8");
+  return generateSiteFiles({ catalogInput: catalog, mode, cssText, businessCss, icons: readIcons(root) });
 }
 
 export function buildProject(projectRoot, mode) {
