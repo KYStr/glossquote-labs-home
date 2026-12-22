@@ -191,7 +191,17 @@ export const operations = [
     zh: {
       topic: "行銷預算",
       title: "廣告投放怎麼抓預算？算出 CPA 上限和損益兩平 ROAS",
-      summary: "從實收訂單推回單筆廣告費上限。用 6,000 元網路行銷預算試算 CPA 與 ROAS，檢查退款後是否還值得加碼。",
+      summary: "從搜尋、社群與回購挑選網路行銷管道。用 6,000 元廣告投放預算試算 CPA 與 ROAS，檢查退款後是否還值得加碼。",
+      choice: {
+        label: "行銷管道",
+        title: "網路行銷怎麼選管道？什麼時候值得投放廣告？",
+        intro: "網路行銷透過網站、搜尋、社群或電子郵件，讓顧客認識商品、完成購買並再次下單。廣告投放是付費讓訊息出現在選定的版位或受眾面前。假設你賣替換濾芯，先看顧客卡在哪一步。",
+        options: [
+          ["有人在找型號", "搜尋報表已有「濾芯尺寸」的曝光，商品頁卻缺少量法，就先補尺寸圖和對照表。確認買家能順利結帳，再小額測試型號搜尋廣告，核對過了退貨期的新客訂單。"],
+          ["顧客還不認識產品", "在社群用短片示範如何拆換。給影片一條可辨認來源的商品連結，從到站訪客中算出有多少人完成首購。若只有觀看次數，先查連結和結帳流程再花錢。"],
+          ["老客人找不到補貨入口", "讓顧客從上次訂單再次購買，向同意收信的人測試補貨提醒。將同批顧客隨機分成寄信與未寄信兩組，比較 30 天內各組回購人數占比。若訂單來源還分不清，暫緩加碼。"]
+        ]
+      },
       lead: "ROAS 是每花 1 元廣告費帶來多少轉換價值，CPA 是每完成一次指定行動花多少錢。要訂預算，先把網路行銷的目標定成有效訂單，再看每筆能留下多少錢付廣告費。",
       metric: "4×",
       caption: "本例若每單想保留 60 元，目標 ROAS 至少要有 400%。",
@@ -209,8 +219,8 @@ export const operations = [
         ["測試 20 筆訂單","20 × 300","預算上限 6,000 元"]
       ],
       decision: "花滿 6,000 元，平台報出 20 筆購買，訂單後台卻有 2 筆全額退款。若退款成本都可收回，剩下 18 筆，CPA 約 333.33 元，ROAS 為 21,600 ÷ 6,000 ＝ 360%。扣完廣告只餘 480 元，平均每單約 26.67 元，低於原訂 60 元。",
-      strategyTitle: "網路行銷該先做搜尋、回購，還是廣告？",
-      strategy: "如果搜尋報表已有人查尺寸，商品頁卻沒說明怎麼量，先補尺寸表和實拍範例，觀察自然搜尋帶來的訂單。若新客買得多，熟客卻常問怎麼補貨，先縮短回購流程，再比較同一批顧客的回購率。當商品頁能成交、回購方便，而且訂單能對回來源時，再用限定預算測試付費廣告能否帶來額外新客。",
+      strategyTitle: "兩個平台都認列同一筆訂單，該算幾次？",
+      strategy: "假設 18 筆有效訂單中，搜尋廣告報出 12 筆，社群廣告報出 9 筆，兩份名單有 3 個相同的訂單編號。合計是 12 + 9 − 3 ＝ 18 筆。如果直接相加，6,000 元除以 21 筆，CPA 看起來只要 285.71 元，會讓原本超出上限的投放看似合格。",
       howTitle: "下次投放前，先訂三條規則",
       steps: [
         ["定義一個可核對的轉換","選定已付款並過退款觀察期的訂單，用訂單編號去重。名單、加入購物車和購買分開追蹤。若把名單也算進購買數，CPA 會被低估。"],
@@ -238,7 +248,17 @@ export const operations = [
     en: {
       topic: "Marketing budgets",
       title: "How to set an ad budget with target CPA and break-even ROAS",
-      summary: "Work back from paid orders to an ad spending limit. Reconcile a campaign costing NT$6,000 with refunds before deciding whether to increase the budget.",
+      summary: "Choose an online marketing channel for first purchases or repeat orders. Use a budget of NT$6,000 to check CPA and ROAS after refunds.",
+      choice: {
+        label: "Marketing channels",
+        title: "When should you pay for ads?",
+        intro: "Online marketing uses websites, search, social media and email to help people discover a product, buy it and come back. Advertising buys space or access to an audience. Imagine selling replacement filters. Where do buyers get stuck?",
+        options: [
+          ["Buyers know the model", "If searches for filter sizes already bring impressions but the page lacks instructions, add a measuring diagram and a fit chart first. Once checkout works, test a small search campaign for model numbers. Count first orders that survive the return window."],
+          ["Shoppers need a demonstration", "Show how to replace a filter in a short social video. Use a product link that identifies the source and measure the share of visitors who make a first purchase. If all you see is views, check the link and checkout before spending more."],
+          ["Customers need to reorder", "Let buyers reorder from the last receipt. Randomly split one group of email subscribers into two groups and send a reminder to just one. Compare the share of each group buying again within 30 days. Hold off on more ad spend if you cannot tell where orders came from."]
+        ]
+      },
       lead: "Return on ad spend (ROAS) measures conversion value per dollar of ad spend. Cost per action (CPA) measures what you spend for one defined action. To budget for sales, define a valid order and work out how much of each sale can pay for ads.",
       metric: "4×",
       caption: "Target ROAS of 400% to keep NT$60 per order in this example.",
@@ -256,8 +276,8 @@ export const operations = [
         ["Test 20 orders","20 × 300","Cap of NT$6,000"]
       ],
       decision: "You spend NT$6,000. The platform reports 20 purchases, but the order system shows two full refunds. Assuming all costs on those two orders were recovered, 18 orders remain. CPA is about NT$333.33 and ROAS is 21,600 ÷ 6,000, or 360%. After ads you have NT$480 left, about NT$26.67 per order, short of the NT$60 target.",
-      strategyTitle: "Which online marketing channel should come first?",
-      strategy: "If people already search for sizes and the product page gives no measuring instructions, add a size chart and photos first. Track orders from organic search. If new buyers convert but customers keep asking how to reorder, shorten the repeat-purchase flow and compare repeat rates for the same group. Once the page converts, reordering is easy and you can trace orders to a source, use a capped paid test to see whether it brings in additional new customers.",
+      strategyTitle: "What if two online marketing channels claim the same sale?",
+      strategy: "Suppose search ads claim 12 orders and social ads claim nine. Three order IDs appear on both lists, so the total is 12 + 9 − 3 = 18 valid orders. Dividing NT$6,000 by 21 instead would give a CPA of NT$285.71, making the campaign look as though it met the cap.",
       howTitle: "Agree on three rules before buying more ads",
       steps: [
         ["Choose a conversion you can verify","Count paid orders after the refund window and deduplicate by order ID. Track leads, carts and purchases separately. Counting leads as purchases makes the cost per purchase look artificially low."],
@@ -289,7 +309,17 @@ export const operations = [
     zh: {
       topic: "開店成本",
       title: "網路開店要不要免運？把電子商務的退貨和運費算進每一單",
-      summary: "網路開店前，用 100 筆出貨和 10 筆退貨試算。比較收運費與全館免運的每單貢獻，推算免運後要多接幾筆訂單才能打平。",
+      summary: "網路開店前，先看電子商務的買賣雙方，再比較平台抽成與月租。用 100 筆出貨和 10 筆退貨，算出免運後要多接幾單才能打平。",
+      choice: {
+        label: "開店平台",
+        title: "電子商務有哪些類型？網路開店怎麼選平台？",
+        intro: "電子商務讓買賣雙方在線上下單交易。以咖啡豆為例，烘豆店賣給家庭是 B2C，供貨給咖啡館是 B2B。個人把二手磨豆機賣給另一位個人則是 C2C。先認清誰向誰買，再選適合的下單方式。",
+        options: [
+          ["先試一筆訂單", "還在找第一批散客，可以先在有買家搜尋的市集上架。已有固定客群，想讓咖啡館依約定價格補貨，就用自己的商品試跑租用式網店，確認能否分客戶定價和匯出訂單。"],
+          ["比較同一筆月銷售額", "假設市集只抽 5%，租用式網店月租 1,200 元另抽 2%。都按退款後、不含運費的商品實收金額計費。月實收 1,200 ÷ (5% − 2%) ＝ 40,000 元時，選哪邊都付 2,000 元。這組新台幣試算只比較平台費。"],
+          ["確認省下的錢夠不夠", "月實收 60,000 元時，市集收 3,000 元，網店收 2,400 元。若自己找客人每月要多花 800 元，省下的 600 元還差 200 元。金流費和物流也要另算，接著單獨看免運的影響。"]
+        ]
+      },
       lead: "免運值不值得，取決於多出的訂單能否補回少收的運費。把同一批訂單的實收、退貨和物流都結清，再除以原始出貨筆數，就能知道每寄出一單還剩多少錢。",
       metric: "126",
       caption: "在本例成本與退貨率下，全館免運約要出貨 126 單，才能追上原來 100 單的總貢獻。",
@@ -337,7 +367,17 @@ export const operations = [
     en: {
       topic: "Store economics",
       title: "Should your online store offer free shipping? Count returns first",
-      summary: "Compare shipping fees and free delivery across 100 ecommerce orders with ten returns. Estimate how many extra orders you need to match the original contribution.",
+      summary: "Compare ecommerce marketplaces with hosted stores on the same sales basis. Then use 100 shipments and ten returns to see how many orders free shipping needs.",
+      choice: {
+        label: "Selling platforms",
+        title: "Who buys from you, and where should they order?",
+        intro: "Ecommerce lets buyers and sellers place orders online. A roaster selling coffee to a household is a business selling to a consumer (B2C). Supplying a café is business to business (B2B). One person selling a used grinder to another is consumer to consumer (C2C).",
+        options: [
+          ["Try a real buying task", "For your first retail customers, try a marketplace where shoppers already search. If regular cafés need their agreed prices on repeat orders, test a hosted store with your own products. Check customer pricing and order exports."],
+          ["Compare the same monthly sales", "Suppose the marketplace charges only 5% and the store costs NT$1,200 a month plus 2%. Both charge on product receipts after refunds, excluding shipping. At 1,200 ÷ (5% − 2%) = NT$40,000 a month, each costs NT$2,000. This example covers platform fees alone."],
+          ["Check the savings", "At NT$60,000 a month, fees are NT$3,000 and NT$2,400 respectively. Spending an extra NT$800 to attract customers to the store would exceed the NT$600 saving by NT$200. Price payment processing and shipping separately. The next example isolates free delivery."]
+        ]
+      },
       lead: "Free shipping pays off when additional orders cover the delivery revenue you give up. Settle receipts, returns and logistics for one group of orders. Divide by the original shipments to see what each parcel contributed.",
       metric: "126",
       caption: "Estimated shipments needed with free shipping to match the contribution from 100 orders under the original policy.",
@@ -389,7 +429,17 @@ export const operations = [
     zh: {
       topic: "網站維運",
       title: "網站維護要做什麼？用一次備份還原演練排出維護清單",
-      summary: "把網站維護排成每天、每週和每月任務。跟著訂單網站的還原演練，判斷停機時間與資料缺口能否同時達標。",
+      summary: "把例行工作、超時費和緊急支援算進網站維護年費。按天、週、月排好任務，再用測試訂單驗證還原結果。",
+      choice: {
+        label: "維護年費",
+        title: "網站維護費用怎麼算？先問月費包到哪裡",
+        intro: "假設商店收到每月 2,000 元的報價，包含監測、備份、例行更新和每月 2 小時的內容修改。先問主機、網域和備份空間由誰付。以下用假設的新台幣金額試算，這三項另計。",
+        options: [
+          ["算一整年", "月費合計 24,000 元。假設時數不能遞延，只有 3 月要改 5 小時，其餘月份都沒超時。每小時加收 900 元，3 月多付 (5 − 2) × 900 ＝ 2,700 元。"],
+          ["加一次夜間故障", "若全年有一次夜間緊急處理，另收每次 3,000 元，已含當晚工時，這年共付 29,700 元。請對方列出夜間時段、何時開始計費，以及誰能同意加價。"],
+          ["問清楚何時算修好", "假設 10:00 通報、10:15 有人接手，回應花了 15 分鐘。要知道何時能接單，請對方示範還原，拿一筆成功的測試訂單作為終點。"]
+        ]
+      },
       lead: "網站維護要能回答兩件事。網站壞了，多久能重新接單？重新開站時，最後幾筆訂單還在嗎？前者用復原時間目標（RTO）管理，後者用復原點目標（RPO）限制可接受的資料損失。",
       metric: "24 分鐘",
       caption: "演練中可能缺少的資料區間，比事先約定的 15 分鐘多了 9 分鐘。",
@@ -433,7 +483,17 @@ export const operations = [
     en: {
       topic: "Site operations",
       title: "Website maintenance checklist and a timed backup restore drill",
-      summary: "Plan daily, weekly and monthly website maintenance. Run a sample order recovery drill to test both downtime and the amount of data at risk.",
+      summary: "Estimate the annual cost of website maintenance, including extra work and emergency support. Test your backup with a timed restore and a sample order.",
+      choice: {
+        label: "Annual costs",
+        title: "What does the monthly maintenance fee cover?",
+        intro: "Suppose a plan costs NT$2,000 a month for monitoring, backups, routine updates and two hours of content edits. Ask who pays for hosting, the domain and backup storage. The following hypothetical quote excludes all three.",
+        options: [
+          ["Price a full year", "The base fee comes to NT$24,000. Unused hours expire each month. Only March runs over, with five hours of edits. At NT$900 per extra hour, March adds (5 − 2) × 900 = NT$2,700."],
+          ["Include one night call", "One emergency call during the year costs another NT$3,000 including labor that night. That brings the year to NT$29,700. Ask which hours count as overnight, when billing starts and who can approve the charge."],
+          ["Define recovery", "If you report an outage at 10:00 and someone takes the case at 10:15, the response took 15 minutes. To measure recovery, ask for a restore drill and stop the clock when a test order succeeds."]
+        ]
+      },
       lead: "How soon could your site take orders after a failure? Would the latest orders still be there? A recovery time objective (RTO) sets the downtime target. A recovery point objective (RPO) sets the acceptable data loss window.",
       metric: "24 min",
       caption: "Potential data gap in the drill, nine minutes beyond the agreed 15-minute limit.",
@@ -481,7 +541,17 @@ export const operations = [
     zh: {
       topic: "團隊改善",
       title: "企管課程還是企管顧問？從錯單率寫出企業顧問委託書",
-      summary: "以 500 筆出貨中的 30 筆錯單為例，分辨技能缺口與流程問題。附企管課程試教、企業顧問委託和成效驗收清單。",
+      summary: "用 500 筆出貨中的 30 筆錯單判斷該上企管課程還是委託企業顧問。附企管顧問費用比較、試教題目與驗收清單。",
+      choice: {
+        label: "課程與顧問費",
+        title: "企管課程怎麼選？企管顧問的費用怎麼比？",
+        intro: "先想想一個月後要看到什麼成果。若希望學員能獨立分析一張錯單，可以從課程開始。兩個班別要共用一套改單流程，就要有人到現場找出資訊在哪裡中斷。",
+        options: [
+          ["選課看作業", "想學營運管理，先讀課綱裡的流程分析和品質管理單元。找一份作業範例，看看能否拿到錯單資料、畫出流程，並依講師回饋修正。團隊內訓還可請講師試教同一道題。"],
+          ["找顧問看交付", "看到「企管顧問」或「企業顧問」，請雙方各交一份工作範圍。這次要訪談兩班、交付流程圖、試行一次，再開一次複查會。問清楚每一步由誰做、何時交件。"],
+          ["把報價補到同一範圍", "假設甲收 24,000 元，複查另收 4,000 元。乙收 27,000 元，已含複查。其餘條件相同，甲共 28,000 元，乙省 1,000 元。這是新台幣假設報價，簽約前還要寫下如何判斷改善。"]
+        ]
+      },
       lead: "如果標準流程清楚，只有部分人做不熟，可以先安排企管課程和實作。若資深員工也在交接時出錯，權責又跨部門，企管顧問的工作就應包括找出原因、試行新流程與教會團隊自行追蹤。",
       metric: "20 筆",
       caption: "同樣出貨 500 筆，從 6% 降到 2% 至少要減少 20 筆錯單。",
@@ -525,7 +595,17 @@ export const operations = [
     en: {
       topic: "Team performance",
       title: "Management training or business consulting? Write a measurable brief",
-      summary: "Use 30 errors across 500 shipments to separate skill gaps from process failures. Build a training exercise, consulting brief and acceptance checklist.",
+      summary: "Use 30 errors in 500 shipments to decide between a management course and a consulting project. Compare fees, test a lesson and specify acceptance criteria.",
+      choice: {
+        label: "Courses and fees",
+        title: "How do you compare a course with a consulting project?",
+        intro: "Picture the result you want in a month. If a learner should be able to analyze an incorrect order, start with a course. If two shifts need a shared process for changes, someone needs to observe where the information gets lost.",
+        options: [
+          ["Read a sample assignment", "For an operations management course, look for process analysis and quality management in the syllabus. Can you work with order errors, map the process and revise it with instructor feedback? For team training, ask for a sample lesson on the same problem."],
+          ["Specify the work", "Whether the provider calls it management consulting or business consulting, ask for a scope of work. Here you need interviews with both shifts, a process map, one pilot and one follow-up meeting. Ask who delivers each item and when."],
+          ["Match the quotes", "Suppose A charges NT$24,000 plus NT$4,000 for the follow-up. B includes it in NT$27,000. With all other terms equal, A totals NT$28,000 and B saves NT$1,000. These are hypothetical quotes. Put a test for improvement in the brief before signing."]
+        ]
+      },
       lead: "When the process is clear and some people need practice, start with training. When experienced staff also make mistakes at a handoff across departments, ask a consultant to diagnose the cause, pilot a change and teach the team to track results.",
       metric: "20",
       caption: "Fewer errors needed to move from 6% to 2% at the same volume of 500 shipments.",

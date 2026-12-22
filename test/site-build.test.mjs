@@ -667,3 +667,48 @@ test("business articles escape editorial content, reject arbitrary or cross-loca
   writeFileSync(css, "x".repeat(256 * 1024 + 1));
   assert.throws(() => buildProject(root, "production"), /Source file exceeds the size limit/u);
 });
+
+test("five bilingual choices link to the relevant decision before the original case", () => {
+  const sales = 1200 / ((5 - 2) / 100);
+  const examples = {
+    "website-maintenance": ["維護年費", "Annual costs", [12 * 2000, (5 - 2) * 900, 12 * 2000 + 3 * 900 + 3000, "10:15"]],
+    "online-store": ["開店平台", "Selling platforms", ["B2B", "B2C", "C2C", sales, sales * .05, 1200 + 60000 * .02, 800 - (60000 * .03 - 1200)]],
+    "advertising": ["行銷管道", "Marketing channels", [30]],
+    "web-design": ["製作方式", "Build options", []],
+    "business-consulting": ["課程與顧問費", "Courses and fees", [24000 + 4000, 24000 + 4000 - 27000]]
+  };
+  for (const mode of ["preview", "production"]) {
+    const files = expectedFilesForProject(defaultProjectRoot(), mode);
+    for (const slug of Object.keys(businessTopics)) {
+      for (const [index, prefix] of ["", "en/"].entries()) {
+        const html = files.get(prefix + "business/" + slug + ".html").toString();
+        const item = examples[slug];
+        assert.equal(occurrences(html, 'href="#choice"'), item ? 1 : 0);
+        assert.equal(occurrences(html, 'id="choice"'), item ? 1 : 0);
+        if (!item) continue;
+        assert.ok(html.includes('<a href="#choice">' + item[index] + '</a>'));
+        assert.ok(html.indexOf('id="choice"') < html.indexOf('id="example"'));
+        const body = html.split('<section id="choice">')[1].split("</section>")[0].replaceAll(",", "");
+        assert.equal(occurrences(body, "<li><strong>"), 3);
+        for (const value of item[2]) assert.ok(body.includes(String(value)), slug + " " + value);
+        if (slug === "advertising") {
+          assert.ok(html.includes((6000 / (12 + 9)).toFixed(2)));
+          assert.ok(html.includes("9 − 3 " + (index ? "=" : "＝") + " 18"));
+        }
+      }
+    }
+  }
+});
+
+test("choice headings, anchor labels and descriptions are escaped", () => {
+  const choice = operations.find(g => g.slug === "online-store").en.choice;
+  const saved = structuredClone(choice);
+  try {
+    choice.label = choice.title = choice.intro = choice.options[0][0] = choice.options[0][1] = "<em>test</em>";
+    const html = expectedFilesForProject(defaultProjectRoot(), "preview").get("en/business/online-store.html").toString();
+    assert.equal(occurrences(html, "&lt;em&gt;test&lt;/em&gt;"), 5);
+    assert.ok(!html.includes("<em>test</em>"));
+  } finally {
+    Object.assign(choice, saved);
+  }
+});
