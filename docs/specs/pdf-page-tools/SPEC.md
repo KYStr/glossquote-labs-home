@@ -49,5 +49,18 @@ Engine integration tests (Node, using the vendored library): merge A+B ⇒ 8 pag
 GUI/evidence tests (desktop, real browser): full flows in both languages with the fixtures, error-list behaviour, keyboard reordering, large-ish fixture (200 pages) responsiveness note. Timing: core suite under 60 seconds; engine suite under 120 seconds; no network anywhere.
 Explicitly NOT_RUN at specification stage: all product tests above; this document claims document completeness only.
 
+### Offline production verification
+From a clean checkout of the fixed production candidate in the shared repository, use Node.js 24 and npm with no dependencies or install step. The implementer must supply these package scripts in the tool directory. Run offline with synthetic inputs.
+
+```sh
+cd tools/pdf-page-tools
+npm test
+npm run check
+npm run build:preview
+npm run check:generated:preview
+```
+
+Require zero exit codes, no skipped required tests, and byte-identical output paths and SHA-256 hashes after a second preview build and generated-file check. Record the runtime, commit, commands and results. A missing script fails verification. Browser and device requirements in sections 6 and 7 remain separate. This is the future implementation contract, not a claim that the specification contains executable code.
+
 ## 8. Handoff and document gate
-Fixed artefacts for production admission: this SPEC, its BRIEF (commit-fixed), and the author's check, all in `docs/specs/pdf-page-tools/` of `KYStr/glossquote-labs-home`. Readiness requires a non-author reviewer to verify all eight sections true against exact file hashes and record findings in INDEPENDENT-REVIEW.md; the author MUST NOT mark this specification ready, self-review, or register a production claim. Production is a separate task: register-task with this spec's id, acceptance criteria copied unchanged from section 6's aspect list and section 4's rules, explicit allowedExecutors, unique claim with readback, candidate in the tool's own repository (`KYStr/glossquote-labs-pdf-page-tools`) with an open PR whose head equals the submitted candidate. Acceptance, merge, deployment and catalog publication are separate later steps under existing approvals; nothing in this specification authorises deployment, spending, or changes to other tasks, the baseline, or existing owners.
+Fixed artefacts for production admission: this SPEC, its BRIEF (commit-fixed), and the author's check, all in `docs/specs/pdf-page-tools/` of `KYStr/glossquote-labs-home`. Readiness requires a non-author reviewer to verify all eight sections true against exact file hashes and record findings in INDEPENDENT-REVIEW.md; the author MUST NOT mark this specification ready, self-review, or register a production claim. Production is a separate task: register-task with this spec's id, acceptance criteria copied unchanged from section 6's aspect list and section 4's rules, explicit allowedExecutors, unique claim with readback, candidate in `KYStr/glossquote-labs-home` under `tools/pdf-page-tools/` on a dedicated `codex/` branch with an open PR whose head equals the submitted candidate. Acceptance, merge, deployment and catalog publication are separate later steps under existing approvals; nothing in this specification authorises deployment, spending, or changes to other tasks, the baseline, or existing owners.
