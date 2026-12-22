@@ -89,6 +89,7 @@ test("date counts cover cross-year, same-day, leap day and metre equivalents",()
   }
   for(const [key,text] of guides.find(g=>g.host==="units").rows) {
     const m=parseFloat(key);
+    assert.equal(key, m+" 米＝"+m+" 公尺");
     assert.equal(text, (m*100)+" 公分 ＝ "+(m*1000)+" 毫米");
   }
 });
@@ -125,9 +126,13 @@ test("length guide explains equivalent units and usable conversions before the s
   const guide = guides.find(g => g.slug === "metres-to-centimetres");
   assert.equal(guide.title, "1 米是幾公分？公尺、公分和毫米換算表");
   assert.match(guide.summary, /^1 米就是 1 公尺，等於 100 公分或 1000 毫米/);
+  assert.equal(guide.question, "1 米等於幾公尺？");
+  assert.ok(guide.method.includes("1.8 米，就是 1.8 公尺"));
+  assert.ok(guide.method.includes("1.8 × 100 ＝ 180 公分"));
+  assert.ok(guide.method.includes("150 ÷ 100 ＝ 1.5 公尺"));
   const metres = guide.rows.map(([label]) => parseFloat(label));
   assert.deepEqual(metres, [...new Set(metres)].sort((a, b) => a - b));
-  for (const value of [0.5, 1, 1.5, 1.8, 2, 15, 50]) assert.ok(metres.includes(value));
+  for (const value of [0.5, 1, 1.5, 1.8, 2, 15, 50, 200]) assert.ok(metres.includes(value));
   const clothCm = 135 + 2 * 15;
   const orderCm = Math.ceil(clothCm / 10) * 10;
   assert.ok(guide.example.text.includes(`${clothCm} ÷ 100 ＝ ${clothCm / 100} 米`));
@@ -136,7 +141,10 @@ test("length guide explains equivalent units and usable conversions before the s
     const files = generateSiteFiles({catalogInput: JSON.stringify(originalCatalog), mode, cssText: "body {}", icons: readIcons(defaultProjectRoot())});
     const page = files.get("guides/metres-to-centimetres.html").toString();
     const article = page.split("<article>")[1].split("</article>")[0];
-    const parts = [guide.summary, guide.question, guide.method, "<figure>", "1500 公分 ＝ 15000 毫米",
+    for (const [key, value] of guide.rows) {
+      assert.ok(article.includes("<dt>" + key + "</dt><dd>" + value + "</dd>"));
+    }
+    const parts = [guide.summary, "<h2>" + guide.question + "</h2>", guide.method, "<figure>", "1500 公分 ＝ 15000 毫米",
       "互換單位", "165 公分等於 1.65 公尺", guide.example.heading, guide.example.text, guide.edge];
     let last = -1;
     for (const part of parts) {
