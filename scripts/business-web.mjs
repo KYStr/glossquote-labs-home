@@ -5,7 +5,17 @@ export const web = [
     zh: {
       topic: "設計與驗收",
       title: "網頁設計費用怎麼比？網站設計需求書與手機驗收範例",
-      summary: "同一個預約網站的兩份假設報價，補齊手機版、內容上稿與驗收後，便宜的方案換了。附可直接改寫的網站設計需求與測試清單。",
+      summary: "用預約網站比較套版、自建和客製。看兩份網頁設計報價補齊手機版、上稿與交接後差多少，附網站設計需求與驗收清單。",
+      choice: {
+        label: "製作方式",
+        title: "網站設計要套版、自建還是委外客製？",
+        intro: "拿一堂只剩最後一席的課，請負責網頁設計的人畫出從選課、預約到取得編號的畫面。先找出哪一步需要自己寫程式，再決定預算花在哪裡。",
+        options: [
+          ["套版接現成預約服務", "如果現成服務能鎖住最後一席、發出編號，工作室只要更新課表，可以先試套版。在手機上走完跨站預約，確認學員能回到課程頁查詢。"],
+          ["由內部團隊自建", "若每週都要從內部系統同步課表，先請工程人員試接一堂課。記下每次人工更新能省幾小時，也排出誰負責處理同步失敗。"],
+          ["委外客製", "若同一席位能用會員點數或現金購買，現成服務又無法處理，就請廠商先示範付款失敗怎麼歸還席位與點數。驗收後讓店員親自新增一堂課，確認權限和操作文件都已交接。"]
+        ]
+      },
       lead: "先把網頁設計費用換算成「完成同一項任務的總價」。單頁要說清楚內容和互動，整個網站設計還要交代頁面之間如何連接、誰維護內容，以及出錯時使用者怎麼繼續。",
       metric: "3,000",
       caption: "補齊相同交付範圍後，本例方案乙少花的新台幣金額。",
@@ -50,7 +60,17 @@ export const web = [
     en: {
       topic: "Design and sign-off",
       title: "How much does web design cost? Compare two website quotes",
-      summary: "Compare prices for the same booking site after including mobile work, content entry and handover. Reuse the project brief and mobile acceptance tests.",
+      summary: "Choose a template, in-house build or custom web design. Compare two booking site quotes with mobile testing, content entry and handover included.",
+      choice: {
+        label: "Build options",
+        title: "Should you use a template, build in-house or hire a developer?",
+        intro: "Take a class with one seat left. Ask the designer to sketch each screen from class selection to a confirmed booking number. Find the step that needs custom code before you commit a budget.",
+        options: [
+          ["Try a template with a booking service", "If the service holds the last seat and issues a number, staff may only need to edit a timetable. Test the trip to the booking service on a phone and check that students can return to the course page to look up the booking."],
+          ["Build in-house", "If the timetable must sync with an internal system every week, connect one class first. Record the hours saved on each manual update and name the person who will fix failed syncs."],
+          ["Commission custom work", "Suppose members can pay in points or cash and the service cannot handle both. Ask the developer to demonstrate how a failed payment restores the seat and points. At handover, have a staff member add a class using the supplied permissions and instructions."]
+        ]
+      },
       lead: "Price the complete customer task. At page level, specify the content and interactions. Across the website, spell out how people move between pages, who maintains the content and how customers recover from errors.",
       metric: "3,000",
       caption: "New Taiwan dollars saved with proposal B once both quotes cover the same work.",

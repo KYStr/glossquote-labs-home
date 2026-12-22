@@ -171,13 +171,19 @@ function article(lang, c, guide, link, esc, hasLengthCase) {
           </header>
           <div class="field-grid">
             <nav class="field-jumps" aria-label="${c.sections}">
-              <a href="#example">${c.example}</a>
+              ${d.choice ? `<a href="#choice">${esc(d.choice.label)}</a>
+              ` : ""}<a href="#example">${c.example}</a>
               <a href="#practice">${c.practice}</a>
               <a href="#worksheet">${c.sheet}</a>
               <a href="#references">${c.references}</a>
             </nav>
             <div class="field-text">
-              <section id="example">
+              ${d.choice ? `<section id="choice">
+                <h2>${esc(d.choice.title)}</h2>
+                <p>${esc(d.choice.intro)}</p>
+                <ol>${d.choice.options.map(([label, text]) => `<li><strong>${esc(label)}</strong><p>${esc(text)}</p></li>`).join("")}</ol>
+              </section>
+              ` : ""}<section id="example">
                 <h2>${esc(d.caseTitle)}</h2>
                 <p>${esc(d.scenario)}${slug === "seo" && hasLengthCase
                   ? ` <a href="/guides/metres-to-centimetres.html" hreflang="zh-Hant">${lang === "zh" ? "查看案例原頁，公尺、公分和毫米換算表" : "View the original length conversion guide (Traditional Chinese)"}</a>`
