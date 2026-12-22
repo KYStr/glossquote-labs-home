@@ -1,5 +1,6 @@
 import { validateCatalog } from "./catalog.mjs";
 import { guides } from "./guides.mjs";
+import { businessPages } from "./business.mjs";
 
 export const PRODUCTION_ORIGIN = "https://glossquote.com";
 export const OUTPUT_DIRECTORY = Object.freeze({ preview: "dist", production: "dist-production" });
@@ -271,7 +272,9 @@ function renderPage(locale, mode, tools, available) {
         <section class="hero" aria-labelledby="page-title">
           <h1 id="page-title">${escapeHtml(copy.headline)}</h1>
           <div class="hero-copy">
-            <p>${escapeHtml(copy.introduction)}</p>
+            <p>${escapeHtml(copy.introduction)}<br>
+              ${locale === "zh" ? '<a href="/business/index.html">網站與經營指南，從架站、SEO 到開店成本</a>' : '<a href="/en/business/index.html">Business guides for websites, SEO and online stores</a>'}
+            </p>
             <a class="primary-action" href="#all-tools">${escapeHtml(copy.findTools)}</a>
           </div>
         </section>
@@ -358,29 +361,35 @@ function robotsFile(mode) {
   return `User-agent: *\nAllow: /\nSitemap: ${PRODUCTION_ORIGIN}/sitemap.xml\n`;
 }
 
-function sitemapFile(available) {
-  const paths = ["index.html", "en/index.html", ...available.map(guideFile)];
+function sitemapFile(available, business) {
+  const paths = ["index.html", "en/index.html", ...available.map(guideFile), ...business.keys()];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.map(path => `  <url><loc>${PRODUCTION_ORIGIN}/${path}</loc></url>`).join("\n")}\n</urlset>\n`;
 }
 
-export function generateSiteFiles({ catalogInput, mode, cssText, icons }) {
+export function generateSiteFiles({ catalogInput, mode, cssText, businessCss, icons }) {
   if (mode !== "preview" && mode !== "production") throw new Error("Mode must be preview or production");
   validateStylesheet(cssText);
+  validateStylesheet(businessCss);
+
   const catalog = validateCatalog(catalogInput);
   const tools = sortPublished(catalog.tools);
   const published = new Map(tools.map(tool => [tool.urls["zh-Hant"], tool.zh.name]));
   const available = guides.filter(g => published.has(toolUrl(g)));
+  const business = businessPages({ mode, origin: PRODUCTION_ORIGIN, locales: COPY, esc: escapeHtml, iconLinks, brandMark,
+    hasLengthCase: available.some(g => g.slug === "metres-to-centimetres") });
   const files = new Map([
     ["index.html", Buffer.from(renderPage("zh", mode, tools, available), "utf8")],
     ["en/index.html", Buffer.from(renderPage("en", mode, tools, available), "utf8")],
     ...icons,
     ["styles/site.css", Buffer.from(cssText, "utf8")],
+    ["styles/business.css", Buffer.from(businessCss, "utf8")],
+    ...business,
     ["_headers", Buffer.from(headersFile(mode), "utf8")],
     ["_redirects", Buffer.from("/ /index.html 301\n/en /en/index.html 301\n/en/ /en/index.html 301\n", "utf8")],
     ["robots.txt", Buffer.from(robotsFile(mode), "utf8")]
   ]);
   for (const g of available) files.set(guideFile(g), Buffer.from(renderGuide(g, available, mode, published.get(toolUrl(g))), "utf8"));
-  if (mode === "production") files.set("sitemap.xml", Buffer.from(sitemapFile(available), "utf8"));
+  if (mode === "production") files.set("sitemap.xml", Buffer.from(sitemapFile(available, business), "utf8"));
   return files;
 }
 

@@ -6,6 +6,7 @@ import test from "node:test";
 import { defaultProjectRoot, readIcons, buildProject, expectedFilesForProject, verifyGeneratedTree } from "../scripts/generated.mjs";
 import { guides } from "../scripts/guides.mjs";
 import { generateSiteFiles } from "../scripts/site.mjs";
+import { operations } from "../scripts/business-operations.mjs";
 
 const originalCatalog = JSON.parse(readFileSync(new URL("../catalog.json", import.meta.url), "utf8"));
 
@@ -57,7 +58,8 @@ test("both locales and guides share reviewed, passive, same-origin icons", () =>
     const ico=files.get("favicon.ico");
     assert.deepEqual([ico.readUInt16LE(2),ico.readUInt16LE(4),ico[6],ico[22],ico[38]],[1,3,16,32,48]);
     const pages = [...files.keys()].filter(k=>k.endsWith(".html"));
-    assert.equal(pages.length,13);
+    assert.equal(pages.filter(path => !path.includes("business/")).length, 13);
+    assert.equal(pages.length, 35);
     for (const page of pages) {
       const html=files.get(page).toString();
       assert.equal(occurrences(html,'rel="icon"'),2);
@@ -98,7 +100,7 @@ test("published guides are linked, unique and indexable only on the live site", 
   assert.equal(guides.length, 11);
   for (const key of ["title","slug","summary","host"]) assert.equal(new Set(guides.map(g=>g[key])).size, guides.length);
   for (const mode of ["production","preview"]) {
-    const files = generateSiteFiles({catalogInput: JSON.stringify(originalCatalog), mode, cssText: "body {}", icons: readIcons(defaultProjectRoot())});
+    const files = generateSiteFiles({catalogInput: JSON.stringify(originalCatalog), mode, cssText: "body {}", businessCss: ".field-guide {}", icons: readIcons(defaultProjectRoot())});
     const home = files.get("index.html").toString();
     const live = mode === "production";
     for (const g of guides) {
@@ -138,7 +140,7 @@ test("length guide explains equivalent units and usable conversions before the s
   assert.ok(guide.example.text.includes(`${clothCm} ÷ 100 ＝ ${clothCm / 100} 米`));
   assert.ok(guide.example.text.includes(`買 ${orderCm / 100} 米就夠，還會多出 ${orderCm - clothCm} 公分`));
   for (const mode of ["preview","production"]) {
-    const files = generateSiteFiles({catalogInput: JSON.stringify(originalCatalog), mode, cssText: "body {}", icons: readIcons(defaultProjectRoot())});
+    const files = generateSiteFiles({catalogInput: JSON.stringify(originalCatalog), mode, cssText: "body {}", businessCss: ".field-guide {}", icons: readIcons(defaultProjectRoot())});
     const page = files.get("guides/metres-to-centimetres.html").toString();
     const article = page.split("<article>")[1].split("</article>")[0];
     for (const [key, value] of guide.rows) {
@@ -272,6 +274,7 @@ function createFixtureProject(t) {
   mkdirSync(join(root, "public", "styles"), { recursive: true });
   for (const [file,data] of readIcons(defaultProjectRoot())) writeFileSync(join(root,"public",file),data);
   copyFileSync(new URL("../public/styles/site.css", import.meta.url), join(root, "public", "styles", "site.css"));
+  copyFileSync(new URL("../public/styles/business.css", import.meta.url), join(root, "public", "styles", "business.css"));
 
   const catalog = JSON.parse(JSON.stringify(originalCatalog));
   catalog.tools.push({
@@ -525,4 +528,142 @@ test("4x6 photo guide derives print sizes and centered phone crop in both modes"
       "A3、A2 海報的成品與出血尺寸"]) assert.ok(html.includes(text), text);
     assert.equal(html.split('href="https://printsize.glossquote.com/index.html"').length - 1, 2);
   }
+});
+
+const businessTopics = {
+  startup: ["創業"],
+  seo: ["SEO 是什麼", "SEO 優化"],
+  advertising: ["廣告投放", "網路行銷", "ROAS"],
+  "web-design": ["網頁設計費用", "網站設計"],
+  "domain-registration": ["網址註冊", "DNS 設定"],
+  ssl: ["SSL", "TLS"],
+  vps: ["VPS"],
+  "online-store": ["網路開店", "電子商務"],
+  "website-maintenance": ["網站維護"],
+  "business-consulting": ["企管課程", "企管顧問", "企業顧問"]
+};
+
+test("exactly 22 paired business routes are discoverable and their metadata respects the build mode", () => {
+  const topics = Object.keys(businessTopics);
+  const names = ["index", ...topics].map(slug => `business/${slug}.html`);
+  const paths = [...names, ...names.map(name => "en/" + name)];
+  for (const mode of ["preview", "production"]) {
+    const files = expectedFilesForProject(defaultProjectRoot(), mode);
+    const live = mode === "production";
+    const origin = live ? "https://glossquote.com/" : "/";
+    const titles = new Set();
+    const summaries = new Set();
+    assert.equal(files.size, live ? 44 : 43);
+    assert.deepEqual([...files.keys()].filter(name => name.includes("business/")).sort(), [...paths].sort());
+    if (live) {
+      const sitemap = [...files.get("sitemap.xml").toString().matchAll(/<loc>([^<]+)<\/loc>/gu)].map(m => m[1]);
+      assert.deepEqual(sitemap.sort(), [...files.keys()].filter(k => k.endsWith(".html")).map(k => origin + k).sort());
+    } else assert.equal(files.has("sitemap.xml"), false);
+    for (const [prefix, other, lang, alt, locale] of [["", "en/", "zh-Hant", "en", "zh_TW"], ["en/", "", "en", "zh-Hant", "en_US"]]) {
+      const home = files.get(prefix + "index.html").toString();
+      const hub = files.get(prefix + names[0]).toString();
+      assert.equal(occurrences(home, `href="/${prefix}business/index.html"`), 1);
+      assert.ok(!home.includes("business.css"));
+      for (const slug of ["index", ...topics]) {
+        const path = `business/${slug}.html`;
+        const html = files.get(prefix + path).toString();
+        const title = html.match(/<title>([^<]+)<\/title>/u)[1];
+        const summary = html.match(/<meta name="description" content="([^"]+)">/u)[1];
+        titles.add(title);
+        summaries.add(summary);
+        for (const fragment of [
+          `<html lang="${lang}">`, `<meta property="og:locale" content="${locale}">`,
+          `<meta property="og:title" content="${title}">`, `<meta property="og:description" content="${summary}">`,
+          `<meta property="og:type" content="${slug === "index" ? "website" : "article"}">`,
+          `<meta name="robots" content="${live ? "index, follow" : "noindex, nofollow"}">`,
+          '<meta name="referrer" content="no-referrer">', '<link rel="stylesheet" href="/styles/business.css">',
+          `<link rel="alternate" hreflang="zh-Hant" href="${origin + path}">`,
+          `<link rel="alternate" hreflang="en" href="${origin}en/${path}">`,
+          `<a href="/${other + path}" lang="${alt}" hreflang="${alt}">`,
+          'class="skip-link" href="#main"', '<main id="main"', "<h1>"
+        ]) assert.equal(occurrences(html, fragment), 1, path + " " + fragment);
+        if (live) {
+          assert.ok(html.includes(`<link rel="canonical" href="${origin + prefix + path}">`));
+          assert.ok(html.includes(`<link rel="alternate" hreflang="x-default" href="${origin + path}">`));
+          assert.ok(html.includes(`<meta property="og:url" content="${origin + prefix + path}">`));
+        } else assert.doesNotMatch(html, /glossquote\.com|rel="canonical"|x-default|og:url/u);
+        assert.doesNotMatch(html, /<(?:script|iframe|form|embed|object|style)\b|\son[a-z]+=|javascript:|localStorage|sessionStorage|style="/iu);
+        for (const [, href] of html.matchAll(/(?:href|src)="([/#][^"]*)"/gu)) {
+          const [target, fragment] = href.split("#");
+          const destination = target ? files.get(target.slice(1))?.toString() : html;
+          assert.ok(destination, href);
+          if (fragment) assert.equal(occurrences(destination, `id="${fragment}"`), 1, href);
+        }
+        if (slug === "index") continue;
+        assert.equal(occurrences(html, 'href="/guides/metres-to-centimetres.html"'), Number(slug === "seo"));
+        if (slug === "seo" && lang === "en") assert.ok(html.includes("original length conversion guide (Traditional Chinese)"));
+        assert.equal(occurrences(hub, `href="/${prefix + path}"`), 1);
+        assert.ok(html.includes(`href="/${prefix}business/index.html"`));
+        assert.equal(occurrences(html, `class="field-link" href="/${prefix}business/`), 2);
+        assert.equal(occurrences(html, '<label><input type="checkbox" autocomplete="off">'), 4);
+        assert.equal(occurrences(html, 'class="paper-line"'), 2);
+        assert.equal(occurrences(html, '<th scope="col">'), 3);
+        assert.equal(occurrences(html, "<h3>"), 3);
+        assert.ok(occurrences(html, '<th scope="row">') >= 2);
+        if (lang === "zh-Hant") for (const keyword of businessTopics[slug]) assert.ok(html.includes(keyword), keyword);
+        else {
+          assert.doesNotMatch(html.replace("繁體中文", ""), /\p{Script=Han}/u);
+          if (slug === "advertising") assert.ok(html.includes("online marketing"));
+        }
+      }
+    }
+    assert.equal(titles.size, 22);
+    assert.equal(summaries.size, 22);
+  }
+});
+
+test("business worksheets preserve the same quantities and independently computed decisions in both languages", () => {
+  const files = expectedFilesForProject(defaultProjectRoot(), "production");
+  const goalCPA = 1200 - 840 - 60;
+  const paidShipping = 90 * (800 + 60 - 430) - 100 * (75 + 35) - 10 * 90;
+  const freeShipping = paidShipping - 90 * 60;
+  const cases = {
+    startup: [4800 / (600 - 200), Math.ceil(4800 / (480 - 200)), (8 / 30 * 100).toFixed(1) + "%"],
+    seo: [(5 / 425 * 100).toFixed(2) + "%", "425", "140", "9.5", "9.2", "14", "2026"],
+    advertising: [goalCPA, 1200 / goalCPA * 100 + "%", 18 * 1200 / 6000 * 100 + "%", 6000 + 160 + 500 - 18 * 360],
+    "web-design": [36000 + 6000 + 3600 + 2400, 48000 - 45000, 48000 - 3600, 320, 390, 1440],
+    "domain-registration": [129 + 680 * 2, 459 * 3, 129 + 680 * 2 - 459 * 3, "AAAA", "MX", "CNAME"],
+    ssl: ["*.example.com", "pay.shop.example.com", "02:00 UTC", "10:05", "SAN"],
+    vps: [2048 * .75 - 400 * 2 - 130 * 4, 320 - 216, "MiB"],
+    "online-store": [paidShipping, freeShipping, (paidShipping - freeShipping) / 100, Math.ceil(100 * paidShipping / freeShipping)],
+    "website-maintenance": ["09:36", "10:52", 60 - 36, "RTO", "RPO"],
+    "business-consulting": [(30 - 18) / 500 * 100 + "%", 9 / 300 * 100 + "%", 30 - 500 * .02]
+  };
+  for (const [slug, numbers] of Object.entries(cases)) {
+    const [zh, en] = ["", "en/"].map(prefix => files.get(`${prefix}business/${slug}.html`).toString());
+    for (const page of [zh, en]) {
+      const text = page.match(/<article>([\s\S]*?)<\/article>/u)[1].replace(/<[^>]+>/gu, " ").replaceAll(",", "");
+      for (const value of numbers) assert.ok(text.includes(String(value)), slug + " " + value);
+    }
+    assert.equal(occurrences(zh, '<th scope="row">'), occurrences(en, '<th scope="row">'));
+    assert.equal(occurrences(zh, 'rel="noreferrer"'), occurrences(en, 'rel="noreferrer"'));
+  }
+});
+
+test("business articles escape editorial content, reject arbitrary or cross-locale URLs and guard CSS", t => {
+  const zh = operations.find(g => g.slug === "startup").zh;
+  const saved = structuredClone(zh);
+  try {
+    zh.lead = "<em>not markup</em>";
+    const html = expectedFilesForProject(defaultProjectRoot(), "preview").get("business/startup.html").toString();
+    assert.ok(html.includes("&lt;em&gt;not markup&lt;/em&gt;"));
+    for (const url of ["javascript:alert(1)", "https://example.org/", saved.sources[0][1].replace("zh-Hant", "en")]) {
+      zh.sources[0][1] = url;
+      assert.throws(() => expectedFilesForProject(defaultProjectRoot(), "production"), /Invalid business reference/u);
+    }
+    zh.sources.length = 0;
+    assert.throws(() => expectedFilesForProject(defaultProjectRoot(), "preview"), /Missing business source/u);
+  } finally { Object.assign(zh, saved); }
+  const { root } = createFixtureProject(t);
+  const css = join(root, "public", "styles", "business.css");
+  assert.ok(readFileSync(css, "utf8").includes("@media print"));
+  writeFileSync(css, "body {background:url(https://example.org/)}");
+  assert.throws(() => buildProject(root, "preview"), /Stylesheet asset references/u);
+  writeFileSync(css, "x".repeat(256 * 1024 + 1));
+  assert.throws(() => buildProject(root, "production"), /Source file exceeds the size limit/u);
 });
