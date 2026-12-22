@@ -124,11 +124,25 @@ test("published guides are linked, unique and indexable only on the live site", 
   }
 });
 
+test("metre guide distinguishes the main question from the centimetre conversion in both builds", () => {
+  for (const mode of ["preview", "production"]) {
+    const files = expectedFilesForProject(defaultProjectRoot(), mode);
+    const page = files.get("guides/metres-to-centimetres.html").toString();
+    assert.equal(occurrences(page, "<title>一米幾公尺？公分與毫米換算表｜GlossQuote</title>"), 1);
+    assert.equal(occurrences(page, "<h1>一米幾公尺？公分與毫米換算表</h1>"), 1);
+    assert.equal(occurrences(page, "<h2>1 米是幾公分？</h2>"), 1);
+    const answer = page.indexOf('<p class="guide-answer">1 米就是 1 公尺，等於 100 公分或 1000 毫米');
+    assert.ok(answer > page.indexOf("<h1>一米幾公尺？"));
+    assert.ok(answer < page.indexOf("<h2>1 米是幾公分？</h2>"));
+    assert.doesNotMatch(page, /<h2>1 米等於幾公尺？<\/h2>/);
+  }
+});
+
 test("length guide explains equivalent units and usable conversions before the shopping example", () => {
   const guide = guides.find(g => g.slug === "metres-to-centimetres");
-  assert.equal(guide.title, "1 米是幾公分？公尺、公分和毫米換算表");
+  assert.equal(guide.title, "一米幾公尺？公分與毫米換算表");
   assert.match(guide.summary, /^1 米就是 1 公尺，等於 100 公分或 1000 毫米/);
-  assert.equal(guide.question, "1 米等於幾公尺？");
+  assert.equal(guide.question, "1 米是幾公分？");
   assert.ok(guide.method.includes("1.8 米，就是 1.8 公尺"));
   assert.ok(guide.method.includes("1.8 × 100 ＝ 180 公分"));
   assert.ok(guide.method.includes("150 ÷ 100 ＝ 1.5 公尺"));
