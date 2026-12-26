@@ -1,0 +1,972 @@
+{
+  "schemaVersion": 1,
+  "specId": "spec-time-duration-calculator-20261130",
+  "slug": "time-duration-calculator",
+  "productChecks": "NOT_RUN",
+  "cases": [
+    {
+      "id": "basic-add",
+      "kind": "core",
+      "purpose": "冒號式相加 1:30:00＋0:45:30＝2:15:30.000",
+      "input": {
+        "operation": "add",
+        "durationA": "1:30:00",
+        "durationB": "0:45:30",
+        "scalar": ""
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "operation": "add",
+          "aMs": 5400000,
+          "aDisplay": "1:30:00.000",
+          "bMs": 2730000,
+          "bDisplay": "0:45:30.000",
+          "scalarThousandths": null,
+          "scalarDisplay": null,
+          "resultMs": 8130000,
+          "resultDisplay": "2:15:30.000",
+          "resultSign": "positive",
+          "resultHours": 2,
+          "resultMinutes": 15,
+          "resultSeconds": 30,
+          "resultMilliseconds": 0,
+          "totalSeconds": "8130.000",
+          "totalMinutes": "135.500000",
+          "totalHours": "2.258333",
+          "exactResultMs": "8130000.000",
+          "roundingDeltaMs": "0.000",
+          "divisionRemainderMs": null,
+          "divisionIsExact": null,
+          "disclaimerZh": "本工具只做時間長度（時：分：秒）的加減、乘除與單位換算，不處理日期、時區或日曆天數；所有結果以毫秒精確計算，乘法結果四捨五入至最接近的毫秒、除法以整數毫秒的商與餘數表示，顯示的總分鐘與總小時為捨入後的值，精確值請以毫秒與時：分：秒顯示為準。",
+          "disclaimerEn": "This tool only adds, subtracts, multiplies, divides, and converts time durations (hours, minutes, and seconds); it does not handle dates, time zones, or calendar days. Results are computed exactly in milliseconds: multiplication is rounded to the nearest millisecond and division is reported as a whole-millisecond quotient with a remainder, while total minutes and total hours are rounded display values, so use the millisecond value and the hours:minutes:seconds display as the exact result."
+        }
+      }
+    },
+    {
+      "id": "unit-add-carry",
+      "kind": "core",
+      "purpose": "單位式相加 1h50m＋20m，分鐘進位為小時",
+      "input": {
+        "operation": "add",
+        "durationA": "1h50m",
+        "durationB": "20m",
+        "scalar": ""
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "operation": "add",
+          "aMs": 6600000,
+          "aDisplay": "1:50:00.000",
+          "bMs": 1200000,
+          "bDisplay": "0:20:00.000",
+          "scalarThousandths": null,
+          "scalarDisplay": null,
+          "resultMs": 7800000,
+          "resultDisplay": "2:10:00.000",
+          "resultSign": "positive",
+          "resultHours": 2,
+          "resultMinutes": 10,
+          "resultSeconds": 0,
+          "resultMilliseconds": 0,
+          "totalSeconds": "7800.000",
+          "totalMinutes": "130.000000",
+          "totalHours": "2.166667",
+          "exactResultMs": "7800000.000",
+          "roundingDeltaMs": "0.000",
+          "divisionRemainderMs": null,
+          "divisionIsExact": null,
+          "disclaimerZh": "本工具只做時間長度（時：分：秒）的加減、乘除與單位換算，不處理日期、時區或日曆天數；所有結果以毫秒精確計算，乘法結果四捨五入至最接近的毫秒、除法以整數毫秒的商與餘數表示，顯示的總分鐘與總小時為捨入後的值，精確值請以毫秒與時：分：秒顯示為準。",
+          "disclaimerEn": "This tool only adds, subtracts, multiplies, divides, and converts time durations (hours, minutes, and seconds); it does not handle dates, time zones, or calendar days. Results are computed exactly in milliseconds: multiplication is rounded to the nearest millisecond and division is reported as a whole-millisecond quotient with a remainder, while total minutes and total hours are rounded display values, so use the millisecond value and the hours:minutes:seconds display as the exact result."
+        }
+      }
+    },
+    {
+      "id": "subtract-negative",
+      "kind": "core",
+      "purpose": "相減為負，顯示 -0:30:00.000 且分量取絕對值",
+      "input": {
+        "operation": "subtract",
+        "durationA": "0:30:00",
+        "durationB": "1:00:00",
+        "scalar": ""
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "operation": "subtract",
+          "aMs": 1800000,
+          "aDisplay": "0:30:00.000",
+          "bMs": 3600000,
+          "bDisplay": "1:00:00.000",
+          "scalarThousandths": null,
+          "scalarDisplay": null,
+          "resultMs": -1800000,
+          "resultDisplay": "-0:30:00.000",
+          "resultSign": "negative",
+          "resultHours": 0,
+          "resultMinutes": 30,
+          "resultSeconds": 0,
+          "resultMilliseconds": 0,
+          "totalSeconds": "-1800.000",
+          "totalMinutes": "-30.000000",
+          "totalHours": "-0.500000",
+          "exactResultMs": "-1800000.000",
+          "roundingDeltaMs": "0.000",
+          "divisionRemainderMs": null,
+          "divisionIsExact": null,
+          "disclaimerZh": "本工具只做時間長度（時：分：秒）的加減、乘除與單位換算，不處理日期、時區或日曆天數；所有結果以毫秒精確計算，乘法結果四捨五入至最接近的毫秒、除法以整數毫秒的商與餘數表示，顯示的總分鐘與總小時為捨入後的值，精確值請以毫秒與時：分：秒顯示為準。",
+          "disclaimerEn": "This tool only adds, subtracts, multiplies, divides, and converts time durations (hours, minutes, and seconds); it does not handle dates, time zones, or calendar days. Results are computed exactly in milliseconds: multiplication is rounded to the nearest millisecond and division is reported as a whole-millisecond quotient with a remainder, while total minutes and total hours are rounded display values, so use the millisecond value and the hours:minutes:seconds display as the exact result."
+        }
+      }
+    },
+    {
+      "id": "subtract-zero",
+      "kind": "core",
+      "purpose": "相減為零，顯示 0:00:00.000 不輸出負零",
+      "input": {
+        "operation": "subtract",
+        "durationA": "1:00:00",
+        "durationB": "60m",
+        "scalar": ""
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "operation": "subtract",
+          "aMs": 3600000,
+          "aDisplay": "1:00:00.000",
+          "bMs": 3600000,
+          "bDisplay": "1:00:00.000",
+          "scalarThousandths": null,
+          "scalarDisplay": null,
+          "resultMs": 0,
+          "resultDisplay": "0:00:00.000",
+          "resultSign": "zero",
+          "resultHours": 0,
+          "resultMinutes": 0,
+          "resultSeconds": 0,
+          "resultMilliseconds": 0,
+          "totalSeconds": "0.000",
+          "totalMinutes": "0.000000",
+          "totalHours": "0.000000",
+          "exactResultMs": "0.000",
+          "roundingDeltaMs": "0.000",
+          "divisionRemainderMs": null,
+          "divisionIsExact": null,
+          "disclaimerZh": "本工具只做時間長度（時：分：秒）的加減、乘除與單位換算，不處理日期、時區或日曆天數；所有結果以毫秒精確計算，乘法結果四捨五入至最接近的毫秒、除法以整數毫秒的商與餘數表示，顯示的總分鐘與總小時為捨入後的值，精確值請以毫秒與時：分：秒顯示為準。",
+          "disclaimerEn": "This tool only adds, subtracts, multiplies, divides, and converts time durations (hours, minutes, and seconds); it does not handle dates, time zones, or calendar days. Results are computed exactly in milliseconds: multiplication is rounded to the nearest millisecond and division is reported as a whole-millisecond quotient with a remainder, while total minutes and total hours are rounded display values, so use the millisecond value and the hours:minutes:seconds display as the exact result."
+        }
+      }
+    },
+    {
+      "id": "multiply-decimal",
+      "kind": "core",
+      "purpose": "乘以 1.5 精確命中整數毫秒",
+      "input": {
+        "operation": "multiply",
+        "durationA": "1:20:00",
+        "durationB": "",
+        "scalar": "1.5"
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "operation": "multiply",
+          "aMs": 4800000,
+          "aDisplay": "1:20:00.000",
+          "bMs": null,
+          "bDisplay": null,
+          "scalarThousandths": 1500,
+          "scalarDisplay": "1.500",
+          "resultMs": 7200000,
+          "resultDisplay": "2:00:00.000",
+          "resultSign": "positive",
+          "resultHours": 2,
+          "resultMinutes": 0,
+          "resultSeconds": 0,
+          "resultMilliseconds": 0,
+          "totalSeconds": "7200.000",
+          "totalMinutes": "120.000000",
+          "totalHours": "2.000000",
+          "exactResultMs": "7200000.000",
+          "roundingDeltaMs": "0.000",
+          "divisionRemainderMs": null,
+          "divisionIsExact": null,
+          "disclaimerZh": "本工具只做時間長度（時：分：秒）的加減、乘除與單位換算，不處理日期、時區或日曆天數；所有結果以毫秒精確計算，乘法結果四捨五入至最接近的毫秒、除法以整數毫秒的商與餘數表示，顯示的總分鐘與總小時為捨入後的值，精確值請以毫秒與時：分：秒顯示為準。",
+          "disclaimerEn": "This tool only adds, subtracts, multiplies, divides, and converts time durations (hours, minutes, and seconds); it does not handle dates, time zones, or calendar days. Results are computed exactly in milliseconds: multiplication is rounded to the nearest millisecond and division is reported as a whole-millisecond quotient with a remainder, while total minutes and total hours are rounded display values, so use the millisecond value and the hours:minutes:seconds display as the exact result."
+        }
+      }
+    },
+    {
+      "id": "multiply-rounding-tie",
+      "kind": "core",
+      "purpose": "精確值 1.500 毫秒中點進位為 2，捨入差 +0.500",
+      "input": {
+        "operation": "multiply",
+        "durationA": "0:00:01.500",
+        "durationB": "",
+        "scalar": "0.001"
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "operation": "multiply",
+          "aMs": 1500,
+          "aDisplay": "0:00:01.500",
+          "bMs": null,
+          "bDisplay": null,
+          "scalarThousandths": 1,
+          "scalarDisplay": "0.001",
+          "resultMs": 2,
+          "resultDisplay": "0:00:00.002",
+          "resultSign": "positive",
+          "resultHours": 0,
+          "resultMinutes": 0,
+          "resultSeconds": 0,
+          "resultMilliseconds": 2,
+          "totalSeconds": "0.002",
+          "totalMinutes": "0.000033",
+          "totalHours": "0.000001",
+          "exactResultMs": "1.500",
+          "roundingDeltaMs": "0.500",
+          "divisionRemainderMs": null,
+          "divisionIsExact": null,
+          "disclaimerZh": "本工具只做時間長度（時：分：秒）的加減、乘除與單位換算，不處理日期、時區或日曆天數；所有結果以毫秒精確計算，乘法結果四捨五入至最接近的毫秒、除法以整數毫秒的商與餘數表示，顯示的總分鐘與總小時為捨入後的值，精確值請以毫秒與時：分：秒顯示為準。",
+          "disclaimerEn": "This tool only adds, subtracts, multiplies, divides, and converts time durations (hours, minutes, and seconds); it does not handle dates, time zones, or calendar days. Results are computed exactly in milliseconds: multiplication is rounded to the nearest millisecond and division is reported as a whole-millisecond quotient with a remainder, while total minutes and total hours are rounded display values, so use the millisecond value and the hours:minutes:seconds display as the exact result."
+        }
+      }
+    },
+    {
+      "id": "multiply-zero",
+      "kind": "core",
+      "purpose": "倍率 0 結果為零",
+      "input": {
+        "operation": "multiply",
+        "durationA": "2h",
+        "durationB": "",
+        "scalar": "0"
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "operation": "multiply",
+          "aMs": 7200000,
+          "aDisplay": "2:00:00.000",
+          "bMs": null,
+          "bDisplay": null,
+          "scalarThousandths": 0,
+          "scalarDisplay": "0.000",
+          "resultMs": 0,
+          "resultDisplay": "0:00:00.000",
+          "resultSign": "zero",
+          "resultHours": 0,
+          "resultMinutes": 0,
+          "resultSeconds": 0,
+          "resultMilliseconds": 0,
+          "totalSeconds": "0.000",
+          "totalMinutes": "0.000000",
+          "totalHours": "0.000000",
+          "exactResultMs": "0.000",
+          "roundingDeltaMs": "0.000",
+          "divisionRemainderMs": null,
+          "divisionIsExact": null,
+          "disclaimerZh": "本工具只做時間長度（時：分：秒）的加減、乘除與單位換算，不處理日期、時區或日曆天數；所有結果以毫秒精確計算，乘法結果四捨五入至最接近的毫秒、除法以整數毫秒的商與餘數表示，顯示的總分鐘與總小時為捨入後的值，精確值請以毫秒與時：分：秒顯示為準。",
+          "disclaimerEn": "This tool only adds, subtracts, multiplies, divides, and converts time durations (hours, minutes, and seconds); it does not handle dates, time zones, or calendar days. Results are computed exactly in milliseconds: multiplication is rounded to the nearest millisecond and division is reported as a whole-millisecond quotient with a remainder, while total minutes and total hours are rounded display values, so use the millisecond value and the hours:minutes:seconds display as the exact result."
+        }
+      }
+    },
+    {
+      "id": "divide-exact",
+      "kind": "core",
+      "purpose": "平均分 3 份恰好整除，餘數 0",
+      "input": {
+        "operation": "divide",
+        "durationA": "0:10:00",
+        "durationB": "",
+        "scalar": "3"
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "operation": "divide",
+          "aMs": 600000,
+          "aDisplay": "0:10:00.000",
+          "bMs": null,
+          "bDisplay": null,
+          "scalarThousandths": 3000,
+          "scalarDisplay": "3.000",
+          "resultMs": 200000,
+          "resultDisplay": "0:03:20.000",
+          "resultSign": "positive",
+          "resultHours": 0,
+          "resultMinutes": 3,
+          "resultSeconds": 20,
+          "resultMilliseconds": 0,
+          "totalSeconds": "200.000",
+          "totalMinutes": "3.333333",
+          "totalHours": "0.055556",
+          "exactResultMs": null,
+          "roundingDeltaMs": null,
+          "divisionRemainderMs": 0,
+          "divisionIsExact": true,
+          "disclaimerZh": "本工具只做時間長度（時：分：秒）的加減、乘除與單位換算，不處理日期、時區或日曆天數；所有結果以毫秒精確計算，乘法結果四捨五入至最接近的毫秒、除法以整數毫秒的商與餘數表示，顯示的總分鐘與總小時為捨入後的值，精確值請以毫秒與時：分：秒顯示為準。",
+          "disclaimerEn": "This tool only adds, subtracts, multiplies, divides, and converts time durations (hours, minutes, and seconds); it does not handle dates, time zones, or calendar days. Results are computed exactly in milliseconds: multiplication is rounded to the nearest millisecond and division is reported as a whole-millisecond quotient with a remainder, while total minutes and total hours are rounded display values, so use the millisecond value and the hours:minutes:seconds display as the exact result."
+        }
+      }
+    },
+    {
+      "id": "divide-remainder",
+      "kind": "core",
+      "purpose": "10000 毫秒分 3 份，商 3333 毫秒、餘數 1 毫秒",
+      "input": {
+        "operation": "divide",
+        "durationA": "0:00:10",
+        "durationB": "",
+        "scalar": "3"
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "operation": "divide",
+          "aMs": 10000,
+          "aDisplay": "0:00:10.000",
+          "bMs": null,
+          "bDisplay": null,
+          "scalarThousandths": 3000,
+          "scalarDisplay": "3.000",
+          "resultMs": 3333,
+          "resultDisplay": "0:00:03.333",
+          "resultSign": "positive",
+          "resultHours": 0,
+          "resultMinutes": 0,
+          "resultSeconds": 3,
+          "resultMilliseconds": 333,
+          "totalSeconds": "3.333",
+          "totalMinutes": "0.055550",
+          "totalHours": "0.000926",
+          "exactResultMs": null,
+          "roundingDeltaMs": null,
+          "divisionRemainderMs": 1,
+          "divisionIsExact": false,
+          "disclaimerZh": "本工具只做時間長度（時：分：秒）的加減、乘除與單位換算，不處理日期、時區或日曆天數；所有結果以毫秒精確計算，乘法結果四捨五入至最接近的毫秒、除法以整數毫秒的商與餘數表示，顯示的總分鐘與總小時為捨入後的值，精確值請以毫秒與時：分：秒顯示為準。",
+          "disclaimerEn": "This tool only adds, subtracts, multiplies, divides, and converts time durations (hours, minutes, and seconds); it does not handle dates, time zones, or calendar days. Results are computed exactly in milliseconds: multiplication is rounded to the nearest millisecond and division is reported as a whole-millisecond quotient with a remainder, while total minutes and total hours are rounded display values, so use the millisecond value and the hours:minutes:seconds display as the exact result."
+        }
+      }
+    },
+    {
+      "id": "convert-unit-minutes",
+      "kind": "core",
+      "purpose": "90m 換算正規化為 1:30:00.000",
+      "input": {
+        "operation": "convert",
+        "durationA": "90m",
+        "durationB": "",
+        "scalar": ""
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "operation": "convert",
+          "aMs": 5400000,
+          "aDisplay": "1:30:00.000",
+          "bMs": null,
+          "bDisplay": null,
+          "scalarThousandths": null,
+          "scalarDisplay": null,
+          "resultMs": 5400000,
+          "resultDisplay": "1:30:00.000",
+          "resultSign": "positive",
+          "resultHours": 1,
+          "resultMinutes": 30,
+          "resultSeconds": 0,
+          "resultMilliseconds": 0,
+          "totalSeconds": "5400.000",
+          "totalMinutes": "90.000000",
+          "totalHours": "1.500000",
+          "exactResultMs": "5400000.000",
+          "roundingDeltaMs": "0.000",
+          "divisionRemainderMs": null,
+          "divisionIsExact": null,
+          "disclaimerZh": "本工具只做時間長度（時：分：秒）的加減、乘除與單位換算，不處理日期、時區或日曆天數；所有結果以毫秒精確計算，乘法結果四捨五入至最接近的毫秒、除法以整數毫秒的商與餘數表示，顯示的總分鐘與總小時為捨入後的值，精確值請以毫秒與時：分：秒顯示為準。",
+          "disclaimerEn": "This tool only adds, subtracts, multiplies, divides, and converts time durations (hours, minutes, and seconds); it does not handle dates, time zones, or calendar days. Results are computed exactly in milliseconds: multiplication is rounded to the nearest millisecond and division is reported as a whole-millisecond quotient with a remainder, while total minutes and total hours are rounded display values, so use the millisecond value and the hours:minutes:seconds display as the exact result."
+        }
+      }
+    },
+    {
+      "id": "convert-decimal-hours",
+      "kind": "core",
+      "purpose": "1.5h 換算，aDisplay 正規化",
+      "input": {
+        "operation": "convert",
+        "durationA": "1.5h",
+        "durationB": "",
+        "scalar": ""
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "operation": "convert",
+          "aMs": 5400000,
+          "aDisplay": "1:30:00.000",
+          "bMs": null,
+          "bDisplay": null,
+          "scalarThousandths": null,
+          "scalarDisplay": null,
+          "resultMs": 5400000,
+          "resultDisplay": "1:30:00.000",
+          "resultSign": "positive",
+          "resultHours": 1,
+          "resultMinutes": 30,
+          "resultSeconds": 0,
+          "resultMilliseconds": 0,
+          "totalSeconds": "5400.000",
+          "totalMinutes": "90.000000",
+          "totalHours": "1.500000",
+          "exactResultMs": "5400000.000",
+          "roundingDeltaMs": "0.000",
+          "divisionRemainderMs": null,
+          "divisionIsExact": null,
+          "disclaimerZh": "本工具只做時間長度（時：分：秒）的加減、乘除與單位換算，不處理日期、時區或日曆天數；所有結果以毫秒精確計算，乘法結果四捨五入至最接近的毫秒、除法以整數毫秒的商與餘數表示，顯示的總分鐘與總小時為捨入後的值，精確值請以毫秒與時：分：秒顯示為準。",
+          "disclaimerEn": "This tool only adds, subtracts, multiplies, divides, and converts time durations (hours, minutes, and seconds); it does not handle dates, time zones, or calendar days. Results are computed exactly in milliseconds: multiplication is rounded to the nearest millisecond and division is reported as a whole-millisecond quotient with a remainder, while total minutes and total hours are rounded display values, so use the millisecond value and the hours:minutes:seconds display as the exact result."
+        }
+      }
+    },
+    {
+      "id": "colon-two-part",
+      "kind": "core",
+      "purpose": "兩段式 75:30 為總分鐘 75 分 30 秒",
+      "input": {
+        "operation": "convert",
+        "durationA": "75:30",
+        "durationB": "",
+        "scalar": ""
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "operation": "convert",
+          "aMs": 4530000,
+          "aDisplay": "1:15:30.000",
+          "bMs": null,
+          "bDisplay": null,
+          "scalarThousandths": null,
+          "scalarDisplay": null,
+          "resultMs": 4530000,
+          "resultDisplay": "1:15:30.000",
+          "resultSign": "positive",
+          "resultHours": 1,
+          "resultMinutes": 15,
+          "resultSeconds": 30,
+          "resultMilliseconds": 0,
+          "totalSeconds": "4530.000",
+          "totalMinutes": "75.500000",
+          "totalHours": "1.258333",
+          "exactResultMs": "4530000.000",
+          "roundingDeltaMs": "0.000",
+          "divisionRemainderMs": null,
+          "divisionIsExact": null,
+          "disclaimerZh": "本工具只做時間長度（時：分：秒）的加減、乘除與單位換算，不處理日期、時區或日曆天數；所有結果以毫秒精確計算，乘法結果四捨五入至最接近的毫秒、除法以整數毫秒的商與餘數表示，顯示的總分鐘與總小時為捨入後的值，精確值請以毫秒與時：分：秒顯示為準。",
+          "disclaimerEn": "This tool only adds, subtracts, multiplies, divides, and converts time durations (hours, minutes, and seconds); it does not handle dates, time zones, or calendar days. Results are computed exactly in milliseconds: multiplication is rounded to the nearest millisecond and division is reported as a whole-millisecond quotient with a remainder, while total minutes and total hours are rounded display values, so use the millisecond value and the hours:minutes:seconds display as the exact result."
+        }
+      }
+    },
+    {
+      "id": "unit-milliseconds",
+      "kind": "core",
+      "purpose": "1h2m3s4ms 分量與總量六位捨入",
+      "input": {
+        "operation": "convert",
+        "durationA": "1h2m3s4ms",
+        "durationB": "",
+        "scalar": ""
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "operation": "convert",
+          "aMs": 3723004,
+          "aDisplay": "1:02:03.004",
+          "bMs": null,
+          "bDisplay": null,
+          "scalarThousandths": null,
+          "scalarDisplay": null,
+          "resultMs": 3723004,
+          "resultDisplay": "1:02:03.004",
+          "resultSign": "positive",
+          "resultHours": 1,
+          "resultMinutes": 2,
+          "resultSeconds": 3,
+          "resultMilliseconds": 4,
+          "totalSeconds": "3723.004",
+          "totalMinutes": "62.050067",
+          "totalHours": "1.034168",
+          "exactResultMs": "3723004.000",
+          "roundingDeltaMs": "0.000",
+          "divisionRemainderMs": null,
+          "divisionIsExact": null,
+          "disclaimerZh": "本工具只做時間長度（時：分：秒）的加減、乘除與單位換算，不處理日期、時區或日曆天數；所有結果以毫秒精確計算，乘法結果四捨五入至最接近的毫秒、除法以整數毫秒的商與餘數表示，顯示的總分鐘與總小時為捨入後的值，精確值請以毫秒與時：分：秒顯示為準。",
+          "disclaimerEn": "This tool only adds, subtracts, multiplies, divides, and converts time durations (hours, minutes, and seconds); it does not handle dates, time zones, or calendar days. Results are computed exactly in milliseconds: multiplication is rounded to the nearest millisecond and division is reported as a whole-millisecond quotient with a remainder, while total minutes and total hours are rounded display values, so use the millisecond value and the hours:minutes:seconds display as the exact result."
+        }
+      }
+    },
+    {
+      "id": "negative-repeating-totals",
+      "kind": "core",
+      "purpose": "負 1000 毫秒的總分鐘／總小時六位捨入",
+      "input": {
+        "operation": "subtract",
+        "durationA": "0:00:01",
+        "durationB": "0:00:02",
+        "scalar": ""
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "operation": "subtract",
+          "aMs": 1000,
+          "aDisplay": "0:00:01.000",
+          "bMs": 2000,
+          "bDisplay": "0:00:02.000",
+          "scalarThousandths": null,
+          "scalarDisplay": null,
+          "resultMs": -1000,
+          "resultDisplay": "-0:00:01.000",
+          "resultSign": "negative",
+          "resultHours": 0,
+          "resultMinutes": 0,
+          "resultSeconds": 1,
+          "resultMilliseconds": 0,
+          "totalSeconds": "-1.000",
+          "totalMinutes": "-0.016667",
+          "totalHours": "-0.000278",
+          "exactResultMs": "-1000.000",
+          "roundingDeltaMs": "0.000",
+          "divisionRemainderMs": null,
+          "divisionIsExact": null,
+          "disclaimerZh": "本工具只做時間長度（時：分：秒）的加減、乘除與單位換算，不處理日期、時區或日曆天數；所有結果以毫秒精確計算，乘法結果四捨五入至最接近的毫秒、除法以整數毫秒的商與餘數表示，顯示的總分鐘與總小時為捨入後的值，精確值請以毫秒與時：分：秒顯示為準。",
+          "disclaimerEn": "This tool only adds, subtracts, multiplies, divides, and converts time durations (hours, minutes, and seconds); it does not handle dates, time zones, or calendar days. Results are computed exactly in milliseconds: multiplication is rounded to the nearest millisecond and division is reported as a whole-millisecond quotient with a remainder, while total minutes and total hours are rounded display values, so use the millisecond value and the hours:minutes:seconds display as the exact result."
+        }
+      }
+    },
+    {
+      "id": "max-input-convert",
+      "kind": "core",
+      "purpose": "輸入上限 2400h 恰好合法",
+      "input": {
+        "operation": "convert",
+        "durationA": "2400h",
+        "durationB": "",
+        "scalar": ""
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "operation": "convert",
+          "aMs": 8640000000,
+          "aDisplay": "2400:00:00.000",
+          "bMs": null,
+          "bDisplay": null,
+          "scalarThousandths": null,
+          "scalarDisplay": null,
+          "resultMs": 8640000000,
+          "resultDisplay": "2400:00:00.000",
+          "resultSign": "positive",
+          "resultHours": 2400,
+          "resultMinutes": 0,
+          "resultSeconds": 0,
+          "resultMilliseconds": 0,
+          "totalSeconds": "8640000.000",
+          "totalMinutes": "144000.000000",
+          "totalHours": "2400.000000",
+          "exactResultMs": "8640000000.000",
+          "roundingDeltaMs": "0.000",
+          "divisionRemainderMs": null,
+          "divisionIsExact": null,
+          "disclaimerZh": "本工具只做時間長度（時：分：秒）的加減、乘除與單位換算，不處理日期、時區或日曆天數；所有結果以毫秒精確計算，乘法結果四捨五入至最接近的毫秒、除法以整數毫秒的商與餘數表示，顯示的總分鐘與總小時為捨入後的值，精確值請以毫秒與時：分：秒顯示為準。",
+          "disclaimerEn": "This tool only adds, subtracts, multiplies, divides, and converts time durations (hours, minutes, and seconds); it does not handle dates, time zones, or calendar days. Results are computed exactly in milliseconds: multiplication is rounded to the nearest millisecond and division is reported as a whole-millisecond quotient with a remainder, while total minutes and total hours are rounded display values, so use the millisecond value and the hours:minutes:seconds display as the exact result."
+        }
+      }
+    },
+    {
+      "id": "multiply-overflow",
+      "kind": "core",
+      "purpose": "2400h×1000 超過結果上限 RESULT_OVERFLOW",
+      "input": {
+        "operation": "multiply",
+        "durationA": "2400h",
+        "durationB": "",
+        "scalar": "1000"
+      },
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "RESULT_OVERFLOW",
+          "field": null,
+          "row": null
+        }
+      }
+    },
+    {
+      "id": "colon-field-range",
+      "kind": "core",
+      "purpose": "冒號式秒段 60 不合文法 FORMAT",
+      "input": {
+        "operation": "convert",
+        "durationA": "1:60:00",
+        "durationB": "",
+        "scalar": ""
+      },
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "FORMAT",
+          "field": "durationA",
+          "row": null
+        }
+      }
+    },
+    {
+      "id": "unit-order",
+      "kind": "core",
+      "purpose": "單位項順序錯誤 30m1h FORMAT",
+      "input": {
+        "operation": "convert",
+        "durationA": "30m1h",
+        "durationB": "",
+        "scalar": ""
+      },
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "FORMAT",
+          "field": "durationA",
+          "row": null
+        }
+      }
+    },
+    {
+      "id": "b-not-applicable",
+      "kind": "core",
+      "purpose": "乘法填了 durationB 回 NOT_APPLICABLE",
+      "input": {
+        "operation": "multiply",
+        "durationA": "1h",
+        "durationB": "1h",
+        "scalar": "2"
+      },
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "NOT_APPLICABLE",
+          "field": "durationB",
+          "row": null
+        }
+      }
+    },
+    {
+      "id": "scalar-empty",
+      "kind": "core",
+      "purpose": "乘法倍率空白 EMPTY",
+      "input": {
+        "operation": "multiply",
+        "durationA": "1h",
+        "durationB": "",
+        "scalar": ""
+      },
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "EMPTY",
+          "field": "scalar",
+          "row": null
+        }
+      }
+    },
+    {
+      "id": "divide-zero",
+      "kind": "core",
+      "purpose": "份數 0 RANGE",
+      "input": {
+        "operation": "divide",
+        "durationA": "1h",
+        "durationB": "",
+        "scalar": "0"
+      },
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "RANGE",
+          "field": "scalar",
+          "row": null
+        }
+      }
+    },
+    {
+      "id": "divide-decimal-scalar",
+      "kind": "core",
+      "purpose": "份數小數 INTEGER_FORMAT",
+      "input": {
+        "operation": "divide",
+        "durationA": "1h",
+        "durationB": "",
+        "scalar": "2.5"
+      },
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "INTEGER_FORMAT",
+          "field": "scalar",
+          "row": null
+        }
+      }
+    },
+    {
+      "id": "scalar-range",
+      "kind": "core",
+      "purpose": "倍率 1000.001 超過上限 RANGE",
+      "input": {
+        "operation": "multiply",
+        "durationA": "1h",
+        "durationB": "",
+        "scalar": "1000.001"
+      },
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "RANGE",
+          "field": "scalar",
+          "row": null
+        }
+      }
+    },
+    {
+      "id": "input-range",
+      "kind": "core",
+      "purpose": "2400h1ms 超過輸入上限 RANGE",
+      "input": {
+        "operation": "convert",
+        "durationA": "2400h1ms",
+        "durationB": "",
+        "scalar": ""
+      },
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "RANGE",
+          "field": "durationA",
+          "row": null
+        }
+      }
+    },
+    {
+      "id": "first-error-order",
+      "kind": "core",
+      "purpose": "多欄錯誤只報 operation",
+      "input": {
+        "operation": "sum",
+        "durationA": "abc",
+        "durationB": "",
+        "scalar": ""
+      },
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "FORMAT",
+          "field": "operation",
+          "row": null
+        }
+      }
+    },
+    {
+      "id": "duration-input-limit",
+      "kind": "core",
+      "purpose": "durationA raw 33 字元 INPUT_LIMIT",
+      "input": {
+        "operation": "convert",
+        "durationA": "123456789012345678901234567890123",
+        "durationB": "",
+        "scalar": ""
+      },
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "INPUT_LIMIT",
+          "field": "durationA",
+          "row": null
+        }
+      }
+    },
+    {
+      "id": "state-dirty-error",
+      "kind": "controller",
+      "purpose": "先產出真結果，再改為無效輸入，舊結果及所有下載立即失效。",
+      "input": {
+        "initial": {
+          "operation": "add",
+          "durationA": "1:30:00",
+          "durationB": "0:45:30",
+          "scalar": ""
+        },
+        "edit": {
+          "operation": "divide",
+          "durationA": "1h",
+          "durationB": "",
+          "scalar": "0"
+        }
+      },
+      "expected": {
+        "afterRun": {
+          "state": "success",
+          "reportAvailable": true
+        },
+        "afterEdit": {
+          "state": "dirty",
+          "reportAvailable": false
+        },
+        "afterRerun": {
+          "state": "error",
+          "reportAvailable": false,
+          "error": {
+            "code": "RANGE",
+            "field": "scalar",
+            "row": null
+          }
+        }
+      }
+    },
+    {
+      "id": "state-cancel-late",
+      "kind": "controller",
+      "purpose": "延遲成功後取消，舊回傳不能復活，重設回預設值。",
+      "input": {
+        "draft": {
+          "operation": "add",
+          "durationA": "1:30:00",
+          "durationB": "0:45:30",
+          "scalar": ""
+        },
+        "lateResult": {
+          "operation": "add",
+          "aMs": 5400000,
+          "aDisplay": "1:30:00.000",
+          "bMs": 2730000,
+          "bDisplay": "0:45:30.000",
+          "scalarThousandths": null,
+          "scalarDisplay": null,
+          "resultMs": 8130000,
+          "resultDisplay": "2:15:30.000",
+          "resultSign": "positive",
+          "resultHours": 2,
+          "resultMinutes": 15,
+          "resultSeconds": 30,
+          "resultMilliseconds": 0,
+          "totalSeconds": "8130.000",
+          "totalMinutes": "135.500000",
+          "totalHours": "2.258333",
+          "exactResultMs": "8130000.000",
+          "roundingDeltaMs": "0.000",
+          "divisionRemainderMs": null,
+          "divisionIsExact": null,
+          "disclaimerZh": "本工具只做時間長度（時：分：秒）的加減、乘除與單位換算，不處理日期、時區或日曆天數；所有結果以毫秒精確計算，乘法結果四捨五入至最接近的毫秒、除法以整數毫秒的商與餘數表示，顯示的總分鐘與總小時為捨入後的值，精確值請以毫秒與時：分：秒顯示為準。",
+          "disclaimerEn": "This tool only adds, subtracts, multiplies, divides, and converts time durations (hours, minutes, and seconds); it does not handle dates, time zones, or calendar days. Results are computed exactly in milliseconds: multiplication is rounded to the nearest millisecond and division is reported as a whole-millisecond quotient with a remainder, while total minutes and total hours are rounded display values, so use the millisecond value and the hours:minutes:seconds display as the exact result."
+        }
+      },
+      "expected": {
+        "whilePending": {
+          "state": "busy",
+          "reportAvailable": false
+        },
+        "afterCancel": {
+          "state": "cancelled",
+          "reportAvailable": false,
+          "draft": {
+            "operation": "add",
+            "durationA": "1:30:00",
+            "durationB": "0:45:30",
+            "scalar": ""
+          }
+        },
+        "afterLateResult": {
+          "state": "cancelled",
+          "reportAvailable": false
+        },
+        "afterReset": {
+          "state": "empty",
+          "reportAvailable": false,
+          "draft": {
+            "operation": "add",
+            "durationA": "1:30:00",
+            "durationB": "0:45:30",
+            "scalar": ""
+          }
+        }
+      }
+    },
+    {
+      "id": "state-replace-late",
+      "kind": "controller",
+      "purpose": "新工作失敗後收到上一份工作的成功，保留目前錯誤。",
+      "input": {
+        "olderDraft": {
+          "operation": "add",
+          "durationA": "1:30:00",
+          "durationB": "0:45:30",
+          "scalar": ""
+        },
+        "newerDraft": {
+          "operation": "divide",
+          "durationA": "1h",
+          "durationB": "",
+          "scalar": "0"
+        },
+        "olderLateResult": {
+          "operation": "add",
+          "aMs": 5400000,
+          "aDisplay": "1:30:00.000",
+          "bMs": 2730000,
+          "bDisplay": "0:45:30.000",
+          "scalarThousandths": null,
+          "scalarDisplay": null,
+          "resultMs": 8130000,
+          "resultDisplay": "2:15:30.000",
+          "resultSign": "positive",
+          "resultHours": 2,
+          "resultMinutes": 15,
+          "resultSeconds": 30,
+          "resultMilliseconds": 0,
+          "totalSeconds": "8130.000",
+          "totalMinutes": "135.500000",
+          "totalHours": "2.258333",
+          "exactResultMs": "8130000.000",
+          "roundingDeltaMs": "0.000",
+          "divisionRemainderMs": null,
+          "divisionIsExact": null,
+          "disclaimerZh": "本工具只做時間長度（時：分：秒）的加減、乘除與單位換算，不處理日期、時區或日曆天數；所有結果以毫秒精確計算，乘法結果四捨五入至最接近的毫秒、除法以整數毫秒的商與餘數表示，顯示的總分鐘與總小時為捨入後的值，精確值請以毫秒與時：分：秒顯示為準。",
+          "disclaimerEn": "This tool only adds, subtracts, multiplies, divides, and converts time durations (hours, minutes, and seconds); it does not handle dates, time zones, or calendar days. Results are computed exactly in milliseconds: multiplication is rounded to the nearest millisecond and division is reported as a whole-millisecond quotient with a remainder, while total minutes and total hours are rounded display values, so use the millisecond value and the hours:minutes:seconds display as the exact result."
+        }
+      },
+      "expected": {
+        "afterNewerResult": {
+          "state": "error",
+          "reportAvailable": false,
+          "error": {
+            "code": "RANGE",
+            "field": "scalar",
+            "row": null
+          }
+        },
+        "afterOlderLateResult": {
+          "state": "error",
+          "reportAvailable": false,
+          "error": {
+            "code": "RANGE",
+            "field": "scalar",
+            "row": null
+          }
+        }
+      }
+    }
+  ]
+}
