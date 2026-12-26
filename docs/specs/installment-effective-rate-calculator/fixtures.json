@@ -1,0 +1,665 @@
+{
+  "schemaVersion": 1,
+  "specId": "spec-installment-effective-rate-calculator-20261130",
+  "slug": "installment-effective-rate-calculator",
+  "productChecks": "NOT_RUN",
+  "cases": [
+    {
+      "id": "single-period-1pct",
+      "kind": "core",
+      "purpose": "單期精確 1% 月利率與有效年利率 12.68%",
+      "input": {
+        "price": "10000",
+        "downPayment": "0",
+        "periods": "1",
+        "paymentMode": "perPeriod",
+        "perPeriodAmount": "10100",
+        "totalFee": "",
+        "cashPrice": ""
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "paymentMode": "perPeriod",
+          "periods": 1,
+          "financedCents": 1000000,
+          "principalCents": 1000000,
+          "perPeriodCents": 1010000,
+          "totalPaidCents": 1010000,
+          "totalCostCents": 10000,
+          "costVsCashCents": 10000,
+          "monthlyRatePercent": 1,
+          "nominalAnnualPercent": 12,
+          "effectiveAnnualPercent": 12.68,
+          "status": "POSITIVE_RATE",
+          "disclaimerZh": "本工具僅供教育與比較估算，不構成貸款、信用卡或財務建議；實際利率、費用與揭露口徑以金融機構文件為準。",
+          "disclaimerEn": "Educational estimate only; not lending, credit-card, or financial advice. Actual rates, fees, and disclosure bases follow the financial institution's documents."
+        }
+      }
+    },
+    {
+      "id": "zero-rate",
+      "kind": "core",
+      "purpose": "付款總額等於本金，利率精確為零",
+      "input": {
+        "price": "12000",
+        "downPayment": "0",
+        "periods": "12",
+        "paymentMode": "perPeriod",
+        "perPeriodAmount": "1000",
+        "totalFee": "",
+        "cashPrice": ""
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "paymentMode": "perPeriod",
+          "periods": 12,
+          "financedCents": 1200000,
+          "principalCents": 1200000,
+          "perPeriodCents": 100000,
+          "totalPaidCents": 1200000,
+          "totalCostCents": 0,
+          "costVsCashCents": 0,
+          "monthlyRatePercent": 0,
+          "nominalAnnualPercent": 0,
+          "effectiveAnnualPercent": 0,
+          "status": "ZERO_RATE",
+          "disclaimerZh": "本工具僅供教育與比較估算，不構成貸款、信用卡或財務建議；實際利率、費用與揭露口徑以金融機構文件為準。",
+          "disclaimerEn": "Educational estimate only; not lending, credit-card, or financial advice. Actual rates, fees, and disclosure bases follow the financial institution's documents."
+        }
+      }
+    },
+    {
+      "id": "zero-rate-cash-discount",
+      "kind": "core",
+      "purpose": "0 利率分期放棄付現折扣的機會成本利率",
+      "input": {
+        "price": "12000",
+        "downPayment": "0",
+        "periods": "12",
+        "paymentMode": "perPeriod",
+        "perPeriodAmount": "1000",
+        "totalFee": "",
+        "cashPrice": "10800"
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "paymentMode": "perPeriod",
+          "periods": 12,
+          "financedCents": 1200000,
+          "principalCents": 1080000,
+          "perPeriodCents": 100000,
+          "totalPaidCents": 1200000,
+          "totalCostCents": 0,
+          "costVsCashCents": 120000,
+          "monthlyRatePercent": 1.6594,
+          "nominalAnnualPercent": 19.91,
+          "effectiveAnnualPercent": 21.83,
+          "status": "POSITIVE_RATE",
+          "disclaimerZh": "本工具僅供教育與比較估算，不構成貸款、信用卡或財務建議；實際利率、費用與揭露口徑以金融機構文件為準。",
+          "disclaimerEn": "Educational estimate only; not lending, credit-card, or financial advice. Actual rates, fees, and disclosure bases follow the financial institution's documents."
+        }
+      }
+    },
+    {
+      "id": "down-payment",
+      "kind": "core",
+      "purpose": "頭期款後的融資額與利率",
+      "input": {
+        "price": "50000",
+        "downPayment": "10000",
+        "periods": "12",
+        "paymentMode": "perPeriod",
+        "perPeriodAmount": "3500",
+        "totalFee": "",
+        "cashPrice": ""
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "paymentMode": "perPeriod",
+          "periods": 12,
+          "financedCents": 4000000,
+          "principalCents": 4000000,
+          "perPeriodCents": 350000,
+          "totalPaidCents": 5200000,
+          "totalCostCents": 200000,
+          "costVsCashCents": 200000,
+          "monthlyRatePercent": 0.7587,
+          "nominalAnnualPercent": 9.1,
+          "effectiveAnnualPercent": 9.49,
+          "status": "POSITIVE_RATE",
+          "disclaimerZh": "本工具僅供教育與比較估算，不構成貸款、信用卡或財務建議；實際利率、費用與揭露口徑以金融機構文件為準。",
+          "disclaimerEn": "Educational estimate only; not lending, credit-card, or financial advice. Actual rates, fees, and disclosure bases follow the financial institution's documents."
+        }
+      }
+    },
+    {
+      "id": "total-fee-mode",
+      "kind": "core",
+      "purpose": "總手續費模式反解利率",
+      "input": {
+        "price": "10000",
+        "downPayment": "1000",
+        "periods": "9",
+        "paymentMode": "totalFee",
+        "perPeriodAmount": "",
+        "totalFee": "900",
+        "cashPrice": ""
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "paymentMode": "totalFee",
+          "periods": 9,
+          "financedCents": 900000,
+          "principalCents": 900000,
+          "perPeriodCents": 110000,
+          "totalPaidCents": 1090000,
+          "totalCostCents": 90000,
+          "costVsCashCents": 90000,
+          "monthlyRatePercent": 1.9498,
+          "nominalAnnualPercent": 23.4,
+          "effectiveAnnualPercent": 26.08,
+          "status": "POSITIVE_RATE",
+          "disclaimerZh": "本工具僅供教育與比較估算，不構成貸款、信用卡或財務建議；實際利率、費用與揭露口徑以金融機構文件為準。",
+          "disclaimerEn": "Educational estimate only; not lending, credit-card, or financial advice. Actual rates, fees, and disclosure bases follow the financial institution's documents."
+        }
+      }
+    },
+    {
+      "id": "total-fee-rounding",
+      "kind": "core",
+      "purpose": "每期金額不可整除時顯示捨入、求解用未捨入值",
+      "input": {
+        "price": "10000",
+        "downPayment": "0",
+        "periods": "3",
+        "paymentMode": "totalFee",
+        "perPeriodAmount": "",
+        "totalFee": "100",
+        "cashPrice": ""
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "paymentMode": "totalFee",
+          "periods": 3,
+          "financedCents": 1000000,
+          "principalCents": 1000000,
+          "perPeriodCents": 336667,
+          "totalPaidCents": 1010000,
+          "totalCostCents": 10000,
+          "costVsCashCents": 10000,
+          "monthlyRatePercent": 0.4992,
+          "nominalAnnualPercent": 5.99,
+          "effectiveAnnualPercent": 6.16,
+          "status": "POSITIVE_RATE",
+          "disclaimerZh": "本工具僅供教育與比較估算，不構成貸款、信用卡或財務建議；實際利率、費用與揭露口徑以金融機構文件為準。",
+          "disclaimerEn": "Educational estimate only; not lending, credit-card, or financial advice. Actual rates, fees, and disclosure bases follow the financial institution's documents."
+        }
+      }
+    },
+    {
+      "id": "negative-rate",
+      "kind": "core",
+      "purpose": "付款總額低於本金的負利率",
+      "input": {
+        "price": "10000",
+        "downPayment": "0",
+        "periods": "10",
+        "paymentMode": "perPeriod",
+        "perPeriodAmount": "900",
+        "totalFee": "",
+        "cashPrice": ""
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "paymentMode": "perPeriod",
+          "periods": 10,
+          "financedCents": 1000000,
+          "principalCents": 1000000,
+          "perPeriodCents": 90000,
+          "totalPaidCents": 900000,
+          "totalCostCents": -100000,
+          "costVsCashCents": -100000,
+          "monthlyRatePercent": -1.8712,
+          "nominalAnnualPercent": -22.45,
+          "effectiveAnnualPercent": -20.28,
+          "status": "NEGATIVE_RATE",
+          "disclaimerZh": "本工具僅供教育與比較估算，不構成貸款、信用卡或財務建議；實際利率、費用與揭露口徑以金融機構文件為準。",
+          "disclaimerEn": "Educational estimate only; not lending, credit-card, or financial advice. Actual rates, fees, and disclosure bases follow the financial institution's documents."
+        }
+      }
+    },
+    {
+      "id": "exact-rate-125",
+      "kind": "core",
+      "purpose": "單期精確 1.25% 月利率",
+      "input": {
+        "price": "8000",
+        "downPayment": "0",
+        "periods": "1",
+        "paymentMode": "perPeriod",
+        "perPeriodAmount": "8100",
+        "totalFee": "",
+        "cashPrice": ""
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "paymentMode": "perPeriod",
+          "periods": 1,
+          "financedCents": 800000,
+          "principalCents": 800000,
+          "perPeriodCents": 810000,
+          "totalPaidCents": 810000,
+          "totalCostCents": 10000,
+          "costVsCashCents": 10000,
+          "monthlyRatePercent": 1.25,
+          "nominalAnnualPercent": 15,
+          "effectiveAnnualPercent": 16.08,
+          "status": "POSITIVE_RATE",
+          "disclaimerZh": "本工具僅供教育與比較估算，不構成貸款、信用卡或財務建議；實際利率、費用與揭露口徑以金融機構文件為準。",
+          "disclaimerEn": "Educational estimate only; not lending, credit-card, or financial advice. Actual rates, fees, and disclosure bases follow the financial institution's documents."
+        }
+      }
+    },
+    {
+      "id": "high-rate-10pct",
+      "kind": "core",
+      "purpose": "每月 10% 高利率與有效年利率 213.84%",
+      "input": {
+        "price": "10000",
+        "downPayment": "0",
+        "periods": "2",
+        "paymentMode": "perPeriod",
+        "perPeriodAmount": "5761.90",
+        "totalFee": "",
+        "cashPrice": ""
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "paymentMode": "perPeriod",
+          "periods": 2,
+          "financedCents": 1000000,
+          "principalCents": 1000000,
+          "perPeriodCents": 576190,
+          "totalPaidCents": 1152380,
+          "totalCostCents": 152380,
+          "costVsCashCents": 152380,
+          "monthlyRatePercent": 9.9999,
+          "nominalAnnualPercent": 120,
+          "effectiveAnnualPercent": 213.84,
+          "status": "POSITIVE_RATE",
+          "disclaimerZh": "本工具僅供教育與比較估算，不構成貸款、信用卡或財務建議；實際利率、費用與揭露口徑以金融機構文件為準。",
+          "disclaimerEn": "Educational estimate only; not lending, credit-card, or financial advice. Actual rates, fees, and disclosure bases follow the financial institution's documents."
+        }
+      }
+    },
+    {
+      "id": "max-periods-zero",
+      "kind": "core",
+      "purpose": "期數上限 60 的零利率",
+      "input": {
+        "price": "60000",
+        "downPayment": "0",
+        "periods": "60",
+        "paymentMode": "perPeriod",
+        "perPeriodAmount": "1000",
+        "totalFee": "",
+        "cashPrice": ""
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "paymentMode": "perPeriod",
+          "periods": 60,
+          "financedCents": 6000000,
+          "principalCents": 6000000,
+          "perPeriodCents": 100000,
+          "totalPaidCents": 6000000,
+          "totalCostCents": 0,
+          "costVsCashCents": 0,
+          "monthlyRatePercent": 0,
+          "nominalAnnualPercent": 0,
+          "effectiveAnnualPercent": 0,
+          "status": "ZERO_RATE",
+          "disclaimerZh": "本工具僅供教育與比較估算，不構成貸款、信用卡或財務建議；實際利率、費用與揭露口徑以金融機構文件為準。",
+          "disclaimerEn": "Educational estimate only; not lending, credit-card, or financial advice. Actual rates, fees, and disclosure bases follow the financial institution's documents."
+        }
+      }
+    },
+    {
+      "id": "periods-too-many",
+      "kind": "core",
+      "purpose": "期數 61 超範圍",
+      "input": {
+        "price": "10000",
+        "downPayment": "0",
+        "periods": "61",
+        "paymentMode": "perPeriod",
+        "perPeriodAmount": "200",
+        "totalFee": "",
+        "cashPrice": ""
+      },
+      "expected": {
+        "error": {
+          "code": "RANGE",
+          "field": "periods",
+          "row": null
+        },
+        "ok": false
+      }
+    },
+    {
+      "id": "decimal-format",
+      "kind": "core",
+      "purpose": "金額三位小數不接受",
+      "input": {
+        "price": "10000.123",
+        "downPayment": "0",
+        "periods": "12",
+        "paymentMode": "perPeriod",
+        "perPeriodAmount": "1000",
+        "totalFee": "",
+        "cashPrice": ""
+      },
+      "expected": {
+        "error": {
+          "code": "DECIMAL_FORMAT",
+          "field": "price",
+          "row": null
+        },
+        "ok": false
+      }
+    },
+    {
+      "id": "down-too-large",
+      "kind": "core",
+      "purpose": "頭期款等於價格",
+      "input": {
+        "price": "10000",
+        "downPayment": "10000",
+        "periods": "12",
+        "paymentMode": "perPeriod",
+        "perPeriodAmount": "100",
+        "totalFee": "",
+        "cashPrice": ""
+      },
+      "expected": {
+        "error": {
+          "code": "DOWN_PAYMENT_TOO_LARGE",
+          "field": "downPayment",
+          "row": null
+        },
+        "ok": false
+      }
+    },
+    {
+      "id": "cash-exceeds",
+      "kind": "core",
+      "purpose": "現金價高於價格",
+      "input": {
+        "price": "10000",
+        "downPayment": "0",
+        "periods": "12",
+        "paymentMode": "perPeriod",
+        "perPeriodAmount": "1000",
+        "totalFee": "",
+        "cashPrice": "11000"
+      },
+      "expected": {
+        "error": {
+          "code": "CASH_PRICE_EXCEEDS_PRICE",
+          "field": "cashPrice",
+          "row": null
+        },
+        "ok": false
+      }
+    },
+    {
+      "id": "principal-not-positive",
+      "kind": "core",
+      "purpose": "現金價扣除頭期款後非正",
+      "input": {
+        "price": "10000",
+        "downPayment": "9000",
+        "periods": "12",
+        "paymentMode": "perPeriod",
+        "perPeriodAmount": "100",
+        "totalFee": "",
+        "cashPrice": "8000"
+      },
+      "expected": {
+        "error": {
+          "code": "PRINCIPAL_NOT_POSITIVE",
+          "field": "cashPrice",
+          "row": null
+        },
+        "ok": false
+      }
+    },
+    {
+      "id": "empty-per-period",
+      "kind": "core",
+      "purpose": "每期金額模式缺每期金額",
+      "input": {
+        "price": "10000",
+        "downPayment": "0",
+        "periods": "12",
+        "paymentMode": "perPeriod",
+        "perPeriodAmount": "",
+        "totalFee": "",
+        "cashPrice": ""
+      },
+      "expected": {
+        "error": {
+          "code": "EMPTY",
+          "field": "perPeriodAmount",
+          "row": null
+        },
+        "ok": false
+      }
+    },
+    {
+      "id": "mode-field-schema",
+      "kind": "core",
+      "purpose": "總手續費模式帶每期金額",
+      "input": {
+        "price": "10000",
+        "downPayment": "0",
+        "periods": "12",
+        "paymentMode": "totalFee",
+        "perPeriodAmount": "100",
+        "totalFee": "900",
+        "cashPrice": ""
+      },
+      "expected": {
+        "error": {
+          "code": "SCHEMA",
+          "field": "perPeriodAmount",
+          "row": null
+        },
+        "ok": false
+      }
+    },
+    {
+      "id": "state-dirty-error",
+      "kind": "controller",
+      "purpose": "先產出真結果，再改為無效輸入，舊結果及所有下載立即失效。",
+      "input": {
+        "edit": {
+          "price": "10000",
+          "downPayment": "0",
+          "periods": "61",
+          "paymentMode": "perPeriod",
+          "perPeriodAmount": "200",
+          "totalFee": "",
+          "cashPrice": ""
+        },
+        "initial": {
+          "price": "10000",
+          "downPayment": "0",
+          "periods": "1",
+          "paymentMode": "perPeriod",
+          "perPeriodAmount": "10100",
+          "totalFee": "",
+          "cashPrice": ""
+        }
+      },
+      "expected": {
+        "afterEdit": {
+          "reportAvailable": false,
+          "state": "dirty"
+        },
+        "afterRerun": {
+          "error": {
+            "code": "RANGE",
+            "field": "periods",
+            "row": null
+          },
+          "reportAvailable": false,
+          "state": "error"
+        },
+        "afterRun": {
+          "reportAvailable": true,
+          "state": "success"
+        }
+      }
+    },
+    {
+      "id": "state-cancel-late",
+      "kind": "controller",
+      "purpose": "延遲成功後取消，舊回傳不能復活，重設回預設值。",
+      "input": {
+        "draft": {
+          "price": "10000",
+          "downPayment": "0",
+          "periods": "1",
+          "paymentMode": "perPeriod",
+          "perPeriodAmount": "10100",
+          "totalFee": "",
+          "cashPrice": ""
+        },
+        "lateResult": {
+          "paymentMode": "perPeriod",
+          "periods": 1,
+          "financedCents": 1000000,
+          "principalCents": 1000000,
+          "perPeriodCents": 1010000,
+          "totalPaidCents": 1010000,
+          "totalCostCents": 10000,
+          "costVsCashCents": 10000,
+          "monthlyRatePercent": 1,
+          "nominalAnnualPercent": 12,
+          "effectiveAnnualPercent": 12.68,
+          "status": "POSITIVE_RATE",
+          "disclaimerZh": "本工具僅供教育與比較估算，不構成貸款、信用卡或財務建議；實際利率、費用與揭露口徑以金融機構文件為準。",
+          "disclaimerEn": "Educational estimate only; not lending, credit-card, or financial advice. Actual rates, fees, and disclosure bases follow the financial institution's documents."
+        }
+      },
+      "expected": {
+        "afterCancel": {
+          "draft": {
+            "cashPrice": "",
+            "downPayment": "0",
+            "paymentMode": "perPeriod",
+            "perPeriodAmount": "10100",
+            "periods": "1",
+            "price": "10000",
+            "totalFee": ""
+          },
+          "reportAvailable": false,
+          "state": "cancelled"
+        },
+        "afterLateResult": {
+          "reportAvailable": false,
+          "state": "cancelled"
+        },
+        "afterReset": {
+          "draft": {
+            "cashPrice": "",
+            "downPayment": "0",
+            "paymentMode": "perPeriod",
+            "perPeriodAmount": "1000",
+            "periods": "12",
+            "price": "12000",
+            "totalFee": ""
+          },
+          "reportAvailable": false,
+          "state": "empty"
+        },
+        "whilePending": {
+          "reportAvailable": false,
+          "state": "busy"
+        }
+      }
+    },
+    {
+      "id": "state-replace-late",
+      "kind": "controller",
+      "purpose": "新工作失敗後收到上一份工作的成功，保留目前錯誤。",
+      "input": {
+        "newerDraft": {
+          "price": "10000",
+          "downPayment": "0",
+          "periods": "61",
+          "paymentMode": "perPeriod",
+          "perPeriodAmount": "200",
+          "totalFee": "",
+          "cashPrice": ""
+        },
+        "olderDraft": {
+          "price": "10000",
+          "downPayment": "0",
+          "periods": "1",
+          "paymentMode": "perPeriod",
+          "perPeriodAmount": "10100",
+          "totalFee": "",
+          "cashPrice": ""
+        },
+        "olderLateResult": {
+          "paymentMode": "perPeriod",
+          "periods": 1,
+          "financedCents": 1000000,
+          "principalCents": 1000000,
+          "perPeriodCents": 1010000,
+          "totalPaidCents": 1010000,
+          "totalCostCents": 10000,
+          "costVsCashCents": 10000,
+          "monthlyRatePercent": 1,
+          "nominalAnnualPercent": 12,
+          "effectiveAnnualPercent": 12.68,
+          "status": "POSITIVE_RATE",
+          "disclaimerZh": "本工具僅供教育與比較估算，不構成貸款、信用卡或財務建議；實際利率、費用與揭露口徑以金融機構文件為準。",
+          "disclaimerEn": "Educational estimate only; not lending, credit-card, or financial advice. Actual rates, fees, and disclosure bases follow the financial institution's documents."
+        }
+      },
+      "expected": {
+        "afterNewerResult": {
+          "error": {
+            "code": "RANGE",
+            "field": "periods",
+            "row": null
+          },
+          "reportAvailable": false,
+          "state": "error"
+        },
+        "afterOlderLateResult": {
+          "error": {
+            "code": "RANGE",
+            "field": "periods",
+            "row": null
+          },
+          "reportAvailable": false,
+          "state": "error"
+        }
+      }
+    }
+  ]
+}
