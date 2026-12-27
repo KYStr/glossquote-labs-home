@@ -12,6 +12,55 @@ import { foundations } from "../scripts/business-foundations.mjs";
 
 const originalCatalog = JSON.parse(readFileSync(new URL("../catalog.json", import.meta.url), "utf8"));
 
+test("homepages lead to six matching business examples in both builds", () => {
+  const cases = [
+    ["web-design", /網頁設計.*報價/u, /web design quotes/i],
+    ["domain-registration", /網址註冊.*續約/u, /domain.*three years/i],
+    ["website-maintenance", /網站維護.*還原/u, /website restore/i],
+    ["ecommerce", /電子商務.*對帳/u, /reconcile.*ecommerce/i],
+    ["online-marketing", /網路行銷.*來客/u, /marketing channel.*visits/i],
+    ["management-courses", /課綱.*企管課程/u, /management course.*syllabi/i]
+  ];
+  for (const mode of ["preview", "production"]) {
+    const files = expectedFilesForProject(defaultProjectRoot(), mode);
+    const robots = mode === "production" ? "index, follow" : "noindex, nofollow";
+    for (const [prefix, lang, pattern] of [["", "zh-Hant", 1], ["en/", "en", 2]]) {
+      const home = files.get(prefix + "index.html").toString();
+      const nav = home.match(/<nav class="guide-index" id="business-examples" aria-labelledby="examples-title">[\s\S]+?<\/nav>/)?.[0];
+      assert.ok(nav, lang);
+      assert.equal(occurrences(home, 'id="business-examples"'), 1);
+      assert.equal(occurrences(home, 'id="examples-title"'), 1);
+      assert.match(nav, /<h2 id="examples-title">[^<]+<\/h2>/);
+      const links = [...nav.matchAll(/<li><a href="([^"]+)">([^<]+)<\/a><\/li>/g)];
+      assert.equal(occurrences(nav, "<a "), cases.length);
+      assert.deepEqual(links.map(link => link[1]), cases.map(([slug]) => "/" + prefix + "business/" + slug + ".html"));
+      for (const [i, [, href, label]] of links.entries()) {
+        assert.match(label, cases[i][pattern]);
+        assert.equal(occurrences(home, 'href="' + href + '"'), 1);
+        const article = files.get(href.slice(1))?.toString();
+        assert.ok(article?.includes('<html lang="' + lang + '">'), href);
+        assert.ok(article.includes('<section id="example">'), href);
+        assert.ok(article.includes('name="robots" content="' + robots + '"'), href);
+      }
+    }
+  }
+});
+
+test("the tool jump and full directory still precede the passive example list", () => {
+  for (const mode of ["preview", "production"]) {
+    const files = expectedFilesForProject(defaultProjectRoot(), mode);
+    for (const prefix of ["", "en/"]) {
+      const home = files.get(prefix + "index.html").toString();
+      const [before, after] = home.split('id="business-examples"');
+      assert.ok(before.includes('href="/' + prefix + 'business/index.html"'));
+      assert.ok(before.includes('class="primary-action" href="#all-tools"'));
+      if (!prefix) assert.ok(before.includes('id="guides"'));
+      assert.match(after, /<\/nav>\s*<section id="all-tools"/);
+      assert.doesNotMatch(after.split("</nav>")[0], /<(?:script|iframe|img|form|input|style|link)\b|\b(?:on\w+|target|hidden|tabindex|style)=/i);
+    }
+  }
+});
+
 test("each home links to both public directories in the reader's language", () => {
   const destinations = [
     ["index.html", "更多 GlossQuote 網站", "範例資料",
