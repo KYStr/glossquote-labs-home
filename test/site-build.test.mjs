@@ -7,6 +7,7 @@ import { defaultProjectRoot, readIcons, buildProject, expectedFilesForProject, v
 import { guides } from "../scripts/guides.mjs";
 import { generateSiteFiles } from "../scripts/site.mjs";
 import { operations } from "../scripts/business-operations.mjs";
+import { foundations } from "../scripts/business-foundations.mjs";
 
 const originalCatalog = JSON.parse(readFileSync(new URL("../catalog.json", import.meta.url), "utf8"));
 
@@ -59,7 +60,7 @@ test("both locales and guides share reviewed, passive, same-origin icons", () =>
     assert.deepEqual([ico.readUInt16LE(2),ico.readUInt16LE(4),ico[6],ico[22],ico[38]],[1,3,16,32,48]);
     const pages = [...files.keys()].filter(k=>k.endsWith(".html"));
     assert.equal(pages.filter(path => !path.includes("business/")).length, 13);
-    assert.equal(pages.length, 35);
+    assert.equal(pages.length, 41);
     for (const page of pages) {
       const html=files.get(page).toString();
       assert.equal(occurrences(html,'rel="icon"'),2);
@@ -554,10 +555,13 @@ const businessTopics = {
   vps: ["VPS"],
   "online-store": ["網路開店", "電子商務"],
   "website-maintenance": ["網站維護"],
-  "business-consulting": ["企管課程", "企管顧問", "企業顧問"]
+  "business-consulting": ["企管課程", "企管顧問", "企業顧問"],
+  ecommerce: ["電子商務", "B2B", "B2C", "C2C", "金流", "物流"],
+  "online-marketing": ["網路行銷", "自然搜尋", "社群", "預約率", "付費", "退訂"],
+  "management-courses": ["企管課程", "入學年度", "先修", "在職進修", "講評", "重交"]
 };
 
-test("exactly 22 paired business routes are discoverable and their metadata respects the build mode", () => {
+test("exactly 28 paired business routes are discoverable and their metadata respects the build mode", () => {
   const topics = Object.keys(businessTopics);
   const names = ["index", ...topics].map(slug => `business/${slug}.html`);
   const paths = [...names, ...names.map(name => "en/" + name)];
@@ -567,7 +571,7 @@ test("exactly 22 paired business routes are discoverable and their metadata resp
     const origin = live ? "https://glossquote.com/" : "/";
     const titles = new Set();
     const summaries = new Set();
-    assert.equal(files.size, live ? 44 : 43);
+    assert.equal(files.size, live ? 50 : 49);
     assert.deepEqual([...files.keys()].filter(name => name.includes("business/")).sort(), [...paths].sort());
     if (live) {
       const sitemap = [...files.get("sitemap.xml").toString().matchAll(/<loc>([^<]+)<\/loc>/gu)].map(m => m[1]);
@@ -578,6 +582,8 @@ test("exactly 22 paired business routes are discoverable and their metadata resp
       const hub = files.get(prefix + names[0]).toString();
       assert.equal(occurrences(home, `href="/${prefix}business/index.html"`), 1);
       assert.ok(!home.includes("business.css"));
+      assert.ok(hub.includes(prefix ? ">13 guides<" : ">13 篇指南<"));
+      assert.equal(occurrences(hub, 'class="field-link"'), 13);
       for (const slug of ["index", ...topics]) {
         const path = `business/${slug}.html`;
         const html = files.get(prefix + path).toString();
@@ -626,8 +632,8 @@ test("exactly 22 paired business routes are discoverable and their metadata resp
         }
       }
     }
-    assert.equal(titles.size, 22);
-    assert.equal(summaries.size, 22);
+    assert.equal(titles.size, 28);
+    assert.equal(summaries.size, 28);
   }
 });
 
@@ -682,14 +688,17 @@ test("business articles escape editorial content, reject arbitrary or cross-loca
   assert.throws(() => buildProject(root, "production"), /Source file exceeds the size limit/u);
 });
 
-test("five bilingual choices link to the relevant decision before the original case", () => {
+test("eight bilingual choices link to the relevant decision before the original case", () => {
   const sales = 1200 / ((5 - 2) / 100);
   const examples = {
     "website-maintenance": ["維護年費", "Annual costs", [12 * 2000, (5 - 2) * 900, 12 * 2000 + 3 * 900 + 3000, "10:15"]],
     "online-store": ["開店平台", "Selling platforms", ["B2B", "B2C", "C2C", sales, sales * .05, 1200 + 60000 * .02, 800 - (60000 * .03 - 1200)]],
-    "advertising": ["行銷管道", "Marketing channels", [30]],
+    "advertising": ["投放前檢查", "Before spending", [30]],
     "web-design": ["製作方式", "Build options", []],
-    "business-consulting": ["課程與顧問費", "Courses and fees", [24000 + 4000, 24000 + 4000 - 27000]]
+    "business-consulting": ["範圍與顧問費", "Scope and fees", [24000 + 4000, 24000 + 4000 - 27000]],
+    ecommerce: ["電商模式", "Business models", ["B2C", "B2B", "C2C"]],
+    "online-marketing": ["選行銷管道", "Choose a channel", [], 4],
+    "management-courses": ["五類課程", "Five subject areas", [], 5]
   };
   for (const mode of ["preview", "production"]) {
     const files = expectedFilesForProject(defaultProjectRoot(), mode);
@@ -703,7 +712,7 @@ test("five bilingual choices link to the relevant decision before the original c
         assert.ok(html.includes('<a href="#choice">' + item[index] + '</a>'));
         assert.ok(html.indexOf('id="choice"') < html.indexOf('id="example"'));
         const body = html.split('<section id="choice">')[1].split("</section>")[0].replaceAll(",", "");
-        assert.equal(occurrences(body, "<li><strong>"), 3);
+        assert.equal(occurrences(body, "<li><strong>"), item[3] ?? 3);
         for (const value of item[2]) assert.ok(body.includes(String(value)), slug + " " + value);
         if (slug === "advertising") {
           assert.ok(html.includes((6000 / (12 + 9)).toFixed(2)));
@@ -724,5 +733,92 @@ test("choice headings, anchor labels and descriptions are escaped", () => {
     assert.ok(!html.includes("<em>test</em>"));
   } finally {
     Object.assign(choice, saved);
+  }
+});
+
+test("each foundation guide and its practical companion have separate titles and reciprocal contextual links", () => {
+  const pairs = [
+    ["ecommerce", "online-store", ["電子商務", "網路開店"], ["ecommerce", "online store"]],
+    ["online-marketing", "advertising", ["網路行銷", "廣告投放"], ["online marketing", "ad budget"]],
+    ["management-courses", "business-consulting", ["企管課程", "企管顧問"], ["management courses", "consulting fees"]]
+  ];
+  for (const mode of ["preview", "production"]) {
+    const files = expectedFilesForProject(defaultProjectRoot(), mode);
+    for (const [a, b, zh, en] of pairs) {
+      for (const [prefix, terms] of [["", zh], ["en/", en]]) {
+        for (const [page, target, index] of [[a, b, 0], [b, a, 1]]) {
+          const html = files.get(prefix + "business/" + page + ".html").toString();
+          const title = html.match(/<title>([^<]+)<\/title>/u)[1].toLowerCase();
+          const heading = html.match(/<h1>([^<]+)<\/h1>/u)[1].toLowerCase();
+          assert.ok(title.startsWith(heading) && heading.includes(terms[index]), page);
+          assert.ok(!heading.includes(terms[1 - index]), page);
+          if (!prefix && page === "business-consulting") assert.ok(heading.includes("企業顧問"));
+          const choice = html.split('<section id="choice">')[1].split("</section>")[0];
+          assert.equal(occurrences(choice, 'href="/' + prefix + "business/" + target + '.html"'), 1);
+        }
+      }
+    }
+  }
+});
+
+test("worked examples reconcile orders, appointment rates and course requirements in both languages", () => {
+  const files = expectedFilesForProject(defaultProjectRoot(), "production");
+  const charge = 3 * 420 + 60;
+  const retained = charge - 420;
+  const visits = [12 - 2 - 1, 12 - 2 - 2];
+  const totalVisits = visits[0] + visits[1];
+  const percent = (n, total) => Number((n / total * 100).toFixed(2)) + "%";
+  const individual = 20 + 10 + 10 + 15;
+  const teamwork = 25 + 20;
+  const cases = {
+    ecommerce: {
+      rows: [["17", "8", "3", "5"], ["0", "5"], ["3", "420", "60", String(charge), "5"], ["3", "5"], ["1", "420", "5", "1", "6"]],
+      expected: ["A17", charge, retained, retained - 30, charge - 30, "OECD", "Shopify"],
+      refs: 2
+    },
+    "online-marketing": {
+      rows: [["120", "200"], ["12", "12"], ["2", "1", "2", "2"], ["12", "2", "1", "9", "12", "2", "2", "8"],
+        ["12", "120", "10", "12", "200", "6"], ["9", "120", "7.5", "8", "200", "4"]],
+      expected: [percent(12, 120), percent(12, 200), percent(visits[0], 120), percent(visits[1], 200),
+        totalVisits, percent(totalVisits, 120 + 200), percent(6, 80 - 4), "UTM"],
+      refs: 2
+    },
+    "management-courses": {
+      rows: [["20"], ["10", "10"], ["3", "15"], ["2", "25"], ["20"], [String(individual), String(teamwork)]],
+      expected: ["MIT", "2013", "15.761", (individual - 20) + "%", 4 * (2 + 1), 30 * 60, 30 * 60 / 45, 30 * 60 / 48],
+      refs: 4
+    }
+  };
+  assert.equal(individual + teamwork, 100);
+  for (const [slug, { rows, expected, refs }] of Object.entries(cases)) {
+    for (const prefix of ["", "en/"]) {
+      const html = files.get(prefix + "business/" + slug + ".html").toString();
+      const article = html.split("<article>")[1].split("</article>")[0].replaceAll(",", "");
+      const numbers = [...article.matchAll(/<tr><th scope="row">(.+?)<\/tr>/gu)].map(m => m[1].match(/\d+(?:\.\d+)?/gu));
+      assert.deepEqual(numbers, rows, prefix + slug);
+      const text = article.replace(/<[^>]+>/gu, " ");
+      for (const n of expected) assert.ok(text.includes(String(n)), prefix + slug + " " + n);
+      assert.equal(occurrences(article, 'rel="noreferrer"'), refs);
+    }
+  }
+});
+
+test("companion links escape their labels and reject invalid pairings or unapproved sources", () => {
+  const page = foundations.find(g => g.slug === "online-marketing");
+  const saved = structuredClone(page);
+  const render = () => expectedFilesForProject(defaultProjectRoot(), "preview");
+  try {
+    page.zh.choice.next = "<strong>channel</strong>";
+    const html = render().get("business/online-marketing.html").toString();
+    assert.ok(html.includes("&lt;strong&gt;channel&lt;/strong&gt;"));
+    for (const slug of ["seo", "../../other", 'a" onclick="b']) {
+      page.companion = slug;
+      assert.throws(render, /Invalid companion guide/u);
+    }
+    page.companion = saved.companion;
+    page.zh.sources[0][1] = page.en.sources[0][1];
+    assert.throws(render, /Invalid business reference/u);
+  } finally {
+    Object.assign(page, saved);
   }
 });

@@ -1,9 +1,24 @@
 import { web } from "./business-web.mjs";
 import { operations } from "./business-operations.mjs";
+import { foundations } from "./business-foundations.mjs";
 
 // Keep this independent of the editorial data. A source is approved only on its exact page.
 export const businessSources = Object.freeze({
   "business/index.html": [],
+  "business/ecommerce.html": [
+    "https://www.oecd.org/en/publications/the-2025-oecd-definition-of-e-commerce-and-guidelines-for-interpretation_2254f1de-en.html",
+    "https://help.shopify.com/zh-TW/manual/fulfillment/managing-orders/order-status"
+  ],
+  "business/online-marketing.html": [
+    "https://support.google.com/analytics/answer/9756891?hl=zh-Hant",
+    "https://support.google.com/analytics/answer/11242870?hl=zh-Hant"
+  ],
+  "business/management-courses.html": [
+    "https://management.ntu.edu.tw/BA/course/bacourse",
+    "https://ba.nccu.edu.tw/zh_tw/programs/CurriculumUndergraduate",
+    "https://ocw.mit.edu/courses/15-761-introduction-to-operations-management-spring-2013/pages/assignments/",
+    "https://ocw.mit.edu/courses/15-761-introduction-to-operations-management-spring-2013/pages/syllabus/"
+  ],
   "business/web-design.html": [
     "https://web.dev/articles/responsive-web-design-basics?hl=zh-tw"
   ],
@@ -40,6 +55,20 @@ export const businessSources = Object.freeze({
     "https://support.google.com/docs/answer/1272900?hl=zh-Hant"
   ],
   "en/business/index.html": [],
+  "en/business/ecommerce.html": [
+    "https://www.oecd.org/en/publications/the-2025-oecd-definition-of-e-commerce-and-guidelines-for-interpretation_2254f1de-en.html",
+    "https://help.shopify.com/en/manual/fulfillment/managing-orders/order-status"
+  ],
+  "en/business/online-marketing.html": [
+    "https://support.google.com/analytics/answer/9756891?hl=en",
+    "https://support.google.com/analytics/answer/11242870?hl=en"
+  ],
+  "en/business/management-courses.html": [
+    "https://management.ntu.edu.tw/BA/course/bacourse",
+    "https://ba.nccu.edu.tw/zh_tw/programs/CurriculumUndergraduate",
+    "https://ocw.mit.edu/courses/15-761-introduction-to-operations-management-spring-2013/pages/assignments/",
+    "https://ocw.mit.edu/courses/15-761-introduction-to-operations-management-spring-2013/pages/syllabus/"
+  ],
   "en/business/web-design.html": [
     "https://web.dev/articles/responsive-web-design-basics"
   ],
@@ -81,14 +110,15 @@ for (const urls of Object.values(businessSources)) Object.freeze(urls);
 const groups = [
   { id: "demand", zh: "找第一批顧客", en: "Find your first customers", topics: ["startup", "seo", "advertising"] },
   { id: "launch", zh: "把網站架起來", en: "Build a website", topics: ["web-design", "domain-registration", "ssl", "vps"] },
-  { id: "operations", zh: "讓日常營運更順", en: "Run the business", topics: ["online-store", "website-maintenance", "business-consulting"] }
+  { id: "operations", zh: "讓日常營運更順", en: "Run the business", topics: ["online-store", "website-maintenance", "business-consulting"] },
+  { id: "foundations", zh: "學經營基本功", en: "Learn the basics", topics: ["ecommerce", "online-marketing", "management-courses"] }
 ];
 
 const copy = {
   zh: {
     name: "網站與經營指南", title: "網站與經營指南，從創業、架站到開店行銷",
-    summary: "用十個案例比較網頁設計費用、檢查網站設定、規劃 SEO 與廣告預算。每篇附試算或檢查步驟，以及可列印的工作表。",
-    intro: "從手上的問題開始。先看案例怎麼做決定，再用每篇的工作表核對自己的條件。",
+    summary: "從架站、SEO 到開店成本，用案例比較方案。想了解電子商務流程、規劃網路行銷或挑選企管課程，也能從這裡開始。每篇附可列印工作表。",
+    intro: "從手上的問題開始。要架站或開店，先用案例試算費用。想弄懂電商訂單、選行銷管道或找企管課程，可以從經營基本功讀起。每篇都附可列印工作表。",
     skip: "跳至主要內容", nav: "主要導覽", tools: "所有工具", switch: "English", top: "回到頁首",
     browse: "依工作找指南", sections: "本篇內容", example: "案例拆解", practice: "實作步驟", sheet: "檢查表",
     references: "參考資料", related: "接著讀", worksheet: "可列印工作表", note: "可直接勾選，或列印後填寫。本站不會儲存勾選紀錄。",
@@ -96,8 +126,8 @@ const copy = {
   },
   en: {
     name: "Business guides", title: "Website and business guides for small teams",
-    summary: "Use ten practical cases to compare web design quotes, check hosting, plan SEO and advertising, and run an online store. Each guide includes a printable worksheet.",
-    intro: "Choose a decision you need to make. Work through the example, then use the worksheet to check your own assumptions.",
+    summary: "Compare web design quotes, plan SEO, check ecommerce orders, choose marketing channels or find a management course. Each guide has a printable worksheet.",
+    intro: "Pricing a website or a store? Work through a cost example. To trace an order, choose a marketing channel or find a management course, start with the basics. Each guide includes a printable worksheet.",
     skip: "Skip to main content", nav: "Primary navigation", tools: "All tools", switch: "繁體中文", top: "Back to top",
     browse: "Browse by task", sections: "In this guide", example: "Worked example", practice: "Steps to take", sheet: "Checklist",
     references: "References", related: "Read next", worksheet: "Printable worksheet", note: "Check items here or print the page to write notes. This site does not save your selections.",
@@ -105,13 +135,16 @@ const copy = {
   }
 };
 
-const bySlug = new Map([...web, ...operations].map(g => [g.slug, g]));
+const bySlug = new Map([...web, ...operations, ...foundations].map(g => [g.slug, g]));
 const slugs = groups.flatMap(g => g.topics);
 const number = slug => String(slugs.indexOf(slug) + 1).padStart(2, "0");
 const route = (lang, slug) => (lang === "en" ? "en/" : "") + "business/" + slug + ".html";
 
 // Each pair shares a zero baseline and units. Values stay visible without the graphic.
 const comparisons = {
+  ecommerce: [[1320, "付款成功", "Payment"], [900, "退款後", "After refund"], "NT$"],
+  "online-marketing": [[7.5, "自然搜尋", "Organic search"], [4, "社群貼文", "Social post"], "%"],
+  "management-courses": [[55, "個人", "Individual"], [45, "小組", "Team"], "%"],
   startup: [[8, "已付款", "Booked"], [12, "開班門檻", "Break-even"]],
   seo: [[1.18, "整頁點閱率", "Page CTR"], [0, "10 個查詢", "Ten queries"], "%"],
   advertising: [[360, "退款後", "After refunds"], [400, "目標 ROAS", "Target ROAS"], "%"],
@@ -135,7 +168,7 @@ function comparison(slug, lang) {
 
 function hub(lang, c, link) {
   return `<header class="field-intro">
-          <p class="field-kicker">10 ${c.unit}</p>
+          <p class="field-kicker">${slugs.length} ${c.unit}</p>
           <h1>${c.name}</h1>
           <p class="field-lead">${c.intro}</p>
           <nav class="field-jumps" aria-label="${c.browse}">${groups.map(g => `<a href="#${g.id}">${g[lang]}</a>`).join("")}</nav>
@@ -150,6 +183,8 @@ function article(lang, c, guide, link, esc, hasLengthCase) {
   const d = guide[lang];
   const slug = guide.slug;
   const allowed = businessSources[route(lang, slug)];
+  const companion = bySlug.get(guide.companion);
+  if (guide.companion && (!slugs.includes(guide.companion) || companion?.companion !== slug || !d.choice?.next)) throw Error("Invalid companion guide");
   if (allowed.length !== d.sources.length) throw Error("Missing business source");
   const sourceLink = ([label, href], index) => {
     if (allowed[index] !== href || !/^https:\/\/[a-z0-9.-]+\/[a-zA-Z0-9_./?=-]+$/u.test(href)) throw Error("Invalid business reference");
@@ -180,7 +215,9 @@ function article(lang, c, guide, link, esc, hasLengthCase) {
             <div class="field-text">
               ${d.choice ? `<section id="choice">
                 <h2>${esc(d.choice.title)}</h2>
-                <p>${esc(d.choice.intro)}</p>
+                <p>${esc(d.choice.intro)}${companion
+                  ? ` <a href="/${route(lang, guide.companion)}">${esc(d.choice.next)}</a>`
+                  : ""}</p>
                 <ol>${d.choice.options.map(([label, text]) => `<li><strong>${esc(label)}</strong><p>${esc(text)}</p></li>`).join("")}</ol>
               </section>
               ` : ""}<section id="example">
