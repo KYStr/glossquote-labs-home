@@ -742,8 +742,8 @@ test("eight bilingual choices link to the relevant decision before the original 
   const sales = 1200 / ((5 - 2) / 100);
   const examples = {
     "website-maintenance": ["維護年費", "Annual costs", [12 * 2000, (5 - 2) * 900, 12 * 2000 + 3 * 900 + 3000, "10:15"]],
-    "online-store": ["開店平台", "Selling platforms", ["B2B", "B2C", "C2C", sales, sales * .05, 1200 + 60000 * .02, 800 - (60000 * .03 - 1200)]],
-    "advertising": ["投放前檢查", "Before spending", [30]],
+    "online-store": ["開店平台", "Selling platforms", ["B2B", "B2C", "C2C", sales, sales * .05, 1200 + 60000 * .02, 800 - (60000 * .03 - 1200)], 7],
+    "advertising": ["投放前檢查", "Before spending", [30], 6],
     "web-design": ["製作方式", "Build options", []],
     "business-consulting": ["範圍與顧問費", "Scope and fees", [24000 + 4000, 24000 + 4000 - 27000]],
     ecommerce: ["電商模式", "Business models", ["B2C", "B2B", "C2C"]],
@@ -1035,4 +1035,55 @@ test("the new exercise and links escape text and reject mismatched destinations"
       assert.throws(generate, /Invalid follow-up guide/u);
     }
   } finally { Object.assign(decisions, saved); }
+});
+
+test("dated Taiwan platform comparisons total rounded order fees and retain the separate hypothetical", () => {
+  const annualFee = 390 * 12;
+  const orderValue = 399;
+  const entryOrderFee = Math.ceil(orderValue * .05);
+  const paidOrderFee = Math.ceil(orderValue * .02);
+  const annualOrders = 1200;
+  const seasonalOrders = 300;
+  const equalityOrders = annualFee / (entryOrderFee - paidOrderFee);
+  const values = [annualFee, annualOrders * entryOrderFee, annualFee + annualOrders * paidOrderFee,
+    seasonalOrders * entryOrderFee, annualFee + seasonalOrders * paidOrderFee, equalityOrders,
+    annualOrders * entryOrderFee - annualOrders * orderValue * .05, 3099 * 12];
+  for (const mode of ["preview", "production"]) {
+    const files = expectedFilesForProject(defaultProjectRoot(), mode);
+    for (const prefix of ["", "en/"]) {
+      const html = files.get(prefix + "business/online-store.html").toString();
+      const choice = html.split('<section id="choice">')[1].split("</section>")[0].replaceAll(",", "");
+      for (const n of values) assert.ok(choice.includes(String(n)), `${prefix} ${n}`);
+      for (const text of ["ShopStore", "WACA", "2026-12-28", "1200", "24", "30", "2000"]) assert.ok(choice.includes(text));
+      assert.ok(choice.includes(prefix ? "paid annually" : "限年繳"));
+      assert.ok(choice.includes(prefix ? "each order" : "每筆"));
+      assert.ok(choice.includes(prefix ? "payment collection" : "收款"));
+      assert.ok(choice.includes(prefix ? "after billing" : "帳單產生後"));
+      for (const href of ["https://shopstore.tw/price/", "https://shopstore.tw/article/67", "https://www.waca.net/pricing/online-store"]) assert.equal(occurrences(html, `href="${href}"`), 1);
+      if (prefix) assert.equal(occurrences(html, "(in Chinese)"), 3);
+    }
+  }
+});
+
+test("Google Ads trial calculations distinguish daily averages, monthly limits and budget edits", () => {
+  const trial = 6000;
+  const days = 10;
+  const naiveDaily = trial / days;
+  const dailyLimit = naiveDaily * 2;
+  const fullMonth = 200 * 30.4;
+  const roundedDown = Math.floor(trial / 30.4);
+  assert.equal(trial / dailyLimit, 5);
+  assert.ok(fullMonth > trial);
+  assert.ok(roundedDown * 30.4 < trial);
+  assert.equal(days * 2 * 300, trial);
+  for (const mode of ["preview", "production"]) {
+    const files = expectedFilesForProject(defaultProjectRoot(), mode);
+    for (const prefix of ["", "en/"]) {
+      const html = files.get(prefix + "business/advertising.html").toString();
+      const choice = html.split('<section id="choice">')[1].split("</section>")[0].replaceAll(",", "");
+      for (const n of [trial, naiveDaily, dailyLimit, fullMonth, fullMonth - trial, roundedDown, (roundedDown * 30.4).toFixed(2)]) assert.ok(choice.includes(String(n)), `${prefix} ${n}`);
+      for (const text of prefix ? ["2026-12-28", "calendar month", "highest budget", "Pay for Conversions", "pay-per-lead", "billed costs", "tax"] : ["2026-12-28", "曆月", "最高預算", "按轉換付費", "按潛在客戶付費", "已計費用", "稅費"]) assert.ok(choice.includes(text), text);
+      for (const id of ["10486637", "10487143"]) assert.equal(occurrences(html, `href="https://support.google.com/google-ads/answer/${id}?hl=${prefix ? "en" : "zh-Hant"}"`), 1);
+    }
+  }
 });
