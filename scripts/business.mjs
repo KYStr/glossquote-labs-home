@@ -1,3 +1,4 @@
+import { decisions } from "./business-decisions.mjs";
 import { web } from "./business-web.mjs";
 import { operations } from "./business-operations.mjs";
 import { foundations } from "./business-foundations.mjs";
@@ -20,18 +21,26 @@ export const businessSources = Object.freeze({
     "https://ocw.mit.edu/courses/15-761-introduction-to-operations-management-spring-2013/pages/syllabus/"
   ],
   "business/web-design.html": [
-    "https://web.dev/articles/responsive-web-design-basics?hl=zh-tw"
+    "https://web.dev/articles/responsive-web-design-basics?hl=zh-tw",
+    "https://www.w3.org/WAI/tutorials/forms/notifications/"
   ],
   "business/domain-registration.html": [
+    "https://twnic.tw/dnservice/register/?lang=zh-tw",
+    "https://twnic.tw/dnservice/register/registrar.php?lang=zh-tw",
     "https://www.cloudflare.com/zh-tw/learning/dns/glossary/what-is-a-domain-name-registrar/",
-    "https://www.cloudflare.com/zh-tw/learning/dns/dns-records/"
+    "https://www.cloudflare.com/zh-tw/learning/dns/dns-records/",
+    "https://twnic.tw/dnservice/qa.php?lang=zh-tw",
+    "https://www.icann.org/en/contracted-parties/accredited-registrars/list-of-accredited-registrars"
   ],
   "business/ssl.html": [
     "https://www.cloudflare.com/zh-tw/learning/ssl/what-is-an-ssl-certificate/",
-    "https://www.cloudflare.com/zh-tw/learning/ssl/types-of-ssl-certificates/"
+    "https://www.cloudflare.com/zh-tw/learning/ssl/types-of-ssl-certificates/",
+    "https://www.rfc-editor.org/rfc/rfc9525.html",
+    "https://cabforum.org/working-groups/server/baseline-requirements/requirements/"
   ],
   "business/vps.html": [
-    "https://aws.amazon.com/tw/what-is/vps/"
+    "https://aws.amazon.com/tw/what-is/vps/",
+    "https://docs.aws.amazon.com/zh_tw/wellarchitected/latest/reliability-pillar/rel_backing_up_data_periodic_recovery_testing_data.html"
   ],
   "business/startup.html": [
     "https://support.google.com/docs/answer/6281888?hl=zh-Hant"
@@ -39,7 +48,9 @@ export const businessSources = Object.freeze({
   "business/seo.html": [
     "https://developers.google.com/search/docs/fundamentals/seo-starter-guide?hl=zh-tw",
     "https://support.google.com/webmasters/answer/7576553?hl=zh-Hant",
-    "https://support.google.com/webmasters/answer/7042828?hl=zh-Hant"
+    "https://support.google.com/webmasters/answer/7042828?hl=zh-Hant",
+    "https://support.google.com/webmasters/answer/9012289?hl=zh-Hant",
+    "https://support.google.com/webmasters/answer/7440203?hl=zh-Hant"
   ],
   "business/advertising.html": [
     "https://support.google.com/google-ads/answer/6396841?hl=zh-Hant",
@@ -70,18 +81,26 @@ export const businessSources = Object.freeze({
     "https://ocw.mit.edu/courses/15-761-introduction-to-operations-management-spring-2013/pages/syllabus/"
   ],
   "en/business/web-design.html": [
-    "https://web.dev/articles/responsive-web-design-basics"
+    "https://web.dev/articles/responsive-web-design-basics",
+    "https://www.w3.org/WAI/tutorials/forms/notifications/"
   ],
   "en/business/domain-registration.html": [
+    "https://twnic.tw/dnservice/register/?lang=en",
+    "https://twnic.tw/dnservice/register/registrar.php?lang=en",
     "https://www.cloudflare.com/learning/dns/glossary/what-is-a-domain-name-registrar/",
-    "https://www.cloudflare.com/learning/dns/dns-records/"
+    "https://www.cloudflare.com/learning/dns/dns-records/",
+    "https://twnic.tw/dnservice/qa.php?lang=en",
+    "https://www.icann.org/en/contracted-parties/accredited-registrars/list-of-accredited-registrars"
   ],
   "en/business/ssl.html": [
     "https://www.cloudflare.com/learning/ssl/what-is-an-ssl-certificate/",
-    "https://www.cloudflare.com/learning/ssl/types-of-ssl-certificates/"
+    "https://www.cloudflare.com/learning/ssl/types-of-ssl-certificates/",
+    "https://www.rfc-editor.org/rfc/rfc9525.html",
+    "https://cabforum.org/working-groups/server/baseline-requirements/requirements/"
   ],
   "en/business/vps.html": [
-    "https://aws.amazon.com/what-is/vps/"
+    "https://aws.amazon.com/what-is/vps/",
+    "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_backing_up_data_periodic_recovery_testing_data.html"
   ],
   "en/business/startup.html": [
     "https://support.google.com/docs/answer/6281888?hl=en"
@@ -89,7 +108,9 @@ export const businessSources = Object.freeze({
   "en/business/seo.html": [
     "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
     "https://support.google.com/webmasters/answer/7576553?hl=en",
-    "https://support.google.com/webmasters/answer/7042828?hl=en"
+    "https://support.google.com/webmasters/answer/7042828?hl=en",
+    "https://support.google.com/webmasters/answer/9012289?hl=en",
+    "https://support.google.com/webmasters/answer/7440203?hl=en"
   ],
   "en/business/advertising.html": [
     "https://support.google.com/google-ads/answer/6396841?hl=en",
@@ -179,13 +200,83 @@ function hub(lang, c, link) {
         </section>`).join("\n        ")}`;
 }
 
+function bikeShop(s, esc) {
+  return `<div class="repair-study">
+                  <div role="group" aria-labelledby="repair-before">
+                    <p class="repair-label" id="repair-before">${esc(s.before)}</p>
+                    <div class="repair-old">
+                      <p>${esc(s.greeting)}</p>
+                      <dl>${s.notices.map(([label, text]) => `<div><dt>${esc(label)}</dt><dd>${esc(text)}</dd></div>`).join("")}</dl>
+                    </div>
+                  </div>
+                  <div role="group" aria-labelledby="repair-after">
+                    <p class="repair-label" id="repair-after">${esc(s.after)}</p>
+                    <div class="repair-new">
+                      <div class="repair-mast">
+                        <span>${esc(s.shop)}</span>
+                        <svg viewBox="0 0 180 88" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                          <circle cx="41" cy="57" r="26"/><circle cx="137" cy="57" r="26"/>
+                          <path d="M54 12h17 M115 11h16a6 6 0 0 1 0 12h-2 M22 14h19 M9 22h15"/>
+                          <path class="repair-frame" d="M41 57l28-31h52L83 57H41 M64 12l19 45 M114 11l23 46"/>
+                          <path d="M83 57l8 10h8 M41 57h.1 M137 57h.1"/>
+                          <circle cx="83" cy="57" r="6"/>
+                        </svg>
+                      </div>
+                      <div class="repair-offer">
+                        <p class="repair-service">${esc(s.service)}</p>
+                        <p class="repair-price"><strong>${esc(s.price)}</strong> <span>${esc(s.duration)}</span></p>
+                        <p>${esc(s.included)}</p>
+                        <details>
+                          <summary>${esc(s.action)}</summary>
+                          <dl>
+                            <div><dt>10:00</dt><dd>${esc(s.full)}</dd></div>
+                            <div><dt>11:00</dt><dd>${esc(s.available)}</dd></div>
+                          </dl>
+                        </details>
+                      </div>
+                    </div>
+                  </div>
+                </div>`;
+}
+
+function hostingPlans(d, lang, esc) {
+  return `<dl class="hosting-costs">${d.plans.map(([plan, total, fee, calculation, note]) => `
+                  <div>
+                    <dt><span>${esc(plan)}</span> <span><strong>${esc(total)}</strong> / ${lang === "zh" ? "年" : "year"}</span></dt>
+                    <dd>${esc(fee)} ${esc(note)}</dd>
+                    <dd class="hosting-math">${esc(calculation)}</dd>
+                  </div>`).join("")}
+                </dl>
+                <p class="hosting-formula">${esc(d.calculation)}</p>`;
+}
+
+function decisionSection(slug, lang, d, esc, sourceLink) {
+  const [next, anchor] = decisions[slug].next;
+  if (slug === next || !slugs.includes(next) || !["decision", "practice", "example"].includes(anchor)
+    || (anchor === "decision" && !decisions[next])) throw Error("Invalid follow-up guide");
+  const supplement = d.study ? bikeShop(d.study, esc)
+    : d.plans ? hostingPlans(d, lang, esc)
+    : d.tools ? `<ul class="decision-tools">${d.tools.map(sourceLink).join("")}</ul>` : "";
+  return `<section id="decision">
+                <h2>${esc(d.title)}</h2>
+                <p>${esc(d.intro)}</p>
+                ${supplement}
+                <ol>${d.steps.map(([heading, body]) => `<li><strong>${esc(heading)}</strong><p>${esc(body)}</p></li>`).join("")}</ol>
+                <p class="decision-follow">${esc(d.follow)} <a href="/${route(lang, next)}#${anchor}">${esc(d.link)}</a></p>
+              </section>
+              `;
+}
+
 function article(lang, c, guide, link, esc, hasLengthCase) {
   const d = guide[lang];
   const slug = guide.slug;
   const allowed = businessSources[route(lang, slug)];
   const companion = bySlug.get(guide.companion);
   if (guide.companion && (!slugs.includes(guide.companion) || companion?.companion !== slug || !d.choice?.next)) throw Error("Invalid companion guide");
-  if (allowed.length !== d.sources.length) throw Error("Missing business source");
+  const decision = decisions[slug]?.[lang];
+  const tools = decision?.tools?.length ?? 0;
+  const sources = d.sources.concat(decision?.sources ?? []);
+  if (allowed.length !== tools + sources.length) throw Error("Missing business source");
   const sourceLink = ([label, href], index) => {
     if (allowed[index] !== href || !/^https:\/\/[a-z0-9.-]+\/[a-zA-Z0-9_./?=-]+$/u.test(href)) throw Error("Invalid business reference");
     return `<li><a href="${esc(href)}" rel="noreferrer">${esc(label)}</a></li>`;
@@ -206,14 +297,15 @@ function article(lang, c, guide, link, esc, hasLengthCase) {
           </header>
           <div class="field-grid">
             <nav class="field-jumps" aria-label="${c.sections}">
-              ${d.choice ? `<a href="#choice">${esc(d.choice.label)}</a>
+              ${decision ? `<a href="#decision">${esc(decision.label)}</a>
+              ` : ""}${d.choice ? `<a href="#choice">${esc(d.choice.label)}</a>
               ` : ""}<a href="#example">${c.example}</a>
               <a href="#practice">${c.practice}</a>
               <a href="#worksheet">${c.sheet}</a>
               <a href="#references">${c.references}</a>
             </nav>
             <div class="field-text">
-              ${d.choice ? `<section id="choice">
+              ${decision ? decisionSection(slug, lang, decision, esc, sourceLink) : ""}${d.choice ? `<section id="choice">
                 <h2>${esc(d.choice.title)}</h2>
                 <p>${esc(d.choice.intro)}${companion
                   ? ` <a href="/${route(lang, guide.companion)}">${esc(d.choice.next)}</a>`
@@ -247,7 +339,8 @@ function article(lang, c, guide, link, esc, hasLengthCase) {
               </section>
               <section id="references" class="references">
                 <h2>${c.references}</h2>
-                <ul>${d.sources.map(sourceLink).join("")}</ul>
+                <ul>${sources.map((source, i) => sourceLink(source, tools + i)).join("")}</ul>${decision ? `
+                <p class="decision-reviewed">${lang === "zh" ? '查閱於 <time datetime="2026-12-28">2026 年 12 月 28 日</time>' : 'Sources checked on <time datetime="2026-12-28">28 December 2026</time>'}</p>` : ""}
               </section>
             </div>
           </div>

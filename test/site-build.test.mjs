@@ -6,6 +6,7 @@ import test from "node:test";
 import { defaultProjectRoot, readIcons, buildProject, expectedFilesForProject, verifyGeneratedTree } from "../scripts/generated.mjs";
 import { guides } from "../scripts/guides.mjs";
 import { generateSiteFiles } from "../scripts/site.mjs";
+import { decisions } from "../scripts/business-decisions.mjs";
 import { operations } from "../scripts/business-operations.mjs";
 import { foundations } from "../scripts/business-foundations.mjs";
 
@@ -821,4 +822,124 @@ test("companion links escape their labels and reject invalid pairings or unappro
   } finally {
     Object.assign(page, saved);
   }
+});
+
+test("only the five website guides add a decision and a working contextual link in each language", () => {
+  const expected = {
+    "web-design": ["seo#decision", 3], "domain-registration": ["ssl#decision", 3],
+    seo: ["web-design#decision", 5], ssl: ["domain-registration#practice", 3],
+    vps: ["website-maintenance#example", 2]
+  };
+  for (const mode of ["preview", "production"]) {
+    const files = expectedFilesForProject(defaultProjectRoot(), mode);
+    for (const prefix of ["", "en/"]) {
+      for (const slug of ["index", ...Object.keys(businessTopics)]) {
+        const path = prefix + "business/" + slug + ".html";
+        const html = files.get(path).toString();
+        const item = expected[slug];
+        assert.equal(occurrences(html, 'href="#decision"'), item ? 1 : 0, path);
+        assert.equal(occurrences(html, 'id="decision"'), item ? 1 : 0, path);
+        if (!item) continue;
+        const block = html.split('<section id="decision">')[1].split("</section>")[0];
+        const [target, anchor] = item[0].split("#");
+        const dest = prefix + "business/" + target + ".html";
+        assert.equal(occurrences(block, "<li><strong>"), item[1], path);
+        assert.equal(occurrences(block, `href="/${dest}#${anchor}"`), 1);
+        assert.equal(occurrences(files.get(dest).toString(), `id="${anchor}"`), 1);
+        assert.ok(html.indexOf('id="decision"') < html.indexOf('id="example"'));
+        assert.equal(occurrences(html, 'class="decision-reviewed"'), 1);
+        assert.doesNotMatch(block, /<(?:input|button|form|script|iframe|img)\b/iu);
+      }
+    }
+  }
+});
+
+test("the bike shop exercise has one native disclosure, readable times and two booking outcomes", () => {
+  const files = expectedFilesForProject(defaultProjectRoot(), "production");
+  for (const [prefix, action, full, available] of [
+    ["", "查看週六時段", "額滿", "可預約"], ["en/", "See Saturday times", "Full", "Available"]
+  ]) {
+    const html = files.get(prefix + "business/web-design.html").toString();
+    const study = html.split('<section id="decision">')[1].split("</section>")[0];
+    for (const side of ["before", "after"]) {
+      assert.equal(occurrences(study, `aria-labelledby="repair-${side}"`), 1);
+      assert.equal(occurrences(study, `id="repair-${side}"`), 1);
+    }
+    assert.equal(occurrences(study, "<details>"), 1);
+    assert.match(study, /<details>\s*<summary>[^<>]+<\/summary>/u);
+    for (const value of ["NT$350", "30", `<summary>${action}</summary>`,
+      `<dt>10:00</dt><dd>${full}</dd>`, `<dt>11:00</dt><dd>${available}</dd>`, "R-17",
+      prefix ? "no confirmation number" : "沒有發出成功編號"]) assert.ok(study.includes(value), value);
+    assert.doesNotMatch(study, /tabindex|role="button"|foreignObject|\ssrc=/iu);
+  }
+});
+
+test("Taiwan registration links pin the language and diagnosis and certificate sources stay page-specific", () => {
+  const files = expectedFilesForProject(defaultProjectRoot(), "production");
+  for (const prefix of ["", "en/"]) {
+    const read = slug => files.get(prefix + "business/" + slug + ".html").toString();
+    const twLang = prefix ? "en" : "zh-tw";
+    const domain = read("domain-registration");
+    for (const path of ["register/", "register/registrar.php", "qa.php"]) {
+      const link = `href="https://twnic.tw/dnservice/${path}?lang=${twLang}" rel="noreferrer"`;
+      assert.equal(occurrences(domain, link), 1);
+      if (path !== "qa.php") assert.ok(domain.indexOf(link) < domain.indexOf('id="example"'));
+    }
+    for (const value of [".com.tw", "ICANN", prefix ? "tax registration" : "稅籍登記"]) assert.ok(domain.includes(value));
+    const seo = read("seo");
+    for (const id of ["9012289", "7440203"]) {
+      assert.ok(seo.includes(`https://support.google.com/webmasters/answer/${id}?hl=${prefix ? "en" : "zh-Hant"}`));
+    }
+    const diagnosis = seo.split('<section id="decision">')[1].split("</section>")[0];
+    for (const value of ["GSC", "noindex", "CTR", prefix ? "canonical URL" : "標準網址"]) assert.ok(diagnosis.includes(value));
+    const tls = read("ssl");
+    for (const value of ["DV", "OV", "EV", "SAN", "*.shop.example.com", "taipei.example.com",
+      "https://www.rfc-editor.org/rfc/rfc9525.html", "https://cabforum.org/working-groups/server/baseline-requirements/requirements/"]) {
+      assert.ok(tls.includes(value), value);
+    }
+  }
+});
+
+test("annual hosting costs reconcile monthly fees, backup, traffic and staff time in both guides", () => {
+  const files = expectedFilesForProject(defaultProjectRoot(), "production");
+  const plans = [[300, 80, 0, 0.5], [450, 100, 50, 2], [950, 150, 100, 0.5]];
+  const rate = 600;
+  const money = n => n.toLocaleString("en-US");
+  for (const prefix of ["", "en/"]) {
+    const html = files.get(prefix + "business/vps.html").toString();
+    const rows = [...html.split('<dl class="hosting-costs">')[1].split("</dl>")[0].matchAll(/<div>([\s\S]+?)<\/div>/gu)];
+    assert.equal(rows.length, plans.length);
+    const annual = plans.map(([base, backup, transfer, hours], i) => {
+      const fee = base + backup + transfer;
+      const total = (fee + hours * rate) * 12;
+      assert.ok(rows[i][1].includes(`<strong>NT$${money(total)}</strong>`));
+      assert.ok(rows[i][1].includes(`(${money(fee)} + ${hours} × ${rate}) × 12`));
+      for (const n of [base, backup, transfer].filter(Boolean)) assert.ok(rows[i][1].includes(String(n)));
+      return total;
+    });
+    assert.ok(html.includes(money(annual[1] - annual[2])));
+  }
+});
+
+test("the new exercise and links escape text and reject mismatched destinations", () => {
+  const saved = structuredClone(decisions);
+  const generate = () => expectedFilesForProject(defaultProjectRoot(), "preview");
+  try {
+    const design = decisions["web-design"].zh;
+    design.label = design.study.notices[0][0] = design.study.action = design.link = design.steps[0][1] = "<em>test</em>";
+    const html = generate().get("business/web-design.html").toString();
+    assert.equal(occurrences(html, "&lt;em&gt;test&lt;/em&gt;"), 5);
+    assert.ok(!html.includes("<em>test</em>"));
+    const domain = decisions["domain-registration"];
+    domain.zh.tools[0][1] = domain.en.tools[0][1];
+    assert.throws(generate, /Invalid business reference/u);
+    domain.zh.tools = structuredClone(saved["domain-registration"].zh.tools);
+    decisions.ssl.en.sources[0][1] = "https://example.org/";
+    assert.throws(generate, /Invalid business reference/u);
+    decisions.ssl.en.sources = structuredClone(saved.ssl.en.sources);
+    for (const next of [["../bad", "decision"], ["seo", "decision"], ["ssl", 'bad"'], ["startup", "decision"]]) {
+      decisions.seo.next = next;
+      assert.throws(generate, /Invalid follow-up guide/u);
+    }
+  } finally { Object.assign(decisions, saved); }
 });
