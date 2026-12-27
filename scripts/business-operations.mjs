@@ -201,7 +201,10 @@ export const operations = [
         options: [
           ["有人在找型號", "搜尋報表已有「濾芯尺寸」的曝光，商品頁卻缺少量法，就先補尺寸圖和對照表。確認買家能順利結帳，再小額測試型號搜尋廣告，核對過了退貨期的新客訂單。"],
           ["顧客還不認識產品", "在社群用短片示範如何拆換。給影片一條可辨認來源的商品連結，從到站訪客中算出有多少人完成首購。若只有觀看次數，先查連結和結帳流程再花錢。"],
-          ["老客人找不到補貨入口", "讓顧客從上次訂單再次購買，向同意收信的人測試補貨提醒。將同批顧客隨機分成寄信與未寄信兩組，比較 30 天內各組回購人數占比。若訂單來源還分不清，暫緩加碼。"]
+          ["老客人找不到補貨入口", "讓顧客從上次訂單再次購買，向同意收信的人測試補貨提醒。將同批顧客隨機分成寄信與未寄信兩組，比較 30 天內各組回購人數占比。若訂單來源還分不清，暫緩加碼。"],
+          ["把 6,000 元試投換成平台設定", "截至 2026-12-28（台北），Google Ads 多數採平均每日預算的活動，單日計費上限為該預算的 2 倍。整個曆月預算固定時，每月為 30.4 倍。把 6,000 元除以 10 天，設成每天 600 元，單日可能付到 1,200 元，五天就可能用完試投額度。600 元不是每日硬上限。實際支出仍須查報表。"],
+          ["整月與短期試投分開算", "固定每日 200 元跑完整曆月，上限是 200 × 30.4 ＝ 6,080 元，比 6,000 元多 80 元。若全數 6,000 元只供這個活動的媒體費，向下取每日 197 元，整月上限為 5,988.80 元。這不是預測花費，也不保證成交。十天試投則先確認活動類型、日期、帳戶時區與幣別。若十天都適用 2 倍上限且不改預算，每日 300 元的十天計費上限合計為 10 × 2 × 300 ＝ 6,000 元。仍要每天核對累計費用，預留餘裕並暫停。其他活動、素材、代操與稅費另列。"],
+          ["修改預算後，重看上限", "對適用 2 倍每日上限的活動，修改當日上限為當天最高平均每日預算 × 2。依平均每日預算變更規則，當月計費上限為變更前已花費用 ＋ 新平均每日預算 × 剩餘曆日（含修改日）。月中開始或改結束日期，也要重查適用規則。按轉換付費，以及英文說明所列按潛在客戶付費的最高成效活動，沒有上述每日上限。核對預算報表與已計費用。放送費用可能與調整後的已計費用不同。"]
         ]
       },
       lead: "廣告投放前，先算每筆有效訂單能負擔多少廣告費。把購買當成指定行動，CPA 就是廣告費除以有效訂單數。ROAS 則是歸給這批廣告的轉換價值除以廣告費。本例用扣除退款後的實收金額計算。",
@@ -244,7 +247,9 @@ export const operations = [
       ],
       sources: [
         ["Google Ads 的平均 CPA 定義","https://support.google.com/google-ads/answer/6396841?hl=zh-Hant"],
-        ["Google Ads 的目標廣告投資報酬率","https://support.google.com/google-ads/answer/6268637?hl=zh-Hant"]
+        ["Google Ads 的目標廣告投資報酬率","https://support.google.com/google-ads/answer/6268637?hl=zh-Hant"],
+        ["Google Ads 支出上限", "https://support.google.com/google-ads/answer/10486637?hl=zh-Hant"],
+        ["Google Ads 預算變更生效方式", "https://support.google.com/google-ads/answer/10487143?hl=zh-Hant"]
       ]
     },
     en: {
@@ -259,7 +264,10 @@ export const operations = [
         options: [
           ["Buyers know the model", "If searches for filter sizes already bring impressions but the page lacks instructions, add a measuring diagram and a fit chart first. Once checkout works, test a small search campaign for model numbers. Count first orders that survive the return window."],
           ["Shoppers need a demonstration", "Show how to replace a filter in a short social video. Use a product link that identifies the source and measure the share of visitors who make a first purchase. If all you see is views, check the link and checkout before spending more."],
-          ["Customers need to reorder", "Let buyers reorder from the last receipt. Randomly split one group of email subscribers into two groups and send a reminder to just one. Compare the share of each group buying again within 30 days. Hold off on more ad spend if you cannot tell where orders came from."]
+          ["Customers need to reorder", "Let buyers reorder from the last receipt. Randomly split one group of email subscribers into two groups and send a reminder to just one. Compare the share of each group buying again within 30 days. Hold off on more ad spend if you cannot tell where orders came from."],
+          ["Translate the NT$6,000 trial into settings", "As checked on 2026-12-28, Taipei time, most Google Ads campaigns using average daily budgets have a daily billed limit of twice that budget. An unchanged budget for a full calendar month gives a monthly limit of 30.4 times the budget. Dividing NT$6,000 by ten days gives NT$600 daily. A day could cost NT$1,200 and five days could use the trial allowance. NT$600 is not a daily hard cap. Check reports for actual spend."],
+          ["Calculate full-month and short trials separately", "A fixed NT$200 daily budget for a full calendar month gives 200 × 30.4 = NT$6,080, exceeding NT$6,000 by NT$80. If all NT$6,000 is for this campaign’s media spend, rounding down to NT$197 daily gives NT$5,988.80 monthly. This neither predicts spend nor promises orders. For a ten-day trial, check campaign type, dates, account time zone and currency. If the 2× limit applies throughout with no budget edits, NT$300 daily gives ten days of billed limits totaling 10 × 2 × 300 = NT$6,000. Still check cumulative costs daily, leave headroom and pause. Budget separately for other campaigns, creative, management and tax."],
+          ["Recheck limits after edits", "For campaigns subject to the 2× daily limit, the edit day’s limit is the highest average daily budget that day × 2. Under the average-daily-budget change rules, the monthly billed limit is spend before the change + new average daily budget × remaining calendar days, including the edit day. Recheck applicable rules for a mid-month start or end-date edit too. Pay for Conversions and Performance Max with pay-per-lead goals have no such daily limit. The English help page specifies the latter exception. Check the budget report and billed costs. Served costs can differ after billing adjustments."]
         ]
       },
       lead: "How much of a sale can pay for advertising? With a purchase as the action, cost per action (CPA) is ad spend divided by valid orders. Return on ad spend (ROAS) is the conversion value attributed to those ads divided by ad spend. Here we use receipts after refunds.",
@@ -302,7 +310,9 @@ export const operations = [
       ],
       sources: [
         ["Google Ads definition of average CPA","https://support.google.com/google-ads/answer/6396841?hl=en"],
-        ["Google Ads guide to target return on ad spend","https://support.google.com/google-ads/answer/6268637?hl=en"]
+        ["Google Ads guide to target return on ad spend","https://support.google.com/google-ads/answer/6268637?hl=en"],
+        ["Google Ads spending limits", "https://support.google.com/google-ads/answer/10486637?hl=en"],
+        ["Google Ads budget change rules", "https://support.google.com/google-ads/answer/10487143?hl=en"]
       ]
     }
   },
@@ -322,7 +332,11 @@ export const operations = [
         options: [
           ["先試一筆訂單", "還在找第一批散客，可以先在有買家搜尋的市集上架。已有固定客群，想讓咖啡館依約定價格補貨，就用自己的商品試跑租用式網店，確認能否分客戶定價和匯出訂單。"],
           ["比較同一筆月銷售額", "假設市集只抽 5%，租用式網店月租 1,200 元另抽 2%。都按退款後、不含運費的商品實收金額計費。月實收 1,200 ÷ (5% − 2%) ＝ 40,000 元時，選哪邊都付 2,000 元。這組新台幣試算只比較平台費。"],
-          ["確認省下的錢夠不夠", "月實收 60,000 元時，市集收 3,000 元，網店收 2,400 元。若自己找客人每月要多花 800 元，省下的 600 元還差 200 元。金流費和物流也要另算，接著單獨看免運的影響。"]
+          ["確認省下的錢夠不夠", "月實收 60,000 元時，市集收 3,000 元，網店收 2,400 元。若自己找客人每月要多花 800 元，省下的 600 元還差 200 元。金流費和物流也要另算，接著單獨看免運的影響。"],
+          ["核對實際報價與年繳承諾", "以下依 2026-12-28（台北）官方頁面核對，和前面月租 1,200 元的假設分開。ShopStore 新手開店無月租，訂單費 5%，商品上限 24 件。小資開店每月 390 元、限年繳，年方案費為 390 × 12 ＝ 4,680 元，另收 2% 訂單費。390 元是月均價，不能逐月付款。"],
+          ["逐筆計費，再比較全年", "ShopStore 按已成立或已完成訂單的商品合計，扣除折扣與購物金後計費，不含運費與金流費。已取消、已退款或未完成結帳不計。帳單產生後才退款，需提供證明向客服申請審核豁免。每筆費用無條件進位至整元，再加總。假設每筆計費金額 399 元，每單分別收 20 元與 8 元。全年 1,200 筆時，新手方案估 24,000 元。小資方案估 4,680 ＋ 1,200 × 8 ＝ 14,280 元。實際依訂單與帳單核對。"],
+          ["只賣一季，也要算全年承諾", "若一季賣 300 筆，其餘月份零單，新手方案估 6,000 元。小資方案仍是 4,680 ＋ 300 × 8 ＝ 7,080 元，不能只算三個月月均價。每單 399 元時，費用每筆差 12 元，4,680 ÷ 12 ＝ 390 筆便相同。全年 1,200 筆若直接把 478,800 元乘 5%，只得 23,940 元，比逐筆進位的 24,000 元少算 60 元。換客單價或退款狀態就逐筆重算。"],
+          ["先查商品上限，再查收款費", "WACA 入門創業版方案費 0 元，商品上限 30 件。商務成長版每月 3,099 元、限年繳，全年 37,188 元，商品上限 2,000 件。平台不抽成，金流商仍另收手續費。用同一份商品清單與訂單金額確認能否使用，再比全年平台費。另列金流、物流、網域、加購、建置與找客成本，並核對報價的含稅口徑。功能與計費基礎不同，單看費用無法決定哪家適合。"]
         ]
       },
       lead: "網路開店先比兩筆費用。平台抽成和月租用同一個月的商品實收金額試算。運費和退貨則用同一批出貨紀錄結算。先找出哪個平台省錢，再看免運需要多接幾單才能補回運費收入。",
@@ -366,7 +380,10 @@ export const operations = [
         "新方案最低出貨量"
       ],
       sources: [
-        ["Google Analytics 電子商務購買與退款事件說明","https://developers.google.com/analytics/devguides/collection/ga4/ecommerce?hl=zh-tw"]
+        ["Google Analytics 電子商務購買與退款事件說明","https://developers.google.com/analytics/devguides/collection/ga4/ecommerce?hl=zh-tw"],
+        ["ShopStore 開店費用與商品上限", "https://shopstore.tw/price/"],
+        ["ShopStore 訂單手續費計算規則", "https://shopstore.tw/article/67"],
+        ["WACA 開店費用、商品上限與金流費說明", "https://www.waca.net/pricing/online-store"]
       ]
     },
     en: {
@@ -381,7 +398,11 @@ export const operations = [
         options: [
           ["Try a real buying task", "For your first retail customers, try a marketplace where shoppers already search. If regular cafés need their agreed prices on repeat orders, test a hosted store with your own products. Check customer pricing and order exports."],
           ["Compare the same monthly sales", "Suppose the marketplace charges only 5% and the store costs NT$1,200 a month plus 2%. Both charge on product receipts after refunds, excluding shipping. At 1,200 ÷ (5% − 2%) = NT$40,000 a month, each costs NT$2,000. This example covers platform fees alone."],
-          ["Check the savings", "At NT$60,000 a month, fees are NT$3,000 and NT$2,400 respectively. Spending an extra NT$800 to attract customers to the store would exceed the NT$600 saving by NT$200. Price payment processing and shipping separately. The next example isolates free delivery."]
+          ["Check the savings", "At NT$60,000 a month, fees are NT$3,000 and NT$2,400 respectively. Spending an extra NT$800 to attract customers to the store would exceed the NT$600 saving by NT$200. Price payment processing and shipping separately. The next example isolates free delivery."],
+          ["Check the annual commitment", "Official pages checked on 2026-12-28, Taipei time, give a separate comparison from the hypothetical NT$1,200 monthly store above. ShopStore’s entry plan has no subscription fee, a 5% order fee and a 24-product limit. Its small-business plan lists NT$390 per month, paid annually. The annual fee is 390 × 12 = NT$4,680, plus a 2% order fee. The NT$390 monthly equivalent requires annual payment."],
+          ["Round each order, then total the year", "ShopStore charges established or completed orders on goods less discounts and store credit, excluding shipping and payment fees. Canceled, refunded and unfinished checkouts are excluded. Refunds after billing require proof and an exemption review by support. Round each order fee up to a whole NT dollar, then add. At NT$399 per eligible order, fees are NT$20 and NT$8. For 1,200 annual orders, estimate NT$24,000 versus 4,680 + 1,200 × 8 = NT$14,280. Reconcile with actual orders and bills."],
+          ["A selling season still carries the annual fee", "For 300 orders in one season and none otherwise, estimate NT$6,000 versus 4,680 + 300 × 8 = NT$7,080. Counting only three monthly equivalents understates the annual commitment. These NT$399 orders differ by NT$12 in fees, so 4,680 ÷ 12 = 390 orders makes costs equal. Multiplying annual sales of NT$478,800 by 5% gives NT$23,940, understating the rounded total of NT$24,000 by NT$60. Recalculate each order if values or refund status change."],
+          ["Check the catalog limit and collection costs", "WACA’s zero-fee entry plan allows 30 products. Its growth plan lists NT$3,099 per month, paid annually, or NT$37,188 for a year, with 2,000 products. No platform commission does not mean free payment collection. Processors charge separately. Check the same catalog and order values before comparing annual platform fees. Add payment processing, shipping, domains, extras, setup and customer acquisition separately. Confirm how quoted prices treat tax. Different features and fee bases also affect the choice."]
         ]
       },
       lead: "Compare platform commissions and subscriptions using the same month of product receipts. Then settle shipping and returns for one batch of orders. That gives you two decisions. Which platform costs less, and how many extra orders would cover free shipping?",
@@ -425,7 +446,10 @@ export const operations = [
         "Minimum shipments under the new policy"
       ],
       sources: [
-        ["Google Analytics guide to ecommerce purchases and refunds","https://developers.google.com/analytics/devguides/collection/ga4/ecommerce"]
+        ["Google Analytics guide to ecommerce purchases and refunds","https://developers.google.com/analytics/devguides/collection/ga4/ecommerce"],
+        ["ShopStore pricing and product limits (in Chinese)", "https://shopstore.tw/price/"],
+        ["ShopStore per-order fee rules (in Chinese)", "https://shopstore.tw/article/67"],
+        ["WACA pricing, product limits and payment fees (in Chinese)", "https://www.waca.net/pricing/online-store"]
       ]
     }
   },

@@ -56,10 +56,15 @@ export const businessSources = Object.freeze({
   ],
   "business/advertising.html": [
     "https://support.google.com/google-ads/answer/6396841?hl=zh-Hant",
-    "https://support.google.com/google-ads/answer/6268637?hl=zh-Hant"
+    "https://support.google.com/google-ads/answer/6268637?hl=zh-Hant",
+    "https://support.google.com/google-ads/answer/10486637?hl=zh-Hant",
+    "https://support.google.com/google-ads/answer/10487143?hl=zh-Hant"
   ],
   "business/online-store.html": [
-    "https://developers.google.com/analytics/devguides/collection/ga4/ecommerce?hl=zh-tw"
+    "https://developers.google.com/analytics/devguides/collection/ga4/ecommerce?hl=zh-tw",
+    "https://shopstore.tw/price/",
+    "https://shopstore.tw/article/67",
+    "https://www.waca.net/pricing/online-store"
   ],
   "business/website-maintenance.html": [
     "https://docs.aws.amazon.com/zh_tw/wellarchitected/latest/reliability-pillar/rel_backing_up_data_periodic_recovery_testing_data.html"
@@ -120,10 +125,15 @@ export const businessSources = Object.freeze({
   ],
   "en/business/advertising.html": [
     "https://support.google.com/google-ads/answer/6396841?hl=en",
-    "https://support.google.com/google-ads/answer/6268637?hl=en"
+    "https://support.google.com/google-ads/answer/6268637?hl=en",
+    "https://support.google.com/google-ads/answer/10486637?hl=en",
+    "https://support.google.com/google-ads/answer/10487143?hl=en"
   ],
   "en/business/online-store.html": [
-    "https://developers.google.com/analytics/devguides/collection/ga4/ecommerce"
+    "https://developers.google.com/analytics/devguides/collection/ga4/ecommerce",
+    "https://shopstore.tw/price/",
+    "https://shopstore.tw/article/67",
+    "https://www.waca.net/pricing/online-store"
   ],
   "en/business/website-maintenance.html": [
     "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_backing_up_data_periodic_recovery_testing_data.html"
