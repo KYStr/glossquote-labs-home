@@ -1,6 +1,7 @@
 import { validateCatalog } from "./catalog.mjs";
 import { guides } from "./guides.mjs";
 import { businessPages } from "./business.mjs";
+import { sitemapLastmod } from "./sitemap-dates.mjs";
 
 export const PRODUCTION_ORIGIN = "https://glossquote.com";
 export const OUTPUT_DIRECTORY = Object.freeze({ preview: "dist", production: "dist-production" });
@@ -385,9 +386,12 @@ function robotsFile(mode) {
   return `User-agent: *\nAllow: /\nSitemap: ${PRODUCTION_ORIGIN}/sitemap.xml\n`;
 }
 
-function sitemapFile(available, business) {
+function sitemapFile(available, business, files) {
   const paths = ["index.html", "en/index.html", ...available.map(guideFile), ...business.keys()];
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.map(path => `  <url><loc>${PRODUCTION_ORIGIN}/${path}</loc></url>`).join("\n")}\n</urlset>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.map(path => {
+    const lastmod = sitemapLastmod(path, files.get(path));
+    return `  <url><loc>${PRODUCTION_ORIGIN}/${path}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ""}</url>`;
+  }).join("\n")}\n</urlset>\n`;
 }
 
 export function generateSiteFiles({ catalogInput, mode, cssText, businessCss, icons }) {
@@ -413,7 +417,7 @@ export function generateSiteFiles({ catalogInput, mode, cssText, businessCss, ic
     ["robots.txt", Buffer.from(robotsFile(mode), "utf8")]
   ]);
   for (const g of available) files.set(guideFile(g), Buffer.from(renderGuide(g, available, mode, published.get(toolUrl(g))), "utf8"));
-  if (mode === "production") files.set("sitemap.xml", Buffer.from(sitemapFile(available, business), "utf8"));
+  if (mode === "production") files.set("sitemap.xml", Buffer.from(sitemapFile(available, business, files), "utf8"));
   return files;
 }
 
