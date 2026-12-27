@@ -187,22 +187,24 @@ export const operations = [
   },
   {
     slug: "advertising",
+    companion: "online-marketing",
     related: ["online-store","seo"],
     zh: {
-      topic: "行銷預算",
+      topic: "廣告預算",
       title: "廣告投放怎麼抓預算？算出 CPA 上限和損益兩平 ROAS",
-      summary: "從搜尋、社群與回購挑選網路行銷管道。用 6,000 元廣告投放預算試算 CPA 與 ROAS，檢查退款後是否還值得加碼。",
+      summary: "廣告投放要花多少錢？從每筆訂單的貢獻算出 CPA 上限和損益兩平 ROAS。用 6,000 元預算核對退款、重複訂單和代操費。",
       choice: {
-        label: "行銷管道",
-        title: "網路行銷怎麼選管道？什麼時候值得投放廣告？",
-        intro: "網路行銷透過網站、搜尋、社群或電子郵件，讓顧客認識商品、完成購買並再次下單。廣告投放是付費讓訊息出現在選定的版位或受眾面前。假設你賣替換濾芯，先看顧客卡在哪一步。",
+        label: "投放前檢查",
+        title: "第一筆廣告費要投在哪裡？先試走一次購買流程",
+        intro: "假設你賣替換濾芯。選定要測試的廣告，先找出顧客從看到訊息到下單最容易中斷的地方，再決定要修商品頁，還是開始投放。",
+        next: "還沒選定管道？先看網路行銷的四週計畫。",
         options: [
           ["有人在找型號", "搜尋報表已有「濾芯尺寸」的曝光，商品頁卻缺少量法，就先補尺寸圖和對照表。確認買家能順利結帳，再小額測試型號搜尋廣告，核對過了退貨期的新客訂單。"],
           ["顧客還不認識產品", "在社群用短片示範如何拆換。給影片一條可辨認來源的商品連結，從到站訪客中算出有多少人完成首購。若只有觀看次數，先查連結和結帳流程再花錢。"],
           ["老客人找不到補貨入口", "讓顧客從上次訂單再次購買，向同意收信的人測試補貨提醒。將同批顧客隨機分成寄信與未寄信兩組，比較 30 天內各組回購人數占比。若訂單來源還分不清，暫緩加碼。"]
         ]
       },
-      lead: "ROAS 是每花 1 元廣告費帶來多少轉換價值，CPA 是每完成一次指定行動花多少錢。要訂預算，先把網路行銷的目標定成有效訂單，再看每筆能留下多少錢付廣告費。",
+      lead: "廣告投放前，先算每筆有效訂單能負擔多少廣告費。把購買當成指定行動，CPA 就是廣告費除以有效訂單數。ROAS 則是歸給這批廣告的轉換價值除以廣告費。本例用扣除退款後的實收金額計算。",
       metric: "4×",
       caption: "本例若每單想保留 60 元，目標 ROAS 至少要有 400%。",
       caseTitle: "廣告報表有 400%，就能增加預算嗎？",
@@ -246,20 +248,21 @@ export const operations = [
       ]
     },
     en: {
-      topic: "Marketing budgets",
+      topic: "Ad budgets",
       title: "How to set an ad budget with target CPA and break-even ROAS",
-      summary: "Choose an online marketing channel for first purchases or repeat orders. Use a budget of NT$6,000 to check CPA and ROAS after refunds.",
+      summary: "Set an ad spending cap from contribution per order, then check a NT$6,000 campaign for refunds, duplicate orders and management fees before increasing the budget.",
       choice: {
-        label: "Marketing channels",
-        title: "When should you pay for ads?",
-        intro: "Online marketing uses websites, search, social media and email to help people discover a product, buy it and come back. Advertising buys space or access to an audience. Imagine selling replacement filters. Where do buyers get stuck?",
+        label: "Before spending",
+        title: "Where should you spend your first ad dollar?",
+        intro: "Imagine you sell replacement filters. Walk through the buying process for the ad you have in mind. Find the point where a customer might get stuck and decide whether to fix the page before buying traffic.",
+        next: "Still choosing a channel? Try the four-week online marketing plan.",
         options: [
           ["Buyers know the model", "If searches for filter sizes already bring impressions but the page lacks instructions, add a measuring diagram and a fit chart first. Once checkout works, test a small search campaign for model numbers. Count first orders that survive the return window."],
           ["Shoppers need a demonstration", "Show how to replace a filter in a short social video. Use a product link that identifies the source and measure the share of visitors who make a first purchase. If all you see is views, check the link and checkout before spending more."],
           ["Customers need to reorder", "Let buyers reorder from the last receipt. Randomly split one group of email subscribers into two groups and send a reminder to just one. Compare the share of each group buying again within 30 days. Hold off on more ad spend if you cannot tell where orders came from."]
         ]
       },
-      lead: "Return on ad spend (ROAS) measures conversion value per dollar of ad spend. Cost per action (CPA) measures what you spend for one defined action. To budget for sales, define a valid order and work out how much of each sale can pay for ads.",
+      lead: "How much of a sale can pay for advertising? With a purchase as the action, cost per action (CPA) is ad spend divided by valid orders. Return on ad spend (ROAS) is the conversion value attributed to those ads divided by ad spend. Here we use receipts after refunds.",
       metric: "4×",
       caption: "Target ROAS of 400% to keep NT$60 per order in this example.",
       caseTitle: "If the dashboard shows 400%, should you spend more?",
@@ -305,26 +308,28 @@ export const operations = [
   },
   {
     slug: "online-store",
+    companion: "ecommerce",
     related: ["advertising","business-consulting"],
     zh: {
       topic: "開店成本",
-      title: "網路開店要不要免運？把電子商務的退貨和運費算進每一單",
-      summary: "網路開店前，先看電子商務的買賣雙方，再比較平台抽成與月租。用 100 筆出貨和 10 筆退貨，算出免運後要多接幾單才能打平。",
+      title: "網路開店費用怎麼算？比較平台抽成、月租和免運成本",
+      summary: "試算網路開店的平台費，找出抽成和月租一樣貴的銷售額。再用 100 筆出貨、10 筆退貨，計算免運後要多接幾單才能打平。",
       choice: {
         label: "開店平台",
-        title: "電子商務有哪些類型？網路開店怎麼選平台？",
-        intro: "電子商務讓買賣雙方在線上下單交易。以咖啡豆為例，烘豆店賣給家庭是 B2C，供貨給咖啡館是 B2B。個人把二手磨豆機賣給另一位個人則是 C2C。先認清誰向誰買，再選適合的下單方式。",
+        title: "網路開店怎麼選平台？先找出抽成和月租的交會點",
+        intro: "烘豆店賣給家庭（B2C）要讓新客容易找到商品，供貨給咖啡館（B2B）則得測試大量補貨。個人轉賣二手磨豆機（C2C），還要確認平台是否接受個人賣家與二手品。先排除無法接單的平台，再比費用。",
+        next: "想看買賣雙方與訂單如何對應？從電子商務流程開始。",
         options: [
           ["先試一筆訂單", "還在找第一批散客，可以先在有買家搜尋的市集上架。已有固定客群，想讓咖啡館依約定價格補貨，就用自己的商品試跑租用式網店，確認能否分客戶定價和匯出訂單。"],
           ["比較同一筆月銷售額", "假設市集只抽 5%，租用式網店月租 1,200 元另抽 2%。都按退款後、不含運費的商品實收金額計費。月實收 1,200 ÷ (5% − 2%) ＝ 40,000 元時，選哪邊都付 2,000 元。這組新台幣試算只比較平台費。"],
           ["確認省下的錢夠不夠", "月實收 60,000 元時，市集收 3,000 元，網店收 2,400 元。若自己找客人每月要多花 800 元，省下的 600 元還差 200 元。金流費和物流也要另算，接著單獨看免運的影響。"]
         ]
       },
-      lead: "免運值不值得，取決於多出的訂單能否補回少收的運費。把同一批訂單的實收、退貨和物流都結清，再除以原始出貨筆數，就能知道每寄出一單還剩多少錢。",
+      lead: "網路開店先比兩筆費用。平台抽成和月租用同一個月的商品實收金額試算。運費和退貨則用同一批出貨紀錄結算。先找出哪個平台省錢，再看免運需要多接幾單才能補回運費收入。",
       metric: "126",
       caption: "在本例成本與退貨率下，全館免運約要出貨 126 單，才能追上原來 100 單的總貢獻。",
       caseTitle: "一件賣 800 元，為什麼免運少了 54 元？",
-      scenario: "假設電子商務小店一單一件，出貨 100 單，10 單全額退款且退回商品可原價再售。留貨的 90 人各付 800 元，原方案另收 60 元運費。退貨者連運費一起退。以下為新台幣試算，金流費假設每筆固定且不退。",
+      scenario: "假設小店一單一件，出貨 100 單，10 單全額退款且退回商品可原價再售。留貨的 90 人各付 800 元，原方案另收 60 元運費。退貨者連運費一起退。以下為新台幣試算，金流費假設每筆固定且不退。",
       columns: [
         "100 筆出貨",
         "每單收運費",
@@ -366,19 +371,20 @@ export const operations = [
     },
     en: {
       topic: "Store economics",
-      title: "Should your online store offer free shipping? Count returns first",
-      summary: "Compare ecommerce marketplaces with hosted stores on the same sales basis. Then use 100 shipments and ten returns to see how many orders free shipping needs.",
+      title: "Online store costs, from platform fees to free shipping",
+      summary: "Compare a sales commission with a monthly store fee on the same receipts. Use 100 shipments and ten returns to estimate how many more orders free shipping needs.",
       choice: {
         label: "Selling platforms",
-        title: "Who buys from you, and where should they order?",
-        intro: "Ecommerce lets buyers and sellers place orders online. A roaster selling coffee to a household is a business selling to a consumer (B2C). Supplying a café is business to business (B2B). One person selling a used grinder to another is consumer to consumer (C2C).",
+        title: "Which platform costs less at your sales volume?",
+        intro: "A roaster selling to households (B2C) needs shoppers to find the beans. Supplying cafés (B2B) calls for a bulk reorder test. A person reselling a used grinder (C2C) needs a platform that accepts private sellers and secondhand goods. Check these requirements before comparing prices.",
+        next: "See how ecommerce orders move between buyers and sellers.",
         options: [
           ["Try a real buying task", "For your first retail customers, try a marketplace where shoppers already search. If regular cafés need their agreed prices on repeat orders, test a hosted store with your own products. Check customer pricing and order exports."],
           ["Compare the same monthly sales", "Suppose the marketplace charges only 5% and the store costs NT$1,200 a month plus 2%. Both charge on product receipts after refunds, excluding shipping. At 1,200 ÷ (5% − 2%) = NT$40,000 a month, each costs NT$2,000. This example covers platform fees alone."],
           ["Check the savings", "At NT$60,000 a month, fees are NT$3,000 and NT$2,400 respectively. Spending an extra NT$800 to attract customers to the store would exceed the NT$600 saving by NT$200. Price payment processing and shipping separately. The next example isolates free delivery."]
         ]
       },
-      lead: "Free shipping pays off when additional orders cover the delivery revenue you give up. Settle receipts, returns and logistics for one group of orders. Divide by the original shipments to see what each parcel contributed.",
+      lead: "Compare platform commissions and subscriptions using the same month of product receipts. Then settle shipping and returns for one batch of orders. That gives you two decisions. Which platform costs less, and how many extra orders would cover free shipping?",
       metric: "126",
       caption: "Estimated shipments needed with free shipping to match the contribution from 100 orders under the original policy.",
       caseTitle: "Why does removing a NT$60 fee cost NT$54 per shipment?",
@@ -537,22 +543,24 @@ export const operations = [
   },
   {
     slug: "business-consulting",
+    companion: "management-courses",
     related: ["online-store","startup"],
     zh: {
-      topic: "團隊改善",
-      title: "企管課程還是企管顧問？從錯單率寫出企業顧問委託書",
-      summary: "用 500 筆出貨中的 30 筆錯單判斷該上企管課程還是委託企業顧問。附企管顧問費用比較、試教題目與驗收清單。",
+      topic: "顧問委託",
+      title: "企管顧問費用怎麼比？用錯單率寫一份企業顧問委託書",
+      summary: "把訪談、試行、文件和複查列入同一份企業顧問委託書，再比較兩份企管顧問報價。用 500 筆出貨示範如何訂改善目標和驗收。",
       choice: {
-        label: "課程與顧問費",
-        title: "企管課程怎麼選？企管顧問的費用怎麼比？",
-        intro: "先想想一個月後要看到什麼成果。若希望學員能獨立分析一張錯單，可以從課程開始。兩個班別要共用一套改單流程，就要有人到現場找出資訊在哪裡中斷。",
+        label: "範圍與顧問費",
+        title: "企業顧問報價少了複查，補回去還比較便宜嗎？",
+        intro: "先想像一個月後要看到的成果。新人需要練習辨識品號，可以安排內訓。兩班人員看到的訂單版本不同，則要有人到現場找出更新在哪裡中斷。",
+        next: "若要培養分析能力，先比較企管課程的作業和回饋方式。",
         options: [
           ["選課看作業", "想學營運管理，先讀課綱裡的流程分析和品質管理單元。找一份作業範例，看看能否拿到錯單資料、畫出流程，並依講師回饋修正。團隊內訓還可請講師試教同一道題。"],
           ["找顧問看交付", "看到「企管顧問」或「企業顧問」，請雙方各交一份工作範圍。這次要訪談兩班、交付流程圖、試行一次，再開一次複查會。問清楚每一步由誰做、何時交件。"],
           ["把報價補到同一範圍", "假設甲收 24,000 元，複查另收 4,000 元。乙收 27,000 元，已含複查。其餘條件相同，甲共 28,000 元，乙省 1,000 元。這是新台幣假設報價，簽約前還要寫下如何判斷改善。"]
         ]
       },
-      lead: "如果標準流程清楚，只有部分人做不熟，可以先安排企管課程和實作。若資深員工也在交接時出錯，權責又跨部門，企管顧問的工作就應包括找出原因、試行新流程與教會團隊自行追蹤。",
+      lead: "請企管顧問前，先寫下誰遇到什麼問題、允許調整哪些流程、最後交付什麼。若資深員工也在交班時出錯，委託範圍就要涵蓋現場觀察、試行和交接。先對齊工作範圍，兩份報價才有得比。",
       metric: "20 筆",
       caption: "同樣出貨 500 筆，從 6% 降到 2% 至少要減少 20 筆錯單。",
       caseTitle: "先教揀貨，還是先改交班？",
@@ -593,20 +601,21 @@ export const operations = [
       ]
     },
     en: {
-      topic: "Team performance",
-      title: "Management training or business consulting? Write a measurable brief",
-      summary: "Use 30 errors in 500 shipments to decide between a management course and a consulting project. Compare fees, test a lesson and specify acceptance criteria.",
+      topic: "Hiring a consultant",
+      title: "Business consulting fees and scope, from quotes to sign-off",
+      summary: "Compare consulting fees for interviews, a pilot, documentation and a follow-up. Turn 500 shipments and 30 errors into a project brief with measurable targets.",
       choice: {
-        label: "Courses and fees",
-        title: "How do you compare a course with a consulting project?",
-        intro: "Picture the result you want in a month. If a learner should be able to analyze an incorrect order, start with a course. If two shifts need a shared process for changes, someone needs to observe where the information gets lost.",
+        label: "Scope and fees",
+        title: "Is the lower quote still cheaper once you add the follow-up?",
+        intro: "Picture the result you need in a month. New hires may need practice reading product codes. If two shifts see different versions of an order, someone needs to find where updates get lost.",
+        next: "For help developing analytical skills, compare management courses by assignments and feedback.",
         options: [
           ["Read a sample assignment", "For an operations management course, look for process analysis and quality management in the syllabus. Can you work with order errors, map the process and revise it with instructor feedback? For team training, ask for a sample lesson on the same problem."],
           ["Specify the work", "Whether the provider calls it management consulting or business consulting, ask for a scope of work. Here you need interviews with both shifts, a process map, one pilot and one follow-up meeting. Ask who delivers each item and when."],
           ["Match the quotes", "Suppose A charges NT$24,000 plus NT$4,000 for the follow-up. B includes it in NT$27,000. With all other terms equal, A totals NT$28,000 and B saves NT$1,000. These are hypothetical quotes. Put a test for improvement in the brief before signing."]
         ]
       },
-      lead: "When the process is clear and some people need practice, start with training. When experienced staff also make mistakes at a handoff across departments, ask a consultant to diagnose the cause, pilot a change and teach the team to track results.",
+      lead: "Before hiring a consultant, write down who has a problem, which processes can change and what the team should receive. If experienced workers also make mistakes across shifts, include observation, a pilot and handover. Ask each consultant to quote for that scope.",
       metric: "20",
       caption: "Fewer errors needed to move from 6% to 2% at the same volume of 500 shipments.",
       caseTitle: "Teach picking skills or fix the shift handoff?",
