@@ -873,11 +873,12 @@ test("companion links escape their labels and reject invalid pairings or unappro
   }
 });
 
-test("only the five website guides add a decision and a working contextual link in each language", () => {
+test("only the seven designated guides add a decision and a working contextual link in each language", () => {
   const expected = {
     "web-design": ["seo#decision", 3], "domain-registration": ["ssl#decision", 3],
     seo: ["web-design#decision", 5], ssl: ["domain-registration#practice", 3],
-    vps: ["website-maintenance#example", 2]
+    vps: ["website-maintenance#example", 2],
+    startup: ["business-consulting#practice", 2], "business-consulting": ["startup#example", 3]
   };
   for (const mode of ["preview", "production"]) {
     const files = expectedFilesForProject(defaultProjectRoot(), mode);
@@ -901,6 +902,49 @@ test("only the five website guides add a decision and a working contextual link 
       }
     }
   }
+});
+
+test("Taiwan advice links preserve the original resources and pair local questions with verification steps", () => {
+  const examples = {
+    startup: [
+      "https://startup.sme.gov.tw/home/modules/talk/", "https://startup.sme.gov.tw/home/modules/rMap/", "6281888",
+      ["場地保留期限", "報名流程卡住", "保留原價和時段"], ["hold deadline", "got stuck signing up", "price and time"]
+    ],
+    "business-consulting": [
+      "https://www.sme.gov.tw/article-tw-2893-13195", "https://data.gov.tw/dataset/29791", "1272900",
+      ["中小企業認定標準", "登錄期限", "政府推薦", "誰收回舊揀貨單"], ["SME criteria", "expiry date", "Registration doesn’t mean the government recommends the provider or guarantees results.", "Who withdraws"]
+    ]
+  };
+  for (const mode of ["preview", "production"]) {
+    const files = expectedFilesForProject(defaultProjectRoot(), mode);
+    for (const prefix of ["", "en/"]) {
+      for (const [slug, [first, second, google, zh, en]] of Object.entries(examples)) {
+        const html = files.get(prefix + "business/" + slug + ".html").toString();
+        const block = html.split('<section id="decision">')[1].split("</section>")[0];
+        const tools = block.split('<ul class="decision-tools">')[1].split("</ul>")[0];
+        assert.deepEqual([...tools.matchAll(/<a href="([^"]+)" rel="noreferrer">([^<]+)<\/a>/gu)].map(m => m[1]), [first, second]);
+        assert.equal(occurrences(tools, "(in Chinese)"), prefix ? 2 : 0);
+        for (const text of prefix ? en : zh) assert.ok(block.includes(text), text);
+        for (const url of [first, second, `https://support.google.com/docs/answer/${google}?hl=${prefix ? "en" : "zh-Hant"}`]) {
+          assert.equal(occurrences(html, `href="${url}" rel="noreferrer"`), 1);
+        }
+      }
+    }
+  }
+});
+
+test("Taiwan support resources reject substitutions, missing links and reversed order", () => {
+  const saved = structuredClone(decisions);
+  const generate = () => expectedFilesForProject(defaultProjectRoot(), "preview");
+  try {
+    decisions.startup.zh.tools.reverse();
+    assert.throws(generate, /Invalid business reference/u);
+    decisions.startup.zh.tools = structuredClone(saved.startup.zh.tools);
+    decisions["business-consulting"].en.tools[0][1] = saved.startup.en.tools[0][1];
+    assert.throws(generate, /Invalid business reference/u);
+    decisions["business-consulting"].en.tools.pop();
+    assert.throws(generate, /Missing business source/u);
+  } finally { Object.assign(decisions, saved); }
 });
 
 test("the bike shop exercise has one native disclosure, readable times and two booking outcomes", () => {
@@ -986,7 +1030,7 @@ test("the new exercise and links escape text and reject mismatched destinations"
     decisions.ssl.en.sources[0][1] = "https://example.org/";
     assert.throws(generate, /Invalid business reference/u);
     decisions.ssl.en.sources = structuredClone(saved.ssl.en.sources);
-    for (const next of [["../bad", "decision"], ["seo", "decision"], ["ssl", 'bad"'], ["startup", "decision"]]) {
+    for (const next of [["../bad", "decision"], ["seo", "decision"], ["ssl", 'bad"'], ["ecommerce", "decision"]]) {
       decisions.seo.next = next;
       assert.throws(generate, /Invalid follow-up guide/u);
     }
