@@ -1,5 +1,73 @@
 // Additional decisions appear before the original cases. Each link stays in the reader’s language.
 export const decisions = {
+  startup: {
+    next: ["business-consulting", "practice"],
+    zh: {
+      label: "創業諮詢",
+      title: "第一次開班人數不足，下次怎麼試？",
+      intro: "週六的手工裝訂課有 11 人說想來，8 人付款，沒達到 12 人的開班門檻。依約退款後，可以先用新創圓夢網的地圖查所在地有哪些創業支援，再向服務單位確認適用對象和預約方式。",
+      tools: [
+        ["新創圓夢網｜預約一對一創業諮詢", "https://startup.sme.gov.tw/home/modules/talk/"],
+        ["創業資源地圖｜按地區找支援", "https://startup.sme.gov.tw/home/modules/rMap/"]
+      ],
+      steps: [
+        ["帶著報名紀錄問", "準備原始招生文案、場地保留期限和去除個資的付款與退款統計。問顧問「有 3 人想來卻沒付款，我要怎麼分辨是時段不合，還是報名流程卡住了？」"],
+        ["找出中斷的那一步", "請這 3 人回想上次報名時停在哪一步。若有兩人都找不到付款說明，先把付款步驟移到報名頁，再請人試走一次。這一輪先保留原價和時段。"]
+      ],
+      follow: "需要請人協助檢查流程嗎？",
+      link: "看錯單案例怎麼約定顧問要交付的成果"
+    },
+    en: {
+      label: "Startup advice",
+      title: "What should you test after canceling a class?",
+      intro: "Eleven people wanted to join your Saturday bookbinding workshop. Eight paid and you needed 12. Once you’ve issued refunds as agreed, use Taiwan’s startup resource map to find local support. Check who can apply and how to book with the provider.",
+      tools: [
+        ["Request one-on-one startup advice in Taiwan (in Chinese)", "https://startup.sme.gov.tw/home/modules/talk/"],
+        ["Find startup resources by region (in Chinese)", "https://startup.sme.gov.tw/home/modules/rMap/"]
+      ],
+      steps: [
+        ["Bring your booking records", "Take the original invitation, the venue’s hold deadline and anonymous payment and refund totals. Ask the adviser, “Three people wanted to come but didn’t pay. How can I tell if the time didn’t suit them or they got stuck signing up?”"],
+        ["Find where people stopped", "Ask those three people where they stopped during signup. If two couldn’t find the payment instructions, move them to the signup page and have someone try again. Keep the price and time the same for this test."]
+      ],
+      follow: "Need help checking a process?",
+      link: "See how to agree on consulting deliverables for shipping errors"
+    }
+  },
+  "business-consulting": {
+    next: ["startup", "example"],
+    zh: {
+      label: "經營諮詢",
+      title: "交班時常出錯，找誰問？",
+      intro: "創業者或符合中小企業認定標準的企業，可以向經濟部中小及新創企業署的馬上辦服務中心詢問經營管理問題。先準備一張去除個資的改單紀錄，標出兩班各自看到的版本和時間。",
+      tools: [
+        ["馬上辦服務中心｜查申請條件和聯絡方式", "https://www.sme.gov.tw/article-tw-2893-13195"],
+        ["產業發展署｜技術服務能量登錄合格機構名單", "https://data.gov.tw/dataset/29791"]
+      ],
+      steps: [
+        ["向服務中心說明問題", "「四週內有 30 筆錯單，其中 18 筆發生在換班改單時。想找人陪兩班走一次流程，查明哪一步漏了更新，可以洽詢哪種輔導？」"],
+        ["核對廠商的登錄資料", "若廠商聲稱已登錄，下載名單核對廠商名稱、登錄服務項目和登錄期限。名單未涵蓋所有顧問，列名也不代表政府推薦或保證成效。"],
+        ["請顧問示範怎麼驗收", "問對方「臨時改單時，誰收回舊揀貨單？接班的人怎麼確認拿到新版？」請兩班照顧問交付的流程圖模擬出貨一次。若仍有人拿舊單出貨，就請顧問補上負責人和確認步驟再測。"]
+      ],
+      follow: "租場地前，想先確認有多少人願意付款嗎？",
+      link: "看裝訂課怎麼用付款人數決定是否租教室"
+    },
+    en: {
+      label: "Business advice",
+      title: "Who can help with shipping errors at shift changes?",
+      intro: "Founders and businesses that meet Taiwan’s SME criteria can ask the government’s SME service center about operations. Bring an anonymized order change log showing which version each shift saw and when.",
+      tools: [
+        ["Check SME service center eligibility and contacts (in Chinese)", "https://www.sme.gov.tw/article-tw-2893-13195"],
+        ["Industrial Development Administration register of qualified technical service providers (in Chinese)", "https://data.gov.tw/dataset/29791"]
+      ],
+      steps: [
+        ["Ask the service center", "“Of 30 shipping errors in four weeks, 18 involved orders changed at shift handover. What kind of support could help us walk through the process with both shifts and find where updates get lost?”"],
+        ["Check a registration claim", "Download the list and match the provider’s name, registered services and registration expiry date. The list doesn’t cover all consultants. Registration doesn’t mean the government recommends the provider or guarantees results."],
+        ["Ask the consultant for a demonstration", "“Who withdraws the old pick list when an order changes? How does the next shift know it has the latest version?” Have both shifts follow the consultant’s flowchart for one mock order. If anyone ships from the old list, ask the consultant to specify who checks the version and how, then retest."]
+      ],
+      follow: "Wondering how to gauge demand before committing to a venue?",
+      link: "See how paid bookings guide a workshop rental decision"
+    }
+  },
   "web-design": {
     next: ["seo", "decision"],
     zh: {

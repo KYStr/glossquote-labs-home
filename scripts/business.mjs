@@ -43,6 +43,8 @@ export const businessSources = Object.freeze({
     "https://docs.aws.amazon.com/zh_tw/wellarchitected/latest/reliability-pillar/rel_backing_up_data_periodic_recovery_testing_data.html"
   ],
   "business/startup.html": [
+    "https://startup.sme.gov.tw/home/modules/talk/",
+    "https://startup.sme.gov.tw/home/modules/rMap/",
     "https://support.google.com/docs/answer/6281888?hl=zh-Hant"
   ],
   "business/seo.html": [
@@ -63,6 +65,8 @@ export const businessSources = Object.freeze({
     "https://docs.aws.amazon.com/zh_tw/wellarchitected/latest/reliability-pillar/rel_backing_up_data_periodic_recovery_testing_data.html"
   ],
   "business/business-consulting.html": [
+    "https://www.sme.gov.tw/article-tw-2893-13195",
+    "https://data.gov.tw/dataset/29791",
     "https://support.google.com/docs/answer/1272900?hl=zh-Hant"
   ],
   "en/business/index.html": [],
@@ -103,6 +107,8 @@ export const businessSources = Object.freeze({
     "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_backing_up_data_periodic_recovery_testing_data.html"
   ],
   "en/business/startup.html": [
+    "https://startup.sme.gov.tw/home/modules/talk/",
+    "https://startup.sme.gov.tw/home/modules/rMap/",
     "https://support.google.com/docs/answer/6281888?hl=en"
   ],
   "en/business/seo.html": [
@@ -123,6 +129,8 @@ export const businessSources = Object.freeze({
     "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_backing_up_data_periodic_recovery_testing_data.html"
   ],
   "en/business/business-consulting.html": [
+    "https://www.sme.gov.tw/article-tw-2893-13195",
+    "https://data.gov.tw/dataset/29791",
     "https://support.google.com/docs/answer/1272900?hl=en"
   ]
 });
