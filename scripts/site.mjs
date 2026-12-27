@@ -18,6 +18,7 @@ const COPY = Object.freeze({
     headline: "日常小事，順手完成。",
     introduction: "把常用工具放在手邊，先看範例，再開始使用。",
     findTools: "找工具",
+    examplesHeading: "架站與經營案例",
     toolsHeading: "所有工具",
     toolsIntro: "選一項工具，查看範例後直接開始。",
     openTool: "開啟工具",
@@ -46,6 +47,7 @@ const COPY = Object.freeze({
     headline: "Everyday tasks, simply done.",
     introduction: "Keep useful tools close at hand. See an example, then get started.",
     findTools: "Find a tool",
+    examplesHeading: "Website and business examples",
     toolsHeading: "All tools",
     toolsIntro: "Choose a tool, review its example, and open it directly.",
     openTool: "Open tool",
@@ -226,7 +228,25 @@ function renderGuide(g, available, mode, name) {
 `;
 }
 
-function renderPage(locale, mode, tools, available) {
+const businessExamples = [
+  { slug: "web-design", zh: "兩份網頁設計報價怎麼比？", en: "How do I compare web design quotes?" },
+  { slug: "domain-registration", zh: "網址註冊加續約，三年要花多少錢？", en: "What will a domain cost over three years?" },
+  { slug: "website-maintenance", zh: "網站維護怎麼做備份還原演練？", en: "How do I test a website restore?" },
+  { slug: "ecommerce", zh: "電子商務訂單退款後怎麼對帳？", en: "How do I reconcile an ecommerce refund?" },
+  { slug: "online-marketing", zh: "網路行銷怎麼比較各管道的來客數？", en: "Which marketing channel drives store visits?" },
+  { slug: "management-courses", zh: "怎麼用課綱比較企管課程？", en: "How do I compare management course syllabi?" }
+];
+
+function exampleLinks(locale, pages) {
+  const prefix = locale === "en" ? "en/" : "";
+  return businessExamples.map(example => {
+    const path = `${prefix}business/${example.slug}.html`;
+    if (!pages.has(path)) throw new Error(`Missing business example: ${path}`);
+    return `<li><a href="/${escapeHtml(path)}">${escapeHtml(example[locale])}</a></li>`;
+  }).join("");
+}
+
+function renderPage(locale, mode, tools, available, business) {
   const copy = COPY[locale];
   const otherLocale = locale === "zh" ? "en" : "zh";
   const currentHref = locale === "zh" ? "/index.html" : "/en/index.html";
@@ -283,6 +303,10 @@ function renderPage(locale, mode, tools, available) {
           <h2 id="guides-title">實作指南</h2>
           <ul>${available.map(g => `<li><a href="/${guideFile(g)}">${escapeHtml(g.title)}</a></li>`).join("")}</ul>
         </section>` : ""}
+        <nav class="guide-index" id="business-examples" aria-labelledby="examples-title">
+          <h2 id="examples-title">${escapeHtml(copy.examplesHeading)}</h2>
+          <ul>${exampleLinks(locale, business)}</ul>
+        </nav>
         <section id="all-tools" aria-labelledby="tools-title">
           <header class="section-heading">
             <div>
@@ -378,8 +402,8 @@ export function generateSiteFiles({ catalogInput, mode, cssText, businessCss, ic
   const business = businessPages({ mode, origin: PRODUCTION_ORIGIN, locales: COPY, esc: escapeHtml, iconLinks, brandMark,
     hasLengthCase: available.some(g => g.slug === "metres-to-centimetres") });
   const files = new Map([
-    ["index.html", Buffer.from(renderPage("zh", mode, tools, available), "utf8")],
-    ["en/index.html", Buffer.from(renderPage("en", mode, tools, available), "utf8")],
+    ["index.html", Buffer.from(renderPage("zh", mode, tools, available, business), "utf8")],
+    ["en/index.html", Buffer.from(renderPage("en", mode, tools, available, business), "utf8")],
     ...icons,
     ["styles/site.css", Buffer.from(cssText, "utf8")],
     ["styles/business.css", Buffer.from(businessCss, "utf8")],
