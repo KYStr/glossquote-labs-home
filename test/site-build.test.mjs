@@ -1082,7 +1082,7 @@ test("Google Ads trial calculations distinguish daily averages, monthly limits a
       const html = files.get(prefix + "business/advertising.html").toString();
       const choice = html.split('<section id="choice">')[1].split("</section>")[0].replaceAll(",", "");
       for (const n of [trial, naiveDaily, dailyLimit, fullMonth, fullMonth - trial, roundedDown, (roundedDown * 30.4).toFixed(2)]) assert.ok(choice.includes(String(n)), `${prefix} ${n}`);
-      for (const text of prefix ? ["2026-12-28", "calendar month", "highest budget", "Pay for Conversions", "pay-per-lead", "billed costs", "tax"] : ["2026-12-28", "曆月", "最高預算", "按轉換付費", "按潛在客戶付費", "已計費用", "稅費"]) assert.ok(choice.includes(text), text);
+      for (const text of prefix ? ["2026-12-28", "calendar month", "highest average daily budget that day × 2", "Pay for Conversions", "pay-per-lead", "billed costs", "tax", "spend before the change + new average daily budget × remaining calendar days including the edit day"] : ["2026-12-28", "曆月", "當天最高平均每日預算 × 2", "按轉換付費", "按潛在客戶付費", "已計費用", "稅費", "變更前已花費用 ＋ 新平均每日預算 × 剩餘曆日（含修改日）"]) assert.ok(choice.includes(text), text);
       for (const id of ["10486637", "10487143"]) assert.equal(occurrences(html, `href="https://support.google.com/google-ads/answer/${id}?hl=${prefix ? "en" : "zh-Hant"}"`), 1);
     }
   }

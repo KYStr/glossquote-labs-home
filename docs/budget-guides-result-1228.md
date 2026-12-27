@@ -21,3 +21,5 @@ The preview has 49 files and production has 50. In each, only `business/online-s
 ## Independent review still required
 
 These are maker checks, not independent acceptance. Browser rendering, keyboard navigation and device-width checks at 320 CSS pixels through desktop remain NOT_RUN by the maker and must be checked against the fixed candidate by the independent reviewer. No merge, deployment or live-site verification was performed here. Published prices and platform rules may change after the stated date; estimates still require order and invoice reconciliation.
+
+The reviewed wording now states the edit-day limit as the highest average daily budget that day × 2 for campaigns subject to that rule. The monthly change formula includes spend before the change plus the new average daily budget times remaining calendar days, including the edit day. Both official language versions were rechecked. Added article paragraphs use short sentences without semicolons or introductory colons. The original cases are preserved.
