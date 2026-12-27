@@ -3,6 +3,8 @@ import { copyFileSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSy
 import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
+import { createHash } from "node:crypto";
+import { createSitemapLastmod, sitemapLastmod, sitemapReleases } from "../scripts/sitemap-dates.mjs";
 import { defaultProjectRoot, readIcons, buildProject, expectedFilesForProject, verifyGeneratedTree } from "../scripts/generated.mjs";
 import { guides } from "../scripts/guides.mjs";
 import { generateSiteFiles } from "../scripts/site.mjs";
@@ -1085,5 +1087,66 @@ test("Google Ads trial calculations distinguish daily averages, monthly limits a
       for (const text of prefix ? ["2026-12-28", "calendar month", "highest average daily budget that day × 2", "Pay for Conversions", "pay-per-lead", "billed costs", "tax", "spend before the change + new average daily budget × remaining calendar days including the edit day"] : ["2026-12-28", "曆月", "當天最高平均每日預算 × 2", "按轉換付費", "按潛在客戶付費", "已計費用", "稅費", "變更前已花費用 ＋ 新平均每日預算 × 剩餘曆日（含修改日）"]) assert.ok(choice.includes(text), text);
       for (const id of ["10486637", "10487143"]) assert.equal(occurrences(html, `href="https://support.google.com/google-ads/answer/${id}?hl=${prefix ? "en" : "zh-Hant"}"`), 1);
     }
+  }
+});
+
+
+test("sitemap release dates require the exact canonical path and complete released bytes", () => {
+  const bytes = Buffer.from("released page\n");
+  const sha256 = createHash("sha256").update(bytes).digest("hex");
+  const lastmod = "2026-01-02T03:04:05Z";
+  const resolveDate = createSitemapLastmod([{ lastmod, pages: { "guide.html": sha256 } }]);
+  assert.equal(resolveDate("guide.html", bytes), lastmod);
+  for (const path of ["unknown.html", "/guide.html", "./guide.html", "en/guide.html", "GUIDE.html", "guide.html?x=1", "guide.html#top"]) {
+    assert.equal(resolveDate(path, bytes), undefined, path);
+  }
+  for (const changed of [Buffer.from("released page"), Buffer.from("released page\r\n"), Buffer.concat([bytes, Buffer.from(" ")])]) {
+    assert.equal(resolveDate("guide.html", changed), undefined);
+  }
+  assert.equal(resolveDate("guide.html", undefined), undefined);
+  assert.equal(resolveDate("guide.html", bytes.toString()), undefined);
+});
+
+test("public release records have valid UTC chronology and unique canonical HTML paths", () => {
+  let previous = -Infinity;
+  const paths = new Set();
+  for (const release of sitemapReleases) {
+    assert.match(release.lastmod, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/);
+    const time = Date.parse(release.lastmod);
+    assert.equal(new Date(time).toISOString(), release.lastmod.replace("Z", ".000Z"));
+    assert.ok(time >= previous);
+    previous = time;
+    assert.ok(Number.isInteger(release.pr) && release.pr > 0);
+    for (const [path, hash] of Object.entries(release.pages)) {
+      assert.match(path, /^(?:[a-z0-9-]+\/)*[a-z0-9-]+\.html$/);
+      assert.match(hash, /^[0-9a-f]{64}$/);
+      assert.ok(!paths.has(path));
+      paths.add(path);
+    }
+  }
+});
+
+test("production sitemap emits optional dates only for matching current HTML and preview has none", () => {
+  const files = expectedFilesForProject(defaultProjectRoot(), "production");
+  const xml = files.get("sitemap.xml").toString();
+  const entries = [...xml.matchAll(/<url><loc>https:\/\/glossquote\.com\/([^<]+)<\/loc>(?:<lastmod>([^<]+)<\/lastmod>)?<\/url>/g)];
+  assert.ok(entries.length > 0);
+  for (const [, path, date] of entries) {
+    assert.equal(date, sitemapLastmod(path, files.get(path)), path);
+  }
+  assert.equal((xml.match(/<lastmod>/g) || []).length, entries.filter(([, , date]) => date).length);
+  assert.ok(!expectedFilesForProject(defaultProjectRoot(), "preview").has("sitemap.xml"));
+});
+
+
+test("catalog changes and removed guides remain buildable without carrying stale dates", () => {
+  const catalog = structuredClone(originalCatalog);
+  catalog.tools = [];
+  const files = generateSiteFiles({ catalogInput: JSON.stringify(catalog), mode: "production", cssText: "body {}", businessCss: ".field-guide {}", icons: readIcons(defaultProjectRoot()) });
+  const xml = files.get("sitemap.xml").toString();
+  assert.doesNotMatch(xml, /<loc>[^<]*\/guides\//);
+  for (const path of ["index.html", "en/index.html"]) {
+    assert.equal(sitemapLastmod(path, files.get(path)), undefined);
+    assert.ok(xml.includes(`<loc>https://glossquote.com/${path}</loc></url>`));
   }
 });

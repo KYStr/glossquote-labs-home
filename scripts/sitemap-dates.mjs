@@ -1,0 +1,98 @@
+import { createHash } from "node:crypto";
+
+// Public production HTML bytes and their verified substantive release times.
+// Refresh only after a real release readback as described in the task result doc.
+export const sitemapReleases = [
+  // https://github.com/KYStr/glossquote-labs-home/pull/563
+  {
+    "pr": 563,
+    "lastmod": "2026-12-22T08:01:20Z",
+    "pages": {
+      "business/website-maintenance.html": "79483abdbab5fe065f205108928ec411389910868d16ec1f626ebf0408905ec8",
+      "en/business/website-maintenance.html": "92a2cc5623fccefb340fdd3b556e0ee65dab9d24a2d01ca694936e63671fda6e"
+    }
+  },
+  // https://github.com/KYStr/glossquote-labs-home/pull/564
+  {
+    "pr": 564,
+    "lastmod": "2026-12-22T08:22:44Z",
+    "pages": {
+      "guides/metres-to-centimetres.html": "85754d10a68a6a2479893d38310fe77960ad584f78ad16e784a10e3a809b8de2"
+    }
+  },
+  // https://github.com/KYStr/glossquote-labs-home/pull/565
+  {
+    "pr": 565,
+    "lastmod": "2026-12-27T19:20:23Z",
+    "pages": {
+      "business/ecommerce.html": "e121f8fb9b9a37ff49fa671133ccc9e782da510d4232caaf301884754dc59ee7",
+      "business/index.html": "0106db7798217a5782ac75265791408fa94f76fb7a4d264a20cb48de13b3ea80",
+      "business/management-courses.html": "17cd8c164ff7c9057435f0d081e69e0e97a7b45d423c757315e22e5c7e83a704",
+      "business/online-marketing.html": "93f9701d40d25c692177f5c217efec4c2f30e799e5bc3d2a28e936578beecd57",
+      "en/business/ecommerce.html": "8bd58cdc2f3fc9c22abee36aafdf7ae88cc1b0a0c3b2abe8300a655cafd75371",
+      "en/business/index.html": "c97b4417cb62a53b7b239c9beb3481740c2cfd44bbc8c765b9e222e78babea16",
+      "en/business/management-courses.html": "9295b07eb703f8400e7afa1d6191391297d821af0f586d41daf1772dc583db25",
+      "en/business/online-marketing.html": "37d503b5a91a1efe438ca7114fd61fb71c236f80abfbeeb0eb8911a1f1c17d2c"
+    }
+  },
+  // https://github.com/KYStr/glossquote-labs-home/pull/566
+  {
+    "pr": 566,
+    "lastmod": "2026-12-27T20:13:47Z",
+    "pages": {
+      "business/domain-registration.html": "3b6e70f60adb9f27b803689189a11510eeefbbbf307251faba2988ee58cd21ef",
+      "business/seo.html": "3b40f813b7ada7956cae160dcf51168f3c2d0ae2b4d2cbc34d714560688b8876",
+      "business/ssl.html": "45e5e4f5b43c4bcf29c0d05151b7d04ed7974a520c91b9e9cc37bfb1f7990808",
+      "business/vps.html": "239a6057a3207f3ce1b4f6a8b48938a55a7fc8ca1a5b620da196d68e6c9d9024",
+      "business/web-design.html": "4786fed3abc172c67ac383989eb64dbdc2b64d8b2757a5172a593d88e2857f8a",
+      "en/business/domain-registration.html": "80f643b5e49182d111d749b7672952b158f86c0197844f1ac6da99d6daf09588",
+      "en/business/seo.html": "379fe952ea1f9fa33d1e3e92dedef7033cc3d0f196f0519df8f7380c9a4f2a4b",
+      "en/business/ssl.html": "cd3f43d2d13bd7a2acc70c2059771a8d4c10cf189cef64ee70d5a68f8b5f6ad4",
+      "en/business/vps.html": "750a60f09ac99224b25ec1aa2757d6efb6deea32c9a28dff852f16f2d9520b59",
+      "en/business/web-design.html": "71ee03a66a68eb6ca7a21958d53023cc12e40042195b2d552fb9858218dfeb83"
+    }
+  },
+  // https://github.com/KYStr/glossquote-labs-home/pull/567
+  {
+    "pr": 567,
+    "lastmod": "2026-12-27T20:40:29Z",
+    "pages": {
+      "en/index.html": "9bbbd23ac0bb7658dc7fdda6cec4cc2cad0e4a62217ff30578b90234a6432300",
+      "index.html": "ae3696f6ff547ce1f8cd383d2b1cb75a568b5b6e53c361a9fe67eebb551f0b31"
+    }
+  },
+  // https://github.com/KYStr/glossquote-labs-home/pull/568
+  {
+    "pr": 568,
+    "lastmod": "2026-12-27T21:14:52Z",
+    "pages": {
+      "business/business-consulting.html": "61d449480de9dc3588aecb2aa547dcb8234a956220bc47eb977826309f43b9e4",
+      "business/startup.html": "d99b44a8484b8a2efdf38ab96c4fadfa9eb684173b711bf3c4b06adc8459acce",
+      "en/business/business-consulting.html": "a915c3cdab338481f4e97261f8c2a9f3894225ab7d7b81fec22b094f8d457f49",
+      "en/business/startup.html": "a1eeed03508d9c0f1da211f2ac100de06d0e7a08ffe2381cd4e879ac436ee85d"
+    }
+  },
+  // https://github.com/KYStr/glossquote-labs-home/pull/569
+  {
+    "pr": 569,
+    "lastmod": "2026-12-27T22:42:31Z",
+    "pages": {
+      "business/advertising.html": "eb2c590258f5abf4958237ff94c7c229a9f02ecded724aff9c2bab9a1baf2c17",
+      "business/online-store.html": "700a94c2ae9d37945b8e09057838a8d3a15b4865b0af91ba5a2abd19f03470f1",
+      "en/business/advertising.html": "4c3ab444697584e82b925411aaaeca0aebe0b3f8fe81d6cadb71a55920060552",
+      "en/business/online-store.html": "2dcdccd2cf96d83115cc46aa96003b22d555e1ddcec1e106f4efd1fb2f461c96"
+    }
+  },
+];
+
+export function createSitemapLastmod(releases) {
+  const records = new Map(releases.flatMap(release =>
+    Object.entries(release.pages).map(([path, sha256]) => [path, { sha256, lastmod: release.lastmod }])));
+  return (path, bytes) => {
+    const record = records.get(path);
+    if (!record || !Buffer.isBuffer(bytes)) return undefined;
+    return createHash("sha256").update(bytes).digest("hex") === record.sha256 ? record.lastmod : undefined;
+  };
+}
+
+export const sitemapLastmod = createSitemapLastmod(sitemapReleases);
