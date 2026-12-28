@@ -1205,18 +1205,40 @@ test("VPS quote prose is escaped and its nearby references reject substitutions 
   } finally { restore(); }
 });
 
-test("changed VPS content loses only its two historical sitemap dates until publication is recorded", () => {
-  const files = expectedFilesForProject(defaultProjectRoot(), "production");
-  const xml = files.get("sitemap.xml").toString();
-  const changed = new Set(["business/vps.html", "en/business/vps.html"]);
-  assert.equal(occurrences(xml, "<lastmod>"), 29);
-  for (const release of sitemapReleases) {
-    for (const path of Object.keys(release.pages)) {
-      const date = sitemapLastmod(path, files.get(path));
-      if (changed.has(path)) {
-        assert.equal(date, undefined);
-        assert.ok(xml.includes(`<loc>https://glossquote.com/${path}</loc></url>`));
-      } else assert.equal(date, release.lastmod, path);
+test("later VPS content changes omit dates without affecting other sitemap entries", () => {
+  const before = expectedFilesForProject(defaultProjectRoot(), "production").get("sitemap.xml").toString();
+  const originals = Object.fromEntries(["zh", "en"].map(lang => [lang, structuredClone(decisions.vps[lang])]));
+  const changed = ["business/vps.html", "en/business/vps.html"];
+  try {
+    for (const lang of ["zh", "en"]) decisions.vps[lang].quotes.title += " Updated content";
+    const files = expectedFilesForProject(defaultProjectRoot(), "production");
+    let expected = before;
+    for (const path of changed) {
+      assert.equal(sitemapLastmod(path, files.get(path)), undefined);
+      const entry = [...before.matchAll(/<url>[\s\S]*?<\/url>/g)].map(match => match[0])
+        .find(value => value.includes(`<loc>https://glossquote.com/${path}</loc>`));
+      assert.ok(entry);
+      expected = expected.replace(entry, entry.replace(/<lastmod>[^<]+<\/lastmod>/, ""));
     }
+    assert.equal(files.get("sitemap.xml").toString(), expected);
+  } finally {
+    for (const lang of ["zh", "en"]) decisions.vps[lang] = originals[lang];
+  }
+});
+
+
+test("bilingual sitemap release records cannot borrow a sibling page's released bytes", () => {
+  const zh = Buffer.from("released Chinese article\n");
+  const en = Buffer.from("released English article\n");
+  const lastmod = "2026-01-02T03:04:05Z";
+  const resolveDate = createSitemapLastmod([{ lastmod, pages: {
+    "business/example.html": createHash("sha256").update(zh).digest("hex"),
+    "en/business/example.html": createHash("sha256").update(en).digest("hex")
+  } }]);
+  for (const [path, bytes, sibling] of [["business/example.html", zh, en], ["en/business/example.html", en, zh]]) {
+    assert.equal(resolveDate(path, bytes), lastmod);
+    assert.equal(resolveDate(path, sibling), undefined);
+    assert.equal(resolveDate(path, Buffer.concat([bytes, Buffer.from("Updated content")])), undefined);
+    assert.equal(resolveDate("/" + path, bytes), undefined);
   }
 });
