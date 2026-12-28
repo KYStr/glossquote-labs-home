@@ -39,6 +39,10 @@ export const businessSources = Object.freeze({
     "https://cabforum.org/working-groups/server/baseline-requirements/requirements/"
   ],
   "business/vps.html": [
+    "https://host.com.tw/%E5%8F%B0%E7%81%A3VPS%E4%B8%BB%E6%A9%9F",
+    "https://6do.com.tw/tw-hicloud.php",
+    "https://my.6do.com.tw/index.php/store/tw-hicloud",
+    "https://www.mtsc.com.tw/cloud-hosting/",
     "https://aws.amazon.com/tw/what-is/vps/",
     "https://docs.aws.amazon.com/zh_tw/wellarchitected/latest/reliability-pillar/rel_backing_up_data_periodic_recovery_testing_data.html"
   ],
@@ -108,6 +112,10 @@ export const businessSources = Object.freeze({
     "https://cabforum.org/working-groups/server/baseline-requirements/requirements/"
   ],
   "en/business/vps.html": [
+    "https://host.com.tw/%E5%8F%B0%E7%81%A3VPS%E4%B8%BB%E6%A9%9F",
+    "https://6do.com.tw/tw-hicloud.php",
+    "https://my.6do.com.tw/index.php/store/tw-hicloud",
+    "https://www.mtsc.com.tw/cloud-hosting/",
     "https://aws.amazon.com/what-is/vps/",
     "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_backing_up_data_periodic_recovery_testing_data.html"
   ],
@@ -268,7 +276,19 @@ function hostingPlans(d, lang, esc) {
                 <p class="hosting-formula">${esc(d.calculation)}</p>`;
 }
 
-function decisionSection(slug, lang, d, esc, sourceLink) {
+function vpsQuotes(q, esc, sourceAnchor) {
+  if (!q || !Array.isArray(q.items) || q.items.length !== 4) throw Error("Invalid VPS quote checks");
+  return `
+                <div class="vps-quotes">
+                  <h2>${esc(q.title)}</h2>
+                  <p>${esc(q.intro)}</p>
+                  <ol>${q.items.map(([title, text, reference], index) => `<li><strong>${esc(title)}</strong><p>${esc(text)} ${sourceAnchor(reference, index)}</p></li>`).join("")}</ol>
+                  <p>${esc(q.follow)}</p>
+                </div>`;
+}
+
+function decisionSection(slug, lang, d, esc, sourceLink, quoteAnchor) {
+  if (d.quotes && slug !== "vps") throw Error("Unexpected VPS quote checks");
   const [next, anchor] = decisions[slug].next;
   if (slug === next || !slugs.includes(next) || !["decision", "practice", "example"].includes(anchor)
     || (anchor === "decision" && !decisions[next])) throw Error("Invalid follow-up guide");
@@ -279,7 +299,7 @@ function decisionSection(slug, lang, d, esc, sourceLink) {
                 <h2>${esc(d.title)}</h2>
                 <p>${esc(d.intro)}</p>
                 ${supplement}
-                <ol>${d.steps.map(([heading, body]) => `<li><strong>${esc(heading)}</strong><p>${esc(body)}</p></li>`).join("")}</ol>
+                <ol>${d.steps.map(([heading, body]) => `<li><strong>${esc(heading)}</strong><p>${esc(body)}</p></li>`).join("")}</ol>${d.quotes ? vpsQuotes(d.quotes, esc, quoteAnchor) : ""}
                 <p class="decision-follow">${esc(d.follow)} <a href="/${route(lang, next)}#${anchor}">${esc(d.link)}</a></p>
               </section>
               `;
@@ -293,12 +313,15 @@ function article(lang, c, guide, link, esc, hasLengthCase) {
   if (guide.companion && (!slugs.includes(guide.companion) || companion?.companion !== slug || !d.choice?.next)) throw Error("Invalid companion guide");
   const decision = decisions[slug]?.[lang];
   const tools = decision?.tools?.length ?? 0;
+  const quoteCount = decision?.quotes?.items?.length ?? 0;
   const sources = d.sources.concat(decision?.sources ?? []);
-  if (allowed.length !== tools + sources.length) throw Error("Missing business source");
-  const sourceLink = ([label, href], index) => {
-    if (allowed[index] !== href || !/^https:\/\/[a-z0-9.-]+\/[a-zA-Z0-9_./?=-]+$/u.test(href)) throw Error("Invalid business reference");
-    return `<li><a href="${esc(href)}" rel="noreferrer">${esc(label)}</a></li>`;
+  if (allowed.length !== tools + quoteCount + sources.length) throw Error("Missing business source");
+  const sourceAnchor = ([label, href], index) => {
+    if (allowed[index] !== href || !/^https:\/\/[a-z0-9.-]+\/(?:[a-zA-Z0-9_./?=-]|%[0-9A-F]{2})+$/u.test(href)) throw Error("Invalid business reference");
+    return `<a href="${esc(href)}" rel="noreferrer">${esc(label)}</a>`;
   };
+  const sourceLink = (reference, index) => `<li>${sourceAnchor(reference, index)}</li>`;
+  const quoteAnchor = (reference, index) => sourceAnchor(reference, tools + index);
   return `<article>
           <header class="field-intro field-feature">
             <div>
@@ -323,7 +346,7 @@ function article(lang, c, guide, link, esc, hasLengthCase) {
               <a href="#references">${c.references}</a>
             </nav>
             <div class="field-text">
-              ${decision ? decisionSection(slug, lang, decision, esc, sourceLink) : ""}${d.choice ? `<section id="choice">
+              ${decision ? decisionSection(slug, lang, decision, esc, sourceLink, quoteAnchor) : ""}${d.choice ? `<section id="choice">
                 <h2>${esc(d.choice.title)}</h2>
                 <p>${esc(d.choice.intro)}${companion
                   ? ` <a href="/${route(lang, guide.companion)}">${esc(d.choice.next)}</a>`
@@ -357,7 +380,7 @@ function article(lang, c, guide, link, esc, hasLengthCase) {
               </section>
               <section id="references" class="references">
                 <h2>${c.references}</h2>
-                <ul>${sources.map((source, i) => sourceLink(source, tools + i)).join("")}</ul>${decision ? `
+                <ul>${sources.map((source, i) => sourceLink(source, tools + quoteCount + i)).join("")}</ul>${decision ? `
                 <p class="decision-reviewed">${lang === "zh" ? '查閱於 <time datetime="2026-12-28">2026 年 12 月 28 日</time>' : 'Sources checked on <time datetime="2026-12-28">28 December 2026</time>'}</p>` : ""}
               </section>
             </div>

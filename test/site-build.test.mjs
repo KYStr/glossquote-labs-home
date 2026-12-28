@@ -879,7 +879,7 @@ test("only the seven designated guides add a decision and a working contextual l
   const expected = {
     "web-design": ["seo#decision", 3], "domain-registration": ["ssl#decision", 3],
     seo: ["web-design#decision", 5], ssl: ["domain-registration#practice", 3],
-    vps: ["website-maintenance#example", 2],
+    vps: ["website-maintenance#example", 6],
     startup: ["business-consulting#practice", 2], "business-consulting": ["startup#example", 3]
   };
   for (const mode of ["preview", "production"]) {
@@ -1148,5 +1148,75 @@ test("catalog changes and removed guides remain buildable without carrying stale
   for (const path of ["index.html", "en/index.html"]) {
     assert.equal(sitemapLastmod(path, files.get(path)), undefined);
     assert.ok(xml.includes(`<loc>https://glossquote.com/${path}</loc></url>`));
+  }
+});
+
+test("Taiwan VPS quote checks keep each provider listing beside its exact official source in both builds", () => {
+  const urls = [
+    "https://host.com.tw/%E5%8F%B0%E7%81%A3VPS%E4%B8%BB%E6%A9%9F",
+    "https://6do.com.tw/tw-hicloud.php",
+    "https://my.6do.com.tw/index.php/store/tw-hicloud",
+    "https://www.mtsc.com.tw/cloud-hosting/"
+  ];
+  const monthlyTotal = 840 * 12;
+  const annualPayment = 9240;
+  const billedTransfer = 150;
+  for (const mode of ["preview", "production"]) {
+    const files = expectedFilesForProject(defaultProjectRoot(), mode);
+    for (const prefix of ["", "en/"]) {
+      const html = files.get(prefix + "business/vps.html").toString();
+      const quotes = html.split('<div class="vps-quotes">')[1].split("</div>")[0];
+      const rows = [...quotes.matchAll(/<li><strong>([^<]+)<\/strong><p>(.*?)<\/p><\/li>/gu)].map(m => m[0]);
+      assert.equal(rows.length, 4);
+      for (const [i, url] of urls.entries()) {
+        assert.equal(occurrences(rows[i], `href="${url}" rel="noreferrer"`), 1);
+        assert.equal(occurrences(html, `href="${url}"`), 1);
+      }
+      const values = [monthlyTotal, annualPayment, monthlyTotal - annualPayment, billedTransfer,
+        billedTransfer - 100, 200 - billedTransfer, 2000, 2900, 3690];
+      for (const n of values) assert.ok(quotes.replaceAll(",", "").includes(String(n)), `${prefix} ${n}`);
+      for (const value of ["1", "2 GB", "25 GB", "50 Mbps"]) assert.ok(rows[0].includes(value));
+      for (const value of ["1 vCPU", "2 GB", "30 GB SSD", "1 Gbps", "100 GB"]) assert.ok(rows[1].includes(value));
+      for (const value of ["Linux", "1 vCPU", "2 GB", "30 GB NVMe SSD", "1 Gbps", "200 GB"]) assert.ok(rows[2].includes(value));
+      for (const text of prefix ? ["GB", "GiB", "2026-12-28", "Weekly VM backups cost extra", "daily-backup", "verified business", "application date", "tax treatment", "contract"] : ["GB", "GiB", "2026-12-28", "每週 VM 備份需加購", "每天備份", "企業實名", "申請當日", "含稅口徑", "合約"]) assert.ok(quotes.includes(text), text);
+      if (prefix) assert.equal(occurrences(quotes, "(in Chinese)"), 4);
+    }
+    assert.equal([...files.values()].filter(b => b.toString().includes('class="vps-quotes"')).length, 2);
+  }
+});
+
+test("VPS quote prose is escaped and its nearby references reject substitutions and reordering", () => {
+  const original = structuredClone(decisions.vps.zh);
+  const restore = () => { decisions.vps.zh = structuredClone(original); };
+  try {
+    const q = decisions.vps.zh.quotes;
+    q.title = q.intro = q.follow = q.items[0][0] = q.items[0][1] = q.items[0][2][0] = "<em>quote</em>";
+    const html = expectedFilesForProject(defaultProjectRoot(), "preview").get("business/vps.html").toString();
+    assert.equal(occurrences(html, "&lt;em&gt;quote&lt;/em&gt;"), 6);
+    assert.ok(!html.includes("<em>quote</em>"));
+    restore();
+    for (const href of ["javascript:alert(1)", "https://example.org/", original.quotes.items[1][2][1], original.quotes.items[0][2][1].replace("%E5", "%e5")]) {
+      decisions.vps.zh.quotes.items[0][2][1] = href;
+      assert.throws(() => expectedFilesForProject(defaultProjectRoot(), "preview"), /Invalid business reference/u);
+    }
+    restore();
+    decisions.vps.zh.quotes.items.pop();
+    assert.throws(() => expectedFilesForProject(defaultProjectRoot(), "production"), /Missing business source|Invalid VPS quote checks/u);
+  } finally { restore(); }
+});
+
+test("changed VPS content loses only its two historical sitemap dates until publication is recorded", () => {
+  const files = expectedFilesForProject(defaultProjectRoot(), "production");
+  const xml = files.get("sitemap.xml").toString();
+  const changed = new Set(["business/vps.html", "en/business/vps.html"]);
+  assert.equal(occurrences(xml, "<lastmod>"), 29);
+  for (const release of sitemapReleases) {
+    for (const path of Object.keys(release.pages)) {
+      const date = sitemapLastmod(path, files.get(path));
+      if (changed.has(path)) {
+        assert.equal(date, undefined);
+        assert.ok(xml.includes(`<loc>https://glossquote.com/${path}</loc></url>`));
+      } else assert.equal(date, release.lastmod, path);
+    }
   }
 });
