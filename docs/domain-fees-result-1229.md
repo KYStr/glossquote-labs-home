@@ -1,30 +1,44 @@
-# Taiwan .tw fee comparison: implementation evidence
+# Domain registration release date maintenance result
 
-Maintenance task: `labs-home-domain-fees-20261229`. Baseline: `ba4a5011e9013af71e30da726c12e09390665820`. Fixed acceptance brief: `924efcb3a902152e03b6364f668133b60fe8677a`, `docs/domain-fees-1229.md`. All nine requirements remain in force; shortened registry labels point to that full brief.
+The baseline is `667d55bd88d82a4f3d4f4bb087eb2476b60ba5f7`. The fixed brief is `0bffe98c97589bc20721800add186c2d6e7ca832` at `docs/domain-dates-1229.md`.
 
-The new block is inside the existing domain-registration decision, before its application steps. Two named offers, a checked date, ordinary .tw scope, future-price and eligibility assumptions and nearby neutral sources are equivalent in both languages. No recommendation or whole-market price claim is made.
+[PR573](https://github.com/KYStr/glossquote-labs-home/pull/573) changed both domain registration articles. Their earlier PR566 hashes no longer matched, so the existing resolver correctly omitted those dates. This maintenance replaces only those two obsolete records with verified production hashes and the actual public release time `2026-12-29T02:20:19Z`.
 
-## Observed public sources
+## Public release records
 
-- [cht](https://www.cht.com.tw/home/enterprise/products-services/enterprise-value-added/business-app/165) — HTTP 200, 2026-12-29T02:07:37.988803+00:00, SHA-256 `b4cbe0ed076de50589ecb20702678b503d962d902a5b04b6fa3b0ca0151994c3`.
-- [url](https://hosting.url.com.tw/buyurl.html) — HTTP 200, 2026-12-29T02:07:38.123937+00:00, SHA-256 `fb5202a6642c3d145dd6c85824cf7cf458c95f144a40828353ea95a55c0b6db3`.
-- [twnic-zh](https://twnic.tw/dnservice/register/registrar.php?lang=zh-tw) — HTTP 200, 2026-12-29T02:07:38.199301+00:00, SHA-256 `d85120fb6fbda729f10815cdf513aa909dd0161ceb503be2133e3b0dc1c86c0a`.
-- [twnic-en](https://twnic.tw/dnservice/register/registrar.php?lang=en) — HTTP 200, 2026-12-29T02:07:38.271026+00:00, SHA-256 `178849f7757db605ad55dcbca016986af398f61dc9194dd873c611d362373580`.
+| Canonical relative path | Public release time in UTC | Production HTML SHA-256 |
+| --- | --- | --- |
+| `business/domain-registration.html` | `2026-12-29T02:20:19Z` | `78d11fad941d4d7828aace79aba1e8e8c211a760925bb465491cfa1af53627a7` |
+| `en/business/domain-registration.html` | `2026-12-29T02:20:19Z` | `7f1e06cab0980708239bf40e5c58023be0f596cf14256a6f2658c49c6514e2e5` |
 
-The CHT .tw row lists one-year registration and renewal at NT$800 and three-year registration and renewal at NT$2,160. The URL row lists NT$820 annual standalone, NT$720 bundled new purchase and NT$700 bundled renewal. URL identifies Net-Chinese as the registration provider; the TWNIC lists identify Chunghwa and Net-Chinese. URL says bundle renewal is checked out with website/email service and describes the move of domain/DNS handling back to Net-Chinese when the companion service ends. These sources were checked on 2026-12-29 Taipei.
+The PR573 merge, reviewed output, merged output, release receipt and successful public HTML readbacks agree on both production hashes. The release receipt supplies the actual publication time, retained to seconds in ISO UTC format. This is the content release time and is not a sitemap rebuild time.
 
-## Nine-aspect implementation evidence
+## Exact output assertions
 
-- **scope:** Only `scripts/business-decisions.mjs`, `scripts/business.mjs`, `test/site-build.test.mjs` and the two task documents change. The new data lives only under domain-registration. A static two-item renderer is guarded to that topic. Only its two exact route allowlists gain the two URLs.
-- **intent:** Answers actual Taiwan .tw fee questions next to the current domain lookup/application guidance.
-- **usefulness:** Independently recalculated totals: 800 × 3 = 2400; 2400 − 2160 = 240. 820 × 3 = 2460; 720 + 700 × 2 = 2120; 2460 − 2120 = 340. Unneeded companion services costing above 340 over three years erase those domain savings.
-- **accuracy:** Ordinary .tw, new purchase versus renewal, conditional bundle pricing, additional companion fees, current checkout/tax/expiry checks and Net-Chinese's role are explicit. Future unchanged prices/eligibility are assumptions. The old A/B case and NT$112 difference remain expressly hypothetical.
-- **parity:** Both languages contain the same offers, arithmetic, caveats and source URLs. English labels both price pages as Chinese. No titles or summaries change.
-- **discovery:** For both build modes, removing only the new domain-fees block exactly restores the prior two HTML files byte for byte. Thus every previous heading, description, canonical, hreflang, anchor, case, navigation and old source remains unchanged. All other HTML and assets are byte-identical. No lastmod record is edited; the production resolver drops only the two now-invalid domain dates. All other sitemap bytes remain identical.
-- **usability:** Static h3/list/paragraph/link markup uses the existing article flow and no fixed widths, new styles or interactions. Real browser keyboard and 320px/phone/tablet/desktop layout checks remain NOT_RUN by maker and required from independent reviewer.
-- **privacy:** Public sources and anonymous arithmetic only. No private data, new scripts, forms, trackers, dependencies, credentials, settings, service changes, cost, merge or deployment.
-- **checks:** Baseline root suite: 117/117 passed. Implementation suite: 119/119 passed, including adjacent exact links, bilingual totals/conditions, preserved old case, escaping, missing/swapped/foreign/tracking URL rejection and cross-topic rejection. `npm run check`, preview and production builds and both generated checks all exit 0 for baseline and implementation. Preview has 49 files, exactly two changed and 47 unchanged; production has 50 files, exactly those two plus sitemap.xml changed and 47 unchanged. Git config and persistent environment fingerprints match. Fixed candidate clean-export checks are performed after this document is committed and recorded in the submission readback; this document does not pre-claim that later result.
+Preview retains 49 files and every byte is unchanged. Production retains 50 files with 49 byte-identical files. Only `sitemap.xml` changes. Adding the two lastmod elements directly after their existing loc elements produces the exact candidate sitemap from the baseline bytes. No other XML bytes change. All 41 loc values and their order remain identical.
 
-## Independent gates and release boundary
+The baseline has 29 dated entries because both obsolete domain registration hashes are rejected. The candidate has 31 dated entries and the same 10 entries without dates. The other 29 static records retain their original path, SHA-256, public PR and timestamp. Both obsolete PR566 domain records are removed and only the two verified PR573 records are added in chronological order. The resolver implementation is byte-identical.
 
-No self-review score or acceptance is asserted. Independent source/link/content inspection, real browser semantics/keyboard/layout and live-site checks remain required. Candidate submission, acceptance, merge and deployment are separate. Maker does not merge or deploy. The hash-based sitemap date removal is expected until a separately verified public release supplies matching records.
+Every generated HTML page, robots file, stylesheet, icon, header and redirect remains unchanged. Production sitemap SHA-256 is `77470d21af55de41a4fb28ba54018e6848566b5553007a8d77c8ccd6fab39285`.
+
+## Checks and future maintenance
+
+The root commands are `npm test`, `npm run check`, `npm run build:preview`, `npm run check:generated:preview`, `npm run prepare:production` and `npm run check:generated:production`. All six pass on the exact baseline export and implementation. Baseline has 119 passing tests and implementation has 121. A clean fixed candidate export receives the same six commands and exact output assertions before registry submission.
+
+One added test fixes both PR573 hashes independently of the release table. Each language's current production bytes must resolve to the verified release time only when their complete hash matches. Sibling bytes, appended content, a prefixed slash and missing bytes are rejected. The other test changes both domain article headings and verifies that only their two date tags disappear from the production sitemap. These tests do not require a fixed dated-entry count when future articles or catalog entries change. The existing chronology, unique canonical path, missing content, catalog change and synthetic byte mismatch checks remain unchanged.
+
+Static records do not insert pages into the sitemap. Exact canonical paths and complete production HTML bytes remain mandatory. Future content edits without verified release records omit their dates and continue building. After a substantive release, verify the public HTML hashes and actual UTC release time and replace only affected records. Do not use rebuild time, filesystem modification time or an unverified date. There are no build-time Git, clock or network calls.
+
+Git configuration fingerprints and selected persistent environment fingerprints remain unchanged. Source whitespace is checked with `git diff --check`. No dependency, application code, configuration, personal data or tracking is introduced. The primary reviewer handles independent acceptance and release. Browser inspection and independent review are not performed by the maker. The maker has not accepted, merged, deployed or submitted a sitemap and makes no ranking or approval claim.
+
+## Evidence by acceptance criterion
+
+- **scope** Four source files delimit the change without renderer or application changes.
+- **intent** Only the two actual PR573 content release dates are restored.
+- **provenance** Both public production hashes and the verified release time are recorded above with PR573.
+- **freshness** The exact path and byte resolver remains unchanged and later edits omit stale dates.
+- **discovery** Exact output assertions preserve 41 ordered locations, 29 other dates and 10 undated entries.
+- **parity** Each language uses its own verified bytes and the same actual public release time.
+- **privacy** Published evidence contains public paths, hashes, time and PR data without private reports or local paths.
+- **compatibility** Both hash-specific tests retain graceful fallback for future content and catalog changes.
+- **checks** Baseline and implementation commands pass and the clean candidate receives the same verification before submission. Primary retains independent review and release responsibility.

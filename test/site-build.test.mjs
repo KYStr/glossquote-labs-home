@@ -1295,3 +1295,46 @@ test("domain fee text is escaped and exact page sources reject missing, swapped 
     delete decisions.ssl.zh.fees;
   }
 });
+
+
+test("PR573 domain release hashes require their own paths and exact production bytes", () => {
+  const pages = {
+    "business/domain-registration.html": "78d11fad941d4d7828aace79aba1e8e8c211a760925bb465491cfa1af53627a7",
+    "en/business/domain-registration.html": "7f1e06cab0980708239bf40e5c58023be0f596cf14256a6f2658c49c6514e2e5"
+  };
+  const lastmod = "2026-12-29T02:20:19Z";
+  const resolveDate = createSitemapLastmod([{ lastmod, pages }]);
+  const files = expectedFilesForProject(defaultProjectRoot(), "production");
+  for (const [path, sha256] of Object.entries(pages)) {
+    const bytes = files.get(path);
+    const matchesRelease = createHash("sha256").update(bytes).digest("hex") === sha256;
+    const expected = matchesRelease ? lastmod : undefined;
+    assert.equal(resolveDate(path, bytes), expected);
+    assert.equal(sitemapLastmod(path, bytes), expected);
+    const sibling = Object.keys(pages).find(other => other !== path);
+    assert.equal(resolveDate(path, files.get(sibling)), undefined);
+    assert.equal(resolveDate(path, Buffer.concat([bytes, Buffer.from("Changed article")])), undefined);
+    assert.equal(resolveDate("/" + path, bytes), undefined);
+    assert.equal(resolveDate(path, undefined), undefined);
+  }
+});
+
+test("later domain article edits drop only their hash-bound sitemap dates", () => {
+  const before = expectedFilesForProject(defaultProjectRoot(), "production").get("sitemap.xml").toString();
+  const original = structuredClone(decisions["domain-registration"]);
+  try {
+    for (const locale of ["zh", "en"]) decisions["domain-registration"][locale].fees.title += " revised";
+    const files = expectedFilesForProject(defaultProjectRoot(), "production");
+    let expected = before;
+    for (const path of ["business/domain-registration.html", "en/business/domain-registration.html"]) {
+      assert.equal(sitemapLastmod(path, files.get(path)), undefined);
+      const entry = [...before.matchAll(/<url>[\s\S]*?<\/url>/g)].map(match => match[0])
+        .find(value => value.includes(`<loc>https://glossquote.com/${path}</loc>`));
+      assert.ok(entry);
+      expected = expected.replace(entry, entry.replace(/<lastmod>[^<]+<\/lastmod>/, ""));
+    }
+    assert.equal(files.get("sitemap.xml").toString(), expected);
+  } finally {
+    decisions["domain-registration"] = original;
+  }
+});
