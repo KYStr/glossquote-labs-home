@@ -1,0 +1,15 @@
+# Taiwan ordinary .tw registration fee checks
+
+Maintenance `labs-home-domain-fees-20261229` starts from `ba4a5011e9013af71e30da726c12e09390665820`. Add a short dated comparison to the existing two domain-registration articles. Source URLs: https://www.cht.com.tw/home/enterprise/products-services/enterprise-value-added/business-app/165 and https://hosting.url.com.tw/buyurl.html ; verify the existing TWNIC registrar list. Prices are named offers, not market-wide prices. Preserve original hypothetical cases and all page metadata. No release authority is conveyed.
+
+## Nine fixed acceptance aspects
+
+- **scope** Change only the existing bilingual domain-registration guide data, its narrowly scoped static renderer and exact page source allowlists, root site tests and task brief/result docs. No other topic, homepage, styles, route, runtime JavaScript, dependency or deployment configuration changes.
+- **intent** Answer Taiwan domain registration fee questions with two named public ordinary .tw offers and a short recalculable three-year comparison, without implying whole-market pricing or endorsement.
+- **usefulness** Show Chunghwa annual registration/renewal 800, unchanged annual rates 2400 versus a three-year 2160 payment and 240 difference; URL standalone 820 times three 2460 versus bundled domain fees 720 plus 700 times two 2120 and 340 difference. Explain when unneeded companion services erase domain savings.
+- **accuracy** Recheck the two official price pages and existing TWNIC registrar list on 2026-12-29 Taipei. Distinguish URL reseller from Net-Chinese registrar, domain fees from companion fees, current prices from assumed future rates, checkout and expiry/renewal conditions. Retain and clearly separate the original hypothetical NT$112 example.
+- **parity** Use equivalent concise Traditional Chinese and English figures and caveats, nearby neutral official links and a checked date; label Chinese sources in English. No claims about search ranking or unobserved service quality.
+- **discovery** Preserve titles, descriptions, H1, first H2, original cases, URLs, anchors and old links. Do not manually change lastmod. Production delta is exactly the two domain articles and hash-invalidated sitemap.xml; preview changes only the same articles.
+- **usability** Use existing static visual patterns and a compact comparison with adjacent sources. Independent reviewer checks real keyboard access, semantic hierarchy and phone/tablet/desktop layouts including 320 CSS pixels.
+- **privacy** Use only public sources and anonymous scenarios. No private traffic, employment, funding, conversation or local paths in public content. No accounts, orders, submissions, browser/desktop operations, scripts, forms, trackers, credentials, settings, costs, merge or deployment by maker.
+- **checks** Run root tests, static checks, preview/production builds and generated checks on baseline, implementation and clean fixed candidate. Verify exact output and source scope, original content, escaping, rejected sources and unchanged Git/persistent environment. Browser and live-site review remain required independent checks.

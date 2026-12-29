@@ -27,6 +27,8 @@ export const businessSources = Object.freeze({
   "business/domain-registration.html": [
     "https://twnic.tw/dnservice/register/?lang=zh-tw",
     "https://twnic.tw/dnservice/register/registrar.php?lang=zh-tw",
+    "https://www.cht.com.tw/home/enterprise/products-services/enterprise-value-added/business-app/165",
+    "https://hosting.url.com.tw/buyurl.html",
     "https://www.cloudflare.com/zh-tw/learning/dns/glossary/what-is-a-domain-name-registrar/",
     "https://www.cloudflare.com/zh-tw/learning/dns/dns-records/",
     "https://twnic.tw/dnservice/qa.php?lang=zh-tw",
@@ -100,6 +102,8 @@ export const businessSources = Object.freeze({
   "en/business/domain-registration.html": [
     "https://twnic.tw/dnservice/register/?lang=en",
     "https://twnic.tw/dnservice/register/registrar.php?lang=en",
+    "https://www.cht.com.tw/home/enterprise/products-services/enterprise-value-added/business-app/165",
+    "https://hosting.url.com.tw/buyurl.html",
     "https://www.cloudflare.com/learning/dns/glossary/what-is-a-domain-name-registrar/",
     "https://www.cloudflare.com/learning/dns/dns-records/",
     "https://twnic.tw/dnservice/qa.php?lang=en",
@@ -287,7 +291,18 @@ function vpsQuotes(q, esc, sourceAnchor) {
                 </div>`;
 }
 
+function domainFees(q, esc, sourceAnchor) {
+  if (!q || !Array.isArray(q.items) || q.items.length !== 2) throw Error("Invalid domain fee checks");
+  return `<div class="domain-fees">
+                  <h3>${esc(q.title)}</h3>
+                  <p>${esc(q.intro)}</p>
+                  <ul>${q.items.map(([title, text, reference], index) => `<li><strong>${esc(title)}</strong><p>${esc(text)} ${sourceAnchor(reference, index)}</p></li>`).join("")}</ul>
+                  <p>${esc(q.follow)}</p>
+                </div>`;
+}
+
 function decisionSection(slug, lang, d, esc, sourceLink, quoteAnchor) {
+  if (d.fees && slug !== "domain-registration") throw Error("Unexpected domain fee checks");
   if (d.quotes && slug !== "vps") throw Error("Unexpected VPS quote checks");
   const [next, anchor] = decisions[slug].next;
   if (slug === next || !slugs.includes(next) || !["decision", "practice", "example"].includes(anchor)
@@ -298,7 +313,7 @@ function decisionSection(slug, lang, d, esc, sourceLink, quoteAnchor) {
   return `<section id="decision">
                 <h2>${esc(d.title)}</h2>
                 <p>${esc(d.intro)}</p>
-                ${supplement}
+                ${supplement}${d.fees ? domainFees(d.fees, esc, quoteAnchor) : ""}
                 <ol>${d.steps.map(([heading, body]) => `<li><strong>${esc(heading)}</strong><p>${esc(body)}</p></li>`).join("")}</ol>${d.quotes ? vpsQuotes(d.quotes, esc, quoteAnchor) : ""}
                 <p class="decision-follow">${esc(d.follow)} <a href="/${route(lang, next)}#${anchor}">${esc(d.link)}</a></p>
               </section>
@@ -313,7 +328,7 @@ function article(lang, c, guide, link, esc, hasLengthCase) {
   if (guide.companion && (!slugs.includes(guide.companion) || companion?.companion !== slug || !d.choice?.next)) throw Error("Invalid companion guide");
   const decision = decisions[slug]?.[lang];
   const tools = decision?.tools?.length ?? 0;
-  const quoteCount = decision?.quotes?.items?.length ?? 0;
+  const quoteCount = (decision?.quotes?.items?.length ?? 0) + (decision?.fees?.items?.length ?? 0);
   const sources = d.sources.concat(decision?.sources ?? []);
   if (allowed.length !== tools + quoteCount + sources.length) throw Error("Missing business source");
   const sourceAnchor = ([label, href], index) => {
