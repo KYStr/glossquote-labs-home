@@ -40,11 +40,9 @@ export const sitemapReleases = [
     "pr": 566,
     "lastmod": "2026-12-27T20:13:47Z",
     "pages": {
-      "business/domain-registration.html": "3b6e70f60adb9f27b803689189a11510eeefbbbf307251faba2988ee58cd21ef",
       "business/seo.html": "3b40f813b7ada7956cae160dcf51168f3c2d0ae2b4d2cbc34d714560688b8876",
       "business/ssl.html": "45e5e4f5b43c4bcf29c0d05151b7d04ed7974a520c91b9e9cc37bfb1f7990808",
       "business/web-design.html": "4786fed3abc172c67ac383989eb64dbdc2b64d8b2757a5172a593d88e2857f8a",
-      "en/business/domain-registration.html": "80f643b5e49182d111d749b7672952b158f86c0197844f1ac6da99d6daf09588",
       "en/business/seo.html": "379fe952ea1f9fa33d1e3e92dedef7033cc3d0f196f0519df8f7380c9a4f2a4b",
       "en/business/ssl.html": "cd3f43d2d13bd7a2acc70c2059771a8d4c10cf189cef64ee70d5a68f8b5f6ad4",
       "en/business/web-design.html": "71ee03a66a68eb6ca7a21958d53023cc12e40042195b2d552fb9858218dfeb83"
@@ -88,6 +86,15 @@ export const sitemapReleases = [
     "pages": {
       "business/vps.html": "aaf47f6f073fb55fb4b8b238fd86fc00d3deb13f3b58c662bf73e54b20c4147e",
       "en/business/vps.html": "ec7909f3fc1d5ed8c629f5c2aee90c529b73e94c39485520f48e90b2418befb8"
+    }
+  },
+  // https://github.com/KYStr/glossquote-labs-home/pull/573
+  {
+    "pr": 573,
+    "lastmod": "2026-12-29T02:20:19Z",
+    "pages": {
+      "business/domain-registration.html": "78d11fad941d4d7828aace79aba1e8e8c211a760925bb465491cfa1af53627a7",
+      "en/business/domain-registration.html": "7f1e06cab0980708239bf40e5c58023be0f596cf14256a6f2658c49c6514e2e5"
     }
   },
 ];
