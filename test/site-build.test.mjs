@@ -675,7 +675,7 @@ test("exactly 28 paired business routes are discoverable and their metadata resp
         assert.equal(occurrences(html, '<label><input type="checkbox" autocomplete="off">'), 4);
         assert.equal(occurrences(html, 'class="paper-line"'), 2);
         assert.equal(occurrences(html, '<th scope="col">'), 3);
-        assert.equal(occurrences(html, "<h3>"), 3);
+        assert.equal(occurrences(html, "<h3>"), slug === "domain-registration" ? 4 : 3);
         assert.ok(occurrences(html, '<th scope="row">') >= 2);
         if (lang === "zh-Hant") for (const keyword of businessTopics[slug]) assert.ok(html.includes(keyword), keyword);
         else {
@@ -877,7 +877,7 @@ test("companion links escape their labels and reject invalid pairings or unappro
 
 test("only the seven designated guides add a decision and a working contextual link in each language", () => {
   const expected = {
-    "web-design": ["seo#decision", 3], "domain-registration": ["ssl#decision", 3],
+    "web-design": ["seo#decision", 3], "domain-registration": ["ssl#decision", 5],
     seo: ["web-design#decision", 5], ssl: ["domain-registration#practice", 3],
     vps: ["website-maintenance#example", 6],
     startup: ["business-consulting#practice", 2], "business-consulting": ["startup#example", 3]
@@ -1240,5 +1240,58 @@ test("bilingual sitemap release records cannot borrow a sibling page's released 
     assert.equal(resolveDate(path, sibling), undefined);
     assert.equal(resolveDate(path, Buffer.concat([bytes, Buffer.from("Updated content")])), undefined);
     assert.equal(resolveDate("/" + path, bytes), undefined);
+  }
+});
+
+test("ordinary .tw fee comparisons preserve bilingual arithmetic, adjacent sources and old practice", () => {
+  const urls = ["https://www.cht.com.tw/home/enterprise/products-services/enterprise-value-added/business-app/165", "https://hosting.url.com.tw/buyurl.html"];
+  for (const mode of ["preview", "production"]) {
+    const files = expectedFilesForProject(defaultProjectRoot(), mode);
+    const changed = [];
+    for (const prefix of ["", "en/"]) {
+      const path = prefix + "business/domain-registration.html";
+      const html = files.get(path).toString();
+      const block = html.split('<div class="domain-fees">')[1].split("</div>")[0];
+      const rows = [...block.matchAll(/<li><strong>([^<]+)<\/strong><p>(.*?)<\/p><\/li>/gu)].map(m => m[0]);
+      assert.equal(rows.length, 2);
+      for (const [i, url] of urls.entries()) {
+        assert.equal(occurrences(rows[i], `href="${url}" rel="noreferrer"`), 1);
+        assert.equal(occurrences(html, `href="${url}"`), 1);
+      }
+      for (const n of [800, 800 * 3, 2160, 800 * 3 - 2160, 820, 820 * 3, 720, 700, 720 + 700 * 2, 820 * 3 - (720 + 700 * 2)]) assert.ok(block.replaceAll(",", "").includes(String(n)), `${path} ${n}`);
+      for (const word of prefix ? ["2026-12-29", "not market-wide", "assume unchanged", "tax", "expiry", "cost extra", "unneeded", "resells", "Net-Chinese", "hypothetical", "NT$112"] : ["2026-12-29", "不代表全市場", "假設", "稅費", "到期", "另計", "不需要", "網路中文", "假設練習", "NT$112"]) assert.ok(block.includes(word), word);
+      assert.ok(html.indexOf('class="domain-fees"') < html.indexOf('id="example"'));
+      for (const value of [129 + 680 * 2, 459 * 3, 129 + 680 * 2 - 459 * 3]) assert.ok(html.replaceAll(",", "").includes(String(value)));
+      if (prefix) assert.equal(occurrences(block, "(in Chinese)"), 2);
+      changed.push(path);
+    }
+    assert.deepEqual([...files].filter(([, b]) => b.toString().includes('class="domain-fees"')).map(([p]) => p).sort(), changed.sort());
+  }
+});
+
+test("domain fee text is escaped and exact page sources reject missing, swapped and foreign references", () => {
+  const original = structuredClone(decisions["domain-registration"]);
+  const restore = () => { decisions["domain-registration"] = structuredClone(original); };
+  const generate = () => expectedFilesForProject(defaultProjectRoot(), "preview");
+  try {
+    const q = decisions["domain-registration"].zh.fees;
+    q.title = q.intro = q.follow = q.items[0][0] = q.items[0][1] = q.items[0][2][0] = "<em>fees</em>";
+    const html = generate().get("business/domain-registration.html").toString();
+    assert.equal(occurrences(html, "&lt;em&gt;fees&lt;/em&gt;"), 6);
+    assert.ok(!html.includes("<em>fees</em>"));
+    restore();
+    for (const href of ["javascript:alert(1)", "https://example.org/", original.zh.fees.items[1][2][1], original.zh.fees.items[0][2][1] + "?tracking=1"]) {
+      decisions["domain-registration"].zh.fees.items[0][2][1] = href;
+      assert.throws(generate, /Invalid business reference/u);
+    }
+    restore();
+    decisions["domain-registration"].zh.fees.items.pop();
+    assert.throws(generate, /Missing business source|Invalid domain fee checks/u);
+    restore();
+    decisions.ssl.zh.fees = structuredClone(original.zh.fees);
+    assert.throws(generate, /Missing business source|Unexpected domain fee checks/u);
+  } finally {
+    restore();
+    delete decisions.ssl.zh.fees;
   }
 });

@@ -140,6 +140,29 @@ export const decisions = {
   "domain-registration": {
     next: ["ssl", "decision"],
     zh: {
+      fees: {
+        "title": "台灣 .tw 網址申請費用：三年怎麼算？",
+        "intro": "以下是 2026-12-29 查閱的兩個普通 .tw 公開方案，不代表全市場價格。金額為新台幣；逐年試算假設後續價格與合購資格不變，付款前仍須核對最新結帳金額、稅費及到期日。",
+        "items": [
+          [
+            "中華電信：年繳或一次三年",
+            "一年新申請、續用各 NT$800。逐年付：800 × 3 = NT$2,400；一次三年新申請或續用 NT$2,160，差 2,400 − 2,160 = NT$240。",
+            [
+              "中華電信官方基本費率",
+              "https://www.cht.com.tw/home/enterprise/products-services/enterprise-value-added/business-app/165"
+            ]
+          ],
+          [
+            "智邦：單買或合購",
+            "單買 NT$820／年，三年 820 × 3 = NT$2,460；與網站或企業信箱合購，首年 NT$720、續約 NT$700／年，網域部分三年 720 ＋ 700 × 2 = NT$2,120，差 NT$340。搭配服務費另計；本來不需要時，若三年額外支出超過 NT$340，就抵銷這筆網域省款。",
+            [
+              "智邦官方網址價目與注意事項",
+              "https://hosting.url.com.tw/buyurl.html"
+            ]
+          ]
+        ],
+        "follow": "智邦由網路中文提供域名註冊，續約須與網站或信箱合併結帳；搭配服務不續約時，DNS 代管與後續網域續約改由網路中文處理。到期未續用可能中斷網站與信箱，請提前核對各方案期限與續用條件。下方甲、乙與 NT$112 差額仍是假設練習，不是這兩家的報價。"
+      },
       label: "查網址與申請",
       title: "想註冊 .tw 或 .com.tw，先去哪裡查？",
       intro: "先到台灣網路資訊中心（TWNIC）分別查兩種結尾。輸入想用的名稱，省略 https://、www 和網頁路徑。顯示可申請時，名稱還沒保留給你。",
@@ -160,6 +183,29 @@ export const decisions = {
       ]
     },
     en: {
+      fees: {
+        "title": "What does an ordinary .tw domain cost in Taiwan?",
+        "intro": "Two public offers checked on 2026-12-29, not market-wide prices. Amounts are in NT$. Year-by-year calculations assume unchanged rates and bundle eligibility. Confirm current checkout totals, tax treatment and expiry dates before paying.",
+        "items": [
+          [
+            "Chunghwa Telecom: annual or three-year payment",
+            "Registration and renewal each cost NT$800 for one year. Annual payments: 800 × 3 = NT$2,400. Three-year registration or renewal: NT$2,160; difference: 2,400 − 2,160 = NT$240.",
+            [
+              "Chunghwa Telecom official rates (in Chinese)",
+              "https://www.cht.com.tw/home/enterprise/products-services/enterprise-value-added/business-app/165"
+            ]
+          ],
+          [
+            "URL: standalone or bundled",
+            "Standalone: NT$820/year; 820 × 3 = NT$2,460. With website or business email service: NT$720 initially, then NT$700/year; domain fees: 720 + 700 × 2 = NT$2,120, a NT$340 difference. Companion services cost extra. If unneeded, extra costs above NT$340 over three years erase these domain savings.",
+            [
+              "URL official domain prices and terms (in Chinese)",
+              "https://hosting.url.com.tw/buyurl.html"
+            ]
+          ]
+        ],
+        "follow": "URL resells registration provided by Net-Chinese. Bundle renewal requires checkout with website or email service. If that service is not renewed, Net-Chinese handles DNS and later domain renewals. Renew before expiry to avoid site/mail interruption. Check each offer’s terms. The A/B example and NT$112 difference below remain hypothetical, not these providers’ quotes."
+      },
       label: "Check a Taiwan domain",
       title: "Can I register a .tw or .com.tw name?",
       intro: "Check each ending separately at the Taiwan Network Information Center (TWNIC). Leave out https://, www and the page path. A name shown as available can still be taken before you finish registering it.",
