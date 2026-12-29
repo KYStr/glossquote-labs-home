@@ -1259,7 +1259,7 @@ test("ordinary .tw fee comparisons preserve bilingual arithmetic, adjacent sourc
         assert.equal(occurrences(html, `href="${url}"`), 1);
       }
       for (const n of [800, 800 * 3, 2160, 800 * 3 - 2160, 820, 820 * 3, 720, 700, 720 + 700 * 2, 820 * 3 - (720 + 700 * 2)]) assert.ok(block.replaceAll(",", "").includes(String(n)), `${path} ${n}`);
-      for (const word of prefix ? ["2026-12-29", "not market-wide", "assume unchanged", "tax", "expiry", "cost extra", "unneeded", "resells", "Net-Chinese", "hypothetical", "NT$112"] : ["2026-12-29", "不代表全市場", "假設", "稅費", "到期", "另計", "不需要", "網路中文", "假設練習", "NT$112"]) assert.ok(block.includes(word), word);
+      for (const word of prefix ? ["URL.com.tw", "2026-12-29", "not market-wide", "assume unchanged", "tax", "expiry", "cost extra", "unneeded", "resells", "Net-Chinese", "hypothetical", "NT$112"] : ["URL.com.tw", "2026-12-29", "不代表全市場", "假設", "稅費", "到期", "另計", "不需要", "網路中文", "假設練習", "NT$112"]) assert.ok(block.includes(word), word);
       assert.ok(html.indexOf('class="domain-fees"') < html.indexOf('id="example"'));
       for (const value of [129 + 680 * 2, 459 * 3, 129 + 680 * 2 - 459 * 3]) assert.ok(html.replaceAll(",", "").includes(String(value)));
       if (prefix) assert.equal(occurrences(block, "(in Chinese)"), 2);
