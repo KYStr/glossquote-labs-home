@@ -1404,3 +1404,48 @@ test("ecommerce exercise text is escaped and the four-order scope and approved r
     finally { delete other.zh.orderExercise; }
   } finally { restore(); }
 });
+
+
+test("PR575 ecommerce release hashes require their own paths and exact production bytes", () => {
+  const pages = {
+    "business/ecommerce.html": "dc1846b60c1499656e5dfc9f3659bd08162239853e0c8a65de7f08853bb28b24",
+    "en/business/ecommerce.html": "73c551b2acb450180f1a24e29b8946fbaf3b359357631b41fe66a5dcc74a1640"
+  };
+  const lastmod = "2026-12-30T02:46:56Z";
+  const resolveDate = createSitemapLastmod([{ lastmod, pages }]);
+  const files = expectedFilesForProject(defaultProjectRoot(), "production");
+  for (const [path, sha256] of Object.entries(pages)) {
+    const bytes = files.get(path);
+    const matchesRelease = createHash("sha256").update(bytes).digest("hex") === sha256;
+    const expected = matchesRelease ? lastmod : undefined;
+    assert.equal(resolveDate(path, bytes), expected);
+    if (matchesRelease) assert.equal(sitemapLastmod(path, bytes), lastmod);
+    const sibling = Object.keys(pages).find(other => other !== path);
+    assert.equal(resolveDate(path, files.get(sibling)), undefined);
+    assert.equal(resolveDate(path, Buffer.concat([bytes, Buffer.from("Changed article")])), undefined);
+    assert.equal(resolveDate("/" + path, bytes), undefined);
+    assert.equal(resolveDate(path, undefined), undefined);
+  }
+});
+
+test("later ecommerce article edits drop only their hash-bound sitemap dates", () => {
+  const before = expectedFilesForProject(defaultProjectRoot(), "production").get("sitemap.xml").toString();
+  const page = foundations.find(g => g.slug === "ecommerce");
+  const original = structuredClone(page);
+  try {
+    for (const locale of ["zh", "en"]) page[locale].orderExercise.title += " revised";
+    const files = expectedFilesForProject(defaultProjectRoot(), "production");
+    let expected = before;
+    for (const path of ["business/ecommerce.html", "en/business/ecommerce.html"]) {
+      assert.equal(sitemapLastmod(path, files.get(path)), undefined);
+      const entry = [...before.matchAll(/<url>[\s\S]*?<\/url>/g)].map(match => match[0])
+        .find(value => value.includes(`<loc>https://glossquote.com/${path}</loc>`));
+      assert.ok(entry);
+      expected = expected.replace(entry, entry.replace(/<lastmod>[^<]+<\/lastmod>/, ""));
+    }
+    assert.equal(files.get("sitemap.xml").toString(), expected);
+  } finally {
+    page.zh = original.zh;
+    page.en = original.en;
+  }
+});
