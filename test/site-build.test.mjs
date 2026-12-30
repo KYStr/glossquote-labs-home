@@ -1352,10 +1352,14 @@ test("four ecommerce orders distinguish structured remote ordering from human ch
       const orders = [...block.matchAll(/<li><strong>(.*?)<\/strong><p>(.*?)<\/p><\/li>/gu)];
       assert.equal(orders.length, 4);
       for (const [i, row] of orders.entries()) assert.ok(row[1].includes(String(i + 1)));
+      assert.ok(orders[1][2].includes(lang ? "At home" : "在家"));
+      assert.ok(block.includes(lang ? "Count each order once" : "每張訂單計一次"));
+      assert.ok(block.includes(lang ? "4 orders" : "共 4 筆"));
+      assert.doesNotMatch(block.replace(/<[^>]+>/gu, " "), /;|；|不是|not individual|tool names, not|orders buy/iu);
       const answers = [...block.matchAll(/<dt>(.*?)<\/dt><dd>(.*?)<\/dd>/gu)];
       assert.deepEqual(answers.map(m => m[1]), lang ? ["A counts", "B does not count", "C counts", "D does not count"] : ["甲計入", "乙不計入", "丙計入", "丁不計入"]);
       for (const word of lang ? ["at home", "pays and collects in store", "human clerk", "online transfer", "same messaging app", "catalogue", "checkout button", "automatically", "inside the physical shop"] : ["在家", "到店付款取貨", "真人店員", "線上轉帳", "同一通訊軟體", "商品目錄", "結帳按鈕", "自動接單", "實體店內"]) assert.ok(block.includes(word), word);
-      for (const word of lang ? ["independent orders", "NT$420 per bag", "shipping, discounts and returns", "separate from A17", "All four are B2C", "statistical", "tax", "QR", "15–17", "19–20"] : ["獨立訂單", "每個 NT$420", "不計運費、折扣與退貨", "與下方 A17 無關", "四筆都是 B2C", "統計", "稅務", "QR", "15–17", "19–20"]) assert.ok(block.includes(word), word);
+      for (const word of lang ? ["Four shoppers place four independent orders at the same retail shop", "NT$420 per bag", "shipping, discounts and returns", "A17 below covers payments and returns", "All four are B2C", "statistical", "QR", "15–17", "19–20"] : ["四位消費者分別向同一家零售店各下一筆獨立訂單", "每個 NT$420", "不計運費、折扣與退貨", "下方 A17 另練習付款與退貨", "四筆都是 B2C", "統計", "QR", "15–17", "19–20"]) assert.ok(block.includes(word), word);
       for (const n of [values.included, values.total]) assert.ok(block.replaceAll(",", "").includes("NT$" + n));
       for (const n of [values.countShare, values.valueShare]) assert.ok(block.includes(n + "%"));
       assert.ok(block.includes("2 ÷ 4 = 50%"));

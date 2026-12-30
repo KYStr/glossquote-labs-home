@@ -6,7 +6,7 @@ export const foundations = [
     zh: {
       orderExercise: {
         "title": "四筆訂單，哪些算進電商統計？",
-        "intro": "這是本站自編練習，與下方 A17 無關。四筆獨立訂單都是同一家店零售帆布袋給消費者，每個 NT$420，不計運費、折扣與退貨。先依 OECD 2025 的統計口徑判讀。",
+        "intro": "四位消費者分別向同一家零售店各下一筆獨立訂單。帆布袋每個 NT$420，不計運費、折扣與退貨。這份自編練習先依 OECD 2025 的統計口徑分類，下方 A17 另練習付款與退貨。",
         "orders": [
           [
             "甲買 1 個",
@@ -14,7 +14,7 @@ export const foundations = [
           ],
           [
             "乙買 2 個",
-            "只在聊天視窗手打文字，請真人店員接單，之後線上轉帳。"
+            "在家只用通訊軟體的聊天視窗手打文字，請真人店員接單，之後線上轉帳。"
           ],
           [
             "丙買 3 個",
@@ -31,27 +31,27 @@ export const foundations = [
         "answers": [
           [
             "甲計入",
-            "在家透過訂購系統下單。到店付款與取貨不改變判讀。"
+            "依在家透過購物車正式下單的流程計入，之後到店付款取貨。"
           ],
           [
             "乙不計入",
-            "這筆只有人工文字訊息接單，後來線上付款也不會變成電商訂單。"
+            "這筆由真人閱讀並接下手打訊息訂單，屬於此統計口徑排除的人工接單。"
           ],
           [
             "丙計入",
-            "雖和乙使用同一軟體，這筆透過結構化的訂購功能遠端送出，並由系統自動接單。"
+            "這筆透過與乙相同軟體內的商品目錄和結帳功能遠端送出，並由系統自動接單。"
           ],
           [
             "丁不計入",
-            "這筆在店內現場機台下單，不符合此口徑的遠端下單條件。"
+            "這筆在店內現場機台下單，屬於此統計口徑排除的現場訂單。"
           ]
         ],
         "totals": [
-          "甲、丙共 2 筆，占 2 ÷ 4 = 50%。分母是訂單筆數，不是袋子數量。",
+          "每張訂單計一次，四位顧客共 4 筆。甲、丙占 2 ÷ 4 = 50%。",
           "計入金額為 (1 ＋ 3) × 420 = NT$1,680。四筆總額為 (1 ＋ 2 ＋ 3 ＋ 4) × 420 = NT$4,200。金額占比為 1,680 ÷ 4,200 = 40%。",
           "四筆都是 B2C，因為賣家是商店、買家是消費者。通路是在哪裡接觸與下單，B2C 是誰賣給誰，是否計入電商統計則要另看下單流程。"
         ],
-        "boundary": "這是統計分類練習，不用來判定稅務。不能只憑社群、聊天或 QR 等工具名稱一概判斷，要查實際如何完成訂單。",
+        "boundary": "聊天、社群或 QR 連結可能通往不同下單流程。逐筆查清顧客如何送出訂單、由誰或哪個系統接單，以及下單時所在位置。",
         "reference": "核對 OECD 2025 原文（英文，印刷第 15–17、19–20 頁）"
       },
       topic: "電子商務入門",
@@ -108,7 +108,7 @@ export const foundations = [
     en: {
       orderExercise: {
         "title": "Which of these four orders count as ecommerce?",
-        "intro": "This original exercise is separate from A17 below. Four independent orders buy totes from the same retail shop for consumers at NT$420 per bag. Ignore shipping, discounts and returns. Use the OECD 2025 statistical framework.",
+        "intro": "Four shoppers place four independent orders at the same retail shop. Totes cost NT$420 per bag. Ignore shipping, discounts and returns. This original exercise applies the OECD 2025 statistical framework. A17 below covers payments and returns.",
         "orders": [
           [
             "A buys 1 tote",
@@ -116,7 +116,7 @@ export const foundations = [
           ],
           [
             "B buys 2 totes",
-            "Only types a chat message for a human clerk to take the order, then pays by online transfer."
+            "At home, only types a message in the app’s chat window for a human clerk to take the order, then pays by online transfer."
           ],
           [
             "C buys 3 totes",
@@ -133,27 +133,27 @@ export const foundations = [
         "answers": [
           [
             "A counts",
-            "It is ordered remotely through an ordering system. In-store payment and pickup do not change that."
+            "It counts because the shopper formally checks out through a shopping cart at home, then pays and collects in store."
           ],
           [
             "B does not count",
-            "This order uses only a manually typed message to a human. Paying online later does not make it an ecommerce order."
+            "A human reads the typed message and takes the order. This manual process falls outside this statistical framework."
           ],
           [
             "C counts",
-            "The app is the same as B’s, but this order uses structured ordering features remotely and is received automatically."
+            "The shopper uses the same app as B, submitting remotely through its catalogue and checkout features. The system receives the order automatically."
           ],
           [
             "D does not count",
-            "This is an on-premise kiosk order, outside this framework’s remote-ordering boundary."
+            "The shopper orders on a kiosk inside the shop. This on-premise process falls outside this statistical framework."
           ]
         ],
         "totals": [
-          "A and C make 2 orders. Their order share is 2 ÷ 4 = 50%. Count orders, not individual totes.",
+          "Count each order once. The four shoppers place 4 orders, and A and C account for 2 ÷ 4 = 50%.",
           "Their value is (1 + 3) × 420 = NT$1,680. All four total (1 + 2 + 3 + 4) × 420 = NT$4,200. The value share is 1,680 ÷ 4,200 = 40%.",
           "All four are B2C because the shop sells to consumers. A channel describes where contact and ordering happen. B2C describes who sells to whom. Statistical inclusion depends separately on the ordering process."
         ],
-        "boundary": "This statistical exercise does not determine tax obligations. Social media, chat and QR are tool names, not enough to classify an order. Check how the order is actually placed.",
+        "boundary": "Chat, social media and QR links can lead to different ordering flows. For each order, check how it is submitted, who or what receives it, and where the shopper is when ordering.",
         "reference": "Check OECD 2025, printed pages 15–17 and 19–20"
       },
       topic: "Ecommerce basics",
