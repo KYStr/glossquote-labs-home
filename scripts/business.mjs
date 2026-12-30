@@ -320,7 +320,26 @@ function decisionSection(slug, lang, d, esc, sourceLink, quoteAnchor) {
               `;
 }
 
+function ecommerceOrderExercise(q, esc) {
+  if (!q || !Array.isArray(q.orders) || q.orders.length !== 4
+    || !Array.isArray(q.answers) || q.answers.length !== 4
+    || !Array.isArray(q.totals) || q.totals.length !== 3) throw Error("Invalid ecommerce order exercise");
+  return `<section id="order-check">
+                <h2>${esc(q.title)}</h2>
+                <p>${esc(q.intro)}</p>
+                <ol>${q.orders.map(([label, text]) => `<li><strong>${esc(label)}</strong><p>${esc(text)}</p></li>`).join("")}</ol>
+                <p>${esc(q.prompt)} <a href="#order-answers">${esc(q.jump)}</a></p>
+                <h3 id="order-answers">${esc(q.answerTitle)}</h3>
+                <dl>${q.answers.map(([label, text]) => `<dt>${esc(label)}</dt><dd>${esc(text)}</dd>`).join("")}</dl>
+                ${q.totals.map(text => `<p>${esc(text)}</p>`).join("")}
+                <p>${esc(q.boundary)}</p>
+                <p><a href="#references">${esc(q.reference)}</a></p>
+              </section>
+              `;
+}
+
 function article(lang, c, guide, link, esc, hasLengthCase) {
+  if (guide[lang].orderExercise && guide.slug !== "ecommerce") throw Error("Unexpected ecommerce order exercise");
   const d = guide[lang];
   const slug = guide.slug;
   const allowed = businessSources[route(lang, slug)];
@@ -368,7 +387,7 @@ function article(lang, c, guide, link, esc, hasLengthCase) {
                   : ""}</p>
                 <ol>${d.choice.options.map(([label, text]) => `<li><strong>${esc(label)}</strong><p>${esc(text)}</p></li>`).join("")}</ol>
               </section>
-              ` : ""}<section id="example">
+              ` : ""}${d.orderExercise ? ecommerceOrderExercise(d.orderExercise, esc) : ""}<section id="example">
                 <h2>${esc(d.caseTitle)}</h2>
                 <p>${esc(d.scenario)}${slug === "seo" && hasLengthCase
                   ? ` <a href="/guides/metres-to-centimetres.html" hreflang="zh-Hant">${lang === "zh" ? "查看案例原頁，公尺、公分和毫米換算表" : "View the original length conversion guide (Traditional Chinese)"}</a>`

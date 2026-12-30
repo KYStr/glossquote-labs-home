@@ -4,6 +4,56 @@ export const foundations = [
     companion: "online-store",
     related: ["online-marketing", "web-design"],
     zh: {
+      orderExercise: {
+        "title": "四筆訂單，哪些算進電商統計？",
+        "intro": "這是本站自編練習，與下方 A17 無關。四筆獨立訂單都是同一家店零售帆布袋給消費者，每個 NT$420，不計運費、折扣與退貨。先依 OECD 2025 的統計口徑判讀。",
+        "orders": [
+          [
+            "甲買 1 個",
+            "在家用購物車正式下單，到店付款取貨。"
+          ],
+          [
+            "乙買 2 個",
+            "只在聊天視窗手打文字，請真人店員接單，之後線上轉帳。"
+          ],
+          [
+            "丙買 3 個",
+            "在家用同一通訊軟體內建的商品目錄和結帳按鈕送出訂單，系統自動接單。"
+          ],
+          [
+            "丁買 4 個",
+            "在實體店內的現場自助機下單。"
+          ]
+        ],
+        "prompt": "先記下哪些計入電商，再算它們占四筆訂單的幾成，以及占全部訂單金額的幾成。四筆都是 B2C 嗎？",
+        "jump": "想好後核對答案",
+        "answerTitle": "核對下單方式，再看交易雙方",
+        "answers": [
+          [
+            "甲計入",
+            "在家透過訂購系統下單。到店付款與取貨不改變判讀。"
+          ],
+          [
+            "乙不計入",
+            "這筆只有人工文字訊息接單，後來線上付款也不會變成電商訂單。"
+          ],
+          [
+            "丙計入",
+            "雖和乙使用同一軟體，這筆透過結構化的訂購功能遠端送出，並由系統自動接單。"
+          ],
+          [
+            "丁不計入",
+            "這筆在店內現場機台下單，不符合此口徑的遠端下單條件。"
+          ]
+        ],
+        "totals": [
+          "甲、丙共 2 筆，占 2 ÷ 4 = 50%。分母是訂單筆數，不是袋子數量。",
+          "計入金額為 (1 ＋ 3) × 420 = NT$1,680。四筆總額為 (1 ＋ 2 ＋ 3 ＋ 4) × 420 = NT$4,200。金額占比為 1,680 ÷ 4,200 = 40%。",
+          "四筆都是 B2C，因為賣家是商店、買家是消費者。通路是在哪裡接觸與下單，B2C 是誰賣給誰，是否計入電商統計則要另看下單流程。"
+        ],
+        "boundary": "這是統計分類練習，不用來判定稅務。不能只憑社群、聊天或 QR 等工具名稱一概判斷，要查實際如何完成訂單。",
+        "reference": "核對 OECD 2025 原文（英文，印刷第 15–17、19–20 頁）"
+      },
       topic: "電子商務入門",
       title: "電子商務是什麼？從 B2B、B2C、C2C 到訂單、金流與物流",
       summary: "用同一家帆布袋店分清電商交易模式與銷售平台。跟著一張訂單核對付款失敗、重新付款、出貨、部分退款、庫存和實際撥款。",
@@ -56,6 +106,56 @@ export const foundations = [
       ]
     },
     en: {
+      orderExercise: {
+        "title": "Which of these four orders count as ecommerce?",
+        "intro": "This original exercise is separate from A17 below. Four independent orders buy totes from the same retail shop for consumers at NT$420 per bag. Ignore shipping, discounts and returns. Use the OECD 2025 statistical framework.",
+        "orders": [
+          [
+            "A buys 1 tote",
+            "Checks out using a shopping cart at home, then pays and collects in store."
+          ],
+          [
+            "B buys 2 totes",
+            "Only types a chat message for a human clerk to take the order, then pays by online transfer."
+          ],
+          [
+            "C buys 3 totes",
+            "At home, uses the same messaging app’s built-in catalogue and checkout button. The system receives the order automatically."
+          ],
+          [
+            "D buys 4 totes",
+            "Orders on a self-service kiosk inside the physical shop."
+          ]
+        ],
+        "prompt": "Choose the orders that count. What share of the four orders do they represent? What share of the total order value? Are all four B2C?",
+        "jump": "Check your answers when ready",
+        "answerTitle": "Check the ordering method, then the buyer and seller",
+        "answers": [
+          [
+            "A counts",
+            "It is ordered remotely through an ordering system. In-store payment and pickup do not change that."
+          ],
+          [
+            "B does not count",
+            "This order uses only a manually typed message to a human. Paying online later does not make it an ecommerce order."
+          ],
+          [
+            "C counts",
+            "The app is the same as B’s, but this order uses structured ordering features remotely and is received automatically."
+          ],
+          [
+            "D does not count",
+            "This is an on-premise kiosk order, outside this framework’s remote-ordering boundary."
+          ]
+        ],
+        "totals": [
+          "A and C make 2 orders. Their order share is 2 ÷ 4 = 50%. Count orders, not individual totes.",
+          "Their value is (1 + 3) × 420 = NT$1,680. All four total (1 + 2 + 3 + 4) × 420 = NT$4,200. The value share is 1,680 ÷ 4,200 = 40%.",
+          "All four are B2C because the shop sells to consumers. A channel describes where contact and ordering happen. B2C describes who sells to whom. Statistical inclusion depends separately on the ordering process."
+        ],
+        "boundary": "This statistical exercise does not determine tax obligations. Social media, chat and QR are tool names, not enough to classify an order. Check how the order is actually placed.",
+        "reference": "Check OECD 2025, printed pages 15–17 and 19–20"
+      },
       topic: "Ecommerce basics",
       title: "What is ecommerce? B2B, B2C, C2C and the life of an order",
       summary: "Identify the seller and buyer on a marketplace or store. Trace one order through a failed payment, a retry, shipping, a partial refund, inventory and payout.",
