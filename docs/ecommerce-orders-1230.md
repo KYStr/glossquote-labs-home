@@ -1,0 +1,19 @@
+# Four independent orders and the statistical boundary of ecommerce
+
+Maintenance `labs-home-ecommerce-orders-20261230` starts from `25a77b6b39a3bbe828e7274847c634291218dce3`. Add one short reader exercise near the front of the existing Chinese and English ecommerce articles, following their current structure and preserving their first existing H2. Four independent retail-to-consumer orders buy 1, 2, 3 and 4 tote bags respectively, each NT$420. No shipping, discounts or returns enter the exercise. It is separate from the existing A17 payment/return case.
+
+A is placed at home using a shopping cart, then paid and collected in store. B is manually typed to a human clerk in chat, then paid by online transfer. C is placed at home through the same messaging app's built-in catalogue and checkout controls, automatically received by the system. D is ordered through a kiosk on the shop premises. Under the specified OECD statistical framework A/C count and B/D do not; all four are B2C. Order share is 2/4 = 50%. Included value is (1+3)*420 = 1680, all-order value is (1+2+3+4)*420 = 4200, so value share is 40%. Do not treat bag quantities as order counts or infer tax obligations.
+
+Read OECD 2025 official PDF printed pages 9, 16, 20 and 21 and relevant adjacent definition pages. Retain the existing approved OECD publication link and every other external source without adding a new URL. The exercise is original, not an OECD example. Avoid general claims that all social/QR/chat transactions are either included or excluded. The classification depends on the concrete ordering process, automation and remoteness.
+
+## Nine fixed acceptance aspects
+
+- **scope** Only ecommerce bilingual data, its static renderer, root tests and brief/result docs. Preserve both URLs, all old content/metadata/external sources and every other page. No new JS, styles, packages or configuration.
+- **intent** Let readers try four independent tote orders, distinguish statistical inclusion from ordering channel and B2C model, then check reasons and count/value shares. Keep separate from A17 payment/return case.
+- **usefulness** Four orders at NT$420 each with quantities 1/2/3/4. A cart/home and C structured in-app/home count; B human text chat and D on-premise kiosk do not. All four B2C. Orders 2/4=50%; value 1680/4200=40%. Exclude shipping, discounts, returns.
+- **accuracy** Personally check OECD 2025 official PDF printed 9/16/20/21 and relevant adjacent definitions. Method of ordering controls; structured app order differs from human typed message and on-premise kiosk. No blanket social/chat/QR or tax conclusions.
+- **parity** Equivalent concise natural Traditional Chinese and English examples, conditions, questions, answers, reasons and arithmetic. Original fictional exercise, clearly separate from OECD official example and A17. Use the existing approved source.
+- **discovery** Titles, summaries, existing headings, metadata, anchors, sources and links stay unchanged. Preview delta only two ecommerce pages; production adds only sitemap omission of their invalidated dates. Never manually fill lastmod.
+- **usability** Semantic static HTML using existing patterns, four scannable orders, try-before-check flow and answers readable in print. Independent reviewer checks keyboard, semantics and phone/tablet/desktop including 320px and print output.
+- **privacy** Only fictional shop orders and public sources. No personal/site-owner/private traffic/rank/employment/chat data, accounts or submissions. No credential/global settings changes, costs, self-review, merge, deployment or extra work.
+- **checks** Baseline, implementation and fixed clean candidate root tests/check/preview/production/generated checks. Verify exact values, classifications, bilingual semantics, escaping, original HTML preservation and exact output scope. Git/environment guards unchanged.
