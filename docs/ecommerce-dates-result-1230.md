@@ -17,7 +17,7 @@ The PR575 merge, reviewed output, merged output, release receipt and successful 
 
 Preview retains 49 files and every byte is unchanged. Production retains 50 files with 49 byte-identical files. Only `sitemap.xml` changes. Adding the two lastmod elements directly after their existing loc elements produces the exact candidate sitemap from the baseline bytes. No other XML bytes change. All 41 loc values and their order remain identical.
 
-The baseline has 29 dated entries because both obsolete ecommerce hashes are rejected. The candidate has 31 dated entries and the same 10 entries without dates. The other 29 static records retain their original path, SHA-256, public PR and timestamp. Both obsolete PR565 domain records are removed and only the two verified PR575 records are added in chronological order. The resolver implementation is byte-identical.
+The baseline has 29 dated entries because both obsolete ecommerce hashes are rejected. The candidate has 31 dated entries and the same 10 entries without dates. The other 29 static records retain their original path, SHA-256, public PR and timestamp. Both obsolete PR565 ecommerce records are removed and only the two verified PR575 records are added in chronological order. The resolver implementation is byte-identical.
 
 Every generated HTML page, robots file, stylesheet, icon, header and redirect remains unchanged. Production sitemap SHA-256 is `16ac9ddf7cc2fbf8098df8265e86e3f4706faf6ed71c6f37511c60452b8daebe`.
 
