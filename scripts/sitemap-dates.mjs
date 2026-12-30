@@ -25,11 +25,9 @@ export const sitemapReleases = [
     "pr": 565,
     "lastmod": "2026-12-27T19:20:23Z",
     "pages": {
-      "business/ecommerce.html": "e121f8fb9b9a37ff49fa671133ccc9e782da510d4232caaf301884754dc59ee7",
       "business/index.html": "0106db7798217a5782ac75265791408fa94f76fb7a4d264a20cb48de13b3ea80",
       "business/management-courses.html": "17cd8c164ff7c9057435f0d081e69e0e97a7b45d423c757315e22e5c7e83a704",
       "business/online-marketing.html": "93f9701d40d25c692177f5c217efec4c2f30e799e5bc3d2a28e936578beecd57",
-      "en/business/ecommerce.html": "8bd58cdc2f3fc9c22abee36aafdf7ae88cc1b0a0c3b2abe8300a655cafd75371",
       "en/business/index.html": "c97b4417cb62a53b7b239c9beb3481740c2cfd44bbc8c765b9e222e78babea16",
       "en/business/management-courses.html": "9295b07eb703f8400e7afa1d6191391297d821af0f586d41daf1772dc583db25",
       "en/business/online-marketing.html": "37d503b5a91a1efe438ca7114fd61fb71c236f80abfbeeb0eb8911a1f1c17d2c"
@@ -95,6 +93,15 @@ export const sitemapReleases = [
     "pages": {
       "business/domain-registration.html": "78d11fad941d4d7828aace79aba1e8e8c211a760925bb465491cfa1af53627a7",
       "en/business/domain-registration.html": "7f1e06cab0980708239bf40e5c58023be0f596cf14256a6f2658c49c6514e2e5"
+    }
+  },
+  // https://github.com/KYStr/glossquote-labs-home/pull/575
+  {
+    "pr": 575,
+    "lastmod": "2026-12-30T02:46:56Z",
+    "pages": {
+      "business/ecommerce.html": "dc1846b60c1499656e5dfc9f3659bd08162239853e0c8a65de7f08853bb28b24",
+      "en/business/ecommerce.html": "73c551b2acb450180f1a24e29b8946fbaf3b359357631b41fe66a5dcc74a1640"
     }
   },
 ];
