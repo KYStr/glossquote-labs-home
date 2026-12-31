@@ -21,11 +21,12 @@ Model constants (normative data; MUST ship once as data, match this section exac
 - Climate multipliers: temperate 1.0; warm 1.1; hot 1.25.
 Formula (in this order, exact decimal arithmetic): lowExact = (30 × weightKg + activityMl) × climate; highExact = (35 × weightKg + activityMl) × climate.
 Display: millilitres rounded half-up to whole ml, applied once per end. Cups: cupsLow = lowExact ÷ 250 and cupsHigh = highExact ÷ 250 computed from the *exact* values (not from the rounded ml), displayed at one decimal, half-up. The range is always shown low–high; the ends are never collapsed into a single "target" figure anywhere in the product (including headings, meta descriptions and the page title — a single-number summary is a defect).
-Bounds: weight 20.0–300.0 kg (0.1 steps). At the extremes the model still applies unchanged (300 kg, high, hot → 12,563–14,063 ml): the figure is shown with the model and disclaimer, and the page does not editorialize about it.
+Bounds: weight 20.0–300.0 kg (0.1 steps). At the extremes the model still applies unchanged (300 kg, high, hot → 12,563–14,438 ml): the figure is shown with the model and disclaimer, and the page does not editorialize about it.
 Fixtures (independently derived; implementations MUST reproduce exactly):
 - W1: 70 kg, sedentary, temperate → 2,100–2,450 ml; cups 8.4–9.8.
 - W2: 70 kg, moderate, temperate → 2,800–3,150 ml; cups 11.2–12.6.
 - W3: 60 kg, light, warm → (1,800+350)×1.1 = 2,365 and (2,100+350)×1.1 = 2,695 → 2,365–2,695 ml; cups 9.5–10.8.
+- Maximum boundary: assert 300 kg, high, hot returns 12,563–14,438 ml after rounding both endpoints independently.
 - W4 (rounding): 80 kg, high, hot → (2,400+1,050)×1.25 = 4,312.5 → 4,313 and (2,800+1,050)×1.25 = 4,812.5 → 4,813 ml; cups from exact values 17.3–19.3.
 
 ## 5. Implementation and safety
@@ -51,5 +52,18 @@ Core unit tests with independently derived expectations: (a) fixtures W1–W4 ex
 GUI/evidence tests (desktop, real browser): entering W2's inputs yields 2,800–3,150; the disclaimer is visible without scrolling past the result on a mobile-width viewport; no single-number summary appears in the title or headings. Timing: full core suite under 60 seconds; no network in any test.
 Explicitly NOT_RUN at specification stage: all product tests above; this document claims document completeness only.
 
+### Offline production verification
+From a clean checkout of the fixed production candidate in the shared repository, use Node.js 24 and npm with no dependencies or install step. The implementer must supply these package scripts in the tool directory. Run offline with synthetic inputs.
+
+```sh
+cd tools/water-intake-calculator
+npm test
+npm run check
+npm run build:preview
+npm run check:generated:preview
+```
+
+Require zero exit codes, no skipped required tests, and byte-identical output paths and SHA-256 hashes after a second preview build and generated-file check. Record the runtime, commit, commands and results. A missing script fails verification. Browser and device requirements in sections 6 and 7 remain separate. This is the future implementation contract, not a claim that the specification contains executable code.
+
 ## 8. Handoff and document gate
-Fixed artefacts for production admission: this SPEC, its BRIEF (commit-fixed), and the author's check, all in `docs/specs/water-intake-calculator/` of `KYStr/glossquote-labs-home`. Readiness requires a non-author reviewer to verify all eight sections true against exact file hashes and record findings in INDEPENDENT-REVIEW.md; the author MUST NOT mark this specification ready, self-review, or register a production claim. Production is a separate task: register-task with this spec's id, acceptance criteria copied unchanged from section 6's aspect list and section 4's rules, explicit allowedExecutors, unique claim with readback, candidate in the tool's own repository (`KYStr/glossquote-labs-water-intake`) with an open PR whose head equals the submitted candidate. Acceptance, merge, deployment and catalog publication are separate later steps under existing approvals; nothing in this specification authorises deployment, spending, or changes to other tasks, the baseline, or existing owners.
+Fixed artefacts for production admission: this SPEC, its BRIEF (commit-fixed), and the author's check, all in `docs/specs/water-intake-calculator/` of `KYStr/glossquote-labs-home`. Readiness requires a non-author reviewer to verify all eight sections true against exact file hashes and record findings in INDEPENDENT-REVIEW.md; the author MUST NOT mark this specification ready, self-review, or register a production claim. Production is a separate task: register-task with this spec's id, acceptance criteria copied unchanged from section 6's aspect list and section 4's rules, explicit allowedExecutors, unique claim with readback, candidate in `KYStr/glossquote-labs-home` under `tools/water-intake-calculator/` on a dedicated `codex/` branch with an open PR whose head equals the submitted candidate. Acceptance, merge, deployment and catalog publication are separate later steps under existing approvals; nothing in this specification authorises deployment, spending, or changes to other tasks, the baseline, or existing owners.

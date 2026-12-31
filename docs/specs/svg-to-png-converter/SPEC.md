@@ -59,5 +59,18 @@ Core unit tests with independently derived expectations: (a) sizing: fixtures F1
 GUI/evidence tests (desktop, real browser): fixtures pasted and loaded via file in both languages; the sample explored; a PNG downloaded and its dimensions and a centre-pixel colour verified mechanically against the fixture (e.g. F1's PNG is 400×200 and uniformly #3366cc except antialiased edges — F1 has none); network log captured during the hostile-corpus run showing zero requests after load; the font note visible next to the download. Timing: full core suite under 60 seconds; no network in any test.
 Explicitly NOT_RUN at specification stage: all product tests above; this document claims document completeness only.
 
+### Offline production verification
+From a clean checkout of the fixed production candidate in the shared repository, use Node.js 24 and npm with no dependencies or install step. The implementer must supply these package scripts in the tool directory. Run offline with synthetic inputs.
+
+```sh
+cd tools/svg-to-png-converter
+npm test
+npm run check
+npm run build:preview
+npm run check:generated:preview
+```
+
+Require zero exit codes, no skipped required tests, and byte-identical output paths and SHA-256 hashes after a second preview build and generated-file check. Record the runtime, commit, commands and results. A missing script fails verification. Browser and device requirements in sections 6 and 7 remain separate. This is the future implementation contract, not a claim that the specification contains executable code.
+
 ## 8. Handoff and document gate
-Fixed artefacts for production admission: this SPEC, its BRIEF (commit-fixed), and the author's check, all in `docs/specs/svg-to-png-converter/` of `KYStr/glossquote-labs-home`. Readiness requires a non-author reviewer to verify all eight sections true against exact file hashes and record findings in INDEPENDENT-REVIEW.md; the author MUST NOT mark this specification ready, self-review, or register a production claim. Production is a separate task: register-task with this spec's id, acceptance criteria copied unchanged from section 6's aspect list and section 4's rules, explicit allowedExecutors, unique claim with readback, candidate in the tool's own repository (`KYStr/glossquote-labs-svg-to-png-converter`) with an open PR whose head equals the submitted candidate. Acceptance, merge, deployment and catalog publication are separate later steps under existing approvals; nothing in this specification authorises deployment, spending, or changes to other tasks, the baseline, or existing owners.
+Fixed artefacts for production admission: this SPEC, its BRIEF (commit-fixed), and the author's check, all in `docs/specs/svg-to-png-converter/` of `KYStr/glossquote-labs-home`. Readiness requires a non-author reviewer to verify all eight sections true against exact file hashes and record findings in INDEPENDENT-REVIEW.md; the author MUST NOT mark this specification ready, self-review, or register a production claim. Production is a separate task: register-task with this spec's id, acceptance criteria copied unchanged from section 6's aspect list and section 4's rules, explicit allowedExecutors, unique claim with readback, candidate in `KYStr/glossquote-labs-home` under `tools/svg-to-png-converter/` on a dedicated `codex/` branch with an open PR whose head equals the submitted candidate. Acceptance, merge, deployment and catalog publication are separate later steps under existing approvals; nothing in this specification authorises deployment, spending, or changes to other tasks, the baseline, or existing owners.
