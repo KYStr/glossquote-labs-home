@@ -1,0 +1,917 @@
+{
+  "schemaVersion": 1,
+  "specId": "spec-voltage-drop-calculator-20261130",
+  "slug": "voltage-drop-calculator",
+  "productChecks": "NOT_RUN",
+  "cases": [
+    {
+      "id": "basic-dc-12v",
+      "kind": "core",
+      "purpose": "直流基本例，壓降 6.18% 超過 5%，建議 6 mm²",
+      "input": {
+        "circuitType": "dc",
+        "sourceVoltageV": "12",
+        "loadCurrentA": "5",
+        "oneWayLengthM": "10",
+        "conductorMaterial": "copper",
+        "wireSizeMm2": "2.5",
+        "conductorTempC": "20",
+        "powerFactor": "",
+        "reactanceOhmPerKm": ""
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "circuitType": "dc",
+          "sourceVoltageV": "12.00",
+          "loadCurrentA": "5.00",
+          "oneWayLengthM": "10.00",
+          "conductorMaterial": "copper",
+          "wireSizeMm2": "2.5",
+          "conductorTempC": 20,
+          "powerFactor": null,
+          "reactanceOhmPerKm": null,
+          "resistance20OhmPerKm": "7.4100",
+          "resistanceAtTempOhmPerKm": "7.4100",
+          "sinPhi": null,
+          "effectiveImpedanceOhmPerKm": "7.4100",
+          "voltageDropV": "0.74",
+          "voltageDropPercent": "6.18",
+          "loadVoltageV": "11.26",
+          "powerLossW": "3.71",
+          "maxLengthFor3PercentM": "4.9",
+          "maxLengthFor5PercentM": "8.1",
+          "assessment": "exceeds-5",
+          "assessmentLabelZh": "超過 5% 合計預算",
+          "assessmentLabelEn": "Exceeds the 5% combined budget",
+          "recommendedSizeMm2": "6",
+          "disclaimerZh": "本工具以 IEC 60228 Class 2 最大直流電阻與所填電抗估算電壓降，未計入集膚效應、鄰近效應、接點電阻與安裝方式影響，結果僅供初步估算，不取代合格電氣人員依適用法規進行的設計與驗證。",
+          "disclaimerEn": "This tool estimates voltage drop from IEC 60228 Class 2 maximum DC resistance and the reactance you enter; it excludes skin effect, proximity effect, contact resistance, and installation-method effects. Results are preliminary estimates only and do not replace design and verification by a qualified electrician under the applicable code."
+        }
+      }
+    },
+    {
+      "id": "basic-single-phase",
+      "kind": "core",
+      "purpose": "單相 220 V、75°C 溫度修正，3.93% 落在 within-5",
+      "input": {
+        "circuitType": "single-phase",
+        "sourceVoltageV": "220",
+        "loadCurrentA": "16",
+        "oneWayLengthM": "30",
+        "conductorMaterial": "copper",
+        "wireSizeMm2": "2.5",
+        "conductorTempC": "75",
+        "powerFactor": "1.00",
+        "reactanceOhmPerKm": "0.000"
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "circuitType": "single-phase",
+          "sourceVoltageV": "220.00",
+          "loadCurrentA": "16.00",
+          "oneWayLengthM": "30.00",
+          "conductorMaterial": "copper",
+          "wireSizeMm2": "2.5",
+          "conductorTempC": 75,
+          "powerFactor": "1.00",
+          "reactanceOhmPerKm": "0.000",
+          "resistance20OhmPerKm": "7.4100",
+          "resistanceAtTempOhmPerKm": "9.0117",
+          "sinPhi": "0.0000",
+          "effectiveImpedanceOhmPerKm": "9.0117",
+          "voltageDropV": "8.65",
+          "voltageDropPercent": "3.93",
+          "loadVoltageV": "211.35",
+          "powerLossW": "138.42",
+          "maxLengthFor3PercentM": "22.9",
+          "maxLengthFor5PercentM": "38.1",
+          "assessment": "within-5",
+          "assessmentLabelZh": "超過 3%，但在 5% 合計預算內",
+          "assessmentLabelEn": "Above 3% but within the 5% combined budget",
+          "recommendedSizeMm2": "4",
+          "disclaimerZh": "本工具以 IEC 60228 Class 2 最大直流電阻與所填電抗估算電壓降，未計入集膚效應、鄰近效應、接點電阻與安裝方式影響，結果僅供初步估算，不取代合格電氣人員依適用法規進行的設計與驗證。",
+          "disclaimerEn": "This tool estimates voltage drop from IEC 60228 Class 2 maximum DC resistance and the reactance you enter; it excludes skin effect, proximity effect, contact resistance, and installation-method effects. Results are preliminary estimates only and do not replace design and verification by a qualified electrician under the applicable code."
+        }
+      }
+    },
+    {
+      "id": "three-phase-pf08",
+      "kind": "core",
+      "purpose": "三相 √3 係數與功率因數 0.80（sinφ=0.60）、電抗 0.080",
+      "input": {
+        "circuitType": "three-phase",
+        "sourceVoltageV": "380",
+        "loadCurrentA": "40",
+        "oneWayLengthM": "100",
+        "conductorMaterial": "copper",
+        "wireSizeMm2": "35",
+        "conductorTempC": "20",
+        "powerFactor": "0.80",
+        "reactanceOhmPerKm": "0.080"
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "circuitType": "three-phase",
+          "sourceVoltageV": "380.00",
+          "loadCurrentA": "40.00",
+          "oneWayLengthM": "100.00",
+          "conductorMaterial": "copper",
+          "wireSizeMm2": "35",
+          "conductorTempC": 20,
+          "powerFactor": "0.80",
+          "reactanceOhmPerKm": "0.080",
+          "resistance20OhmPerKm": "0.5240",
+          "resistanceAtTempOhmPerKm": "0.5240",
+          "sinPhi": "0.6000",
+          "effectiveImpedanceOhmPerKm": "0.4672",
+          "voltageDropV": "3.24",
+          "voltageDropPercent": "0.85",
+          "loadVoltageV": "376.76",
+          "powerLossW": "251.52",
+          "maxLengthFor3PercentM": "352.2",
+          "maxLengthFor5PercentM": "587.0",
+          "assessment": "within-3",
+          "assessmentLabelZh": "符合 3% 建議",
+          "assessmentLabelEn": "Within the 3% recommendation",
+          "recommendedSizeMm2": "10",
+          "disclaimerZh": "本工具以 IEC 60228 Class 2 最大直流電阻與所填電抗估算電壓降，未計入集膚效應、鄰近效應、接點電阻與安裝方式影響，結果僅供初步估算，不取代合格電氣人員依適用法規進行的設計與驗證。",
+          "disclaimerEn": "This tool estimates voltage drop from IEC 60228 Class 2 maximum DC resistance and the reactance you enter; it excludes skin effect, proximity effect, contact resistance, and installation-method effects. Results are preliminary estimates only and do not replace design and verification by a qualified electrician under the applicable code."
+        }
+      }
+    },
+    {
+      "id": "aluminum-single",
+      "kind": "core",
+      "purpose": "鋁導體、功率因數 0.60（sinφ=0.80）、建議最小鋁尺寸 10 mm²",
+      "input": {
+        "circuitType": "single-phase",
+        "sourceVoltageV": "220",
+        "loadCurrentA": "32",
+        "oneWayLengthM": "50",
+        "conductorMaterial": "aluminum",
+        "wireSizeMm2": "16",
+        "conductorTempC": "20",
+        "powerFactor": "0.60",
+        "reactanceOhmPerKm": "0.100"
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "circuitType": "single-phase",
+          "sourceVoltageV": "220.00",
+          "loadCurrentA": "32.00",
+          "oneWayLengthM": "50.00",
+          "conductorMaterial": "aluminum",
+          "wireSizeMm2": "16",
+          "conductorTempC": 20,
+          "powerFactor": "0.60",
+          "reactanceOhmPerKm": "0.100",
+          "resistance20OhmPerKm": "1.9100",
+          "resistanceAtTempOhmPerKm": "1.9100",
+          "sinPhi": "0.8000",
+          "effectiveImpedanceOhmPerKm": "1.2260",
+          "voltageDropV": "3.92",
+          "voltageDropPercent": "1.78",
+          "loadVoltageV": "216.08",
+          "powerLossW": "195.58",
+          "maxLengthFor3PercentM": "84.1",
+          "maxLengthFor5PercentM": "140.2",
+          "assessment": "within-3",
+          "assessmentLabelZh": "符合 3% 建議",
+          "assessmentLabelEn": "Within the 3% recommendation",
+          "recommendedSizeMm2": "10",
+          "disclaimerZh": "本工具以 IEC 60228 Class 2 最大直流電阻與所填電抗估算電壓降，未計入集膚效應、鄰近效應、接點電阻與安裝方式影響，結果僅供初步估算，不取代合格電氣人員依適用法規進行的設計與驗證。",
+          "disclaimerEn": "This tool estimates voltage drop from IEC 60228 Class 2 maximum DC resistance and the reactance you enter; it excludes skin effect, proximity effect, contact resistance, and installation-method effects. Results are preliminary estimates only and do not replace design and verification by a qualified electrician under the applicable code."
+        }
+      }
+    },
+    {
+      "id": "temp-correction-90",
+      "kind": "core",
+      "purpose": "90°C 溫度修正（倍率 1.2751）",
+      "input": {
+        "circuitType": "single-phase",
+        "sourceVoltageV": "115",
+        "loadCurrentA": "10",
+        "oneWayLengthM": "20",
+        "conductorMaterial": "copper",
+        "wireSizeMm2": "10",
+        "conductorTempC": "90",
+        "powerFactor": "1.00",
+        "reactanceOhmPerKm": "0.000"
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "circuitType": "single-phase",
+          "sourceVoltageV": "115.00",
+          "loadCurrentA": "10.00",
+          "oneWayLengthM": "20.00",
+          "conductorMaterial": "copper",
+          "wireSizeMm2": "10",
+          "conductorTempC": 90,
+          "powerFactor": "1.00",
+          "reactanceOhmPerKm": "0.000",
+          "resistance20OhmPerKm": "1.8300",
+          "resistanceAtTempOhmPerKm": "2.3334",
+          "sinPhi": "0.0000",
+          "effectiveImpedanceOhmPerKm": "2.3334",
+          "voltageDropV": "0.93",
+          "voltageDropPercent": "0.81",
+          "loadVoltageV": "114.07",
+          "powerLossW": "9.33",
+          "maxLengthFor3PercentM": "73.9",
+          "maxLengthFor5PercentM": "123.2",
+          "assessment": "within-3",
+          "assessmentLabelZh": "符合 3% 建議",
+          "assessmentLabelEn": "Within the 3% recommendation",
+          "recommendedSizeMm2": "4",
+          "disclaimerZh": "本工具以 IEC 60228 Class 2 最大直流電阻與所填電抗估算電壓降，未計入集膚效應、鄰近效應、接點電阻與安裝方式影響，結果僅供初步估算，不取代合格電氣人員依適用法規進行的設計與驗證。",
+          "disclaimerEn": "This tool estimates voltage drop from IEC 60228 Class 2 maximum DC resistance and the reactance you enter; it excludes skin effect, proximity effect, contact resistance, and installation-method effects. Results are preliminary estimates only and do not replace design and verification by a qualified electrician under the applicable code."
+        }
+      }
+    },
+    {
+      "id": "exact-3-percent",
+      "kind": "core",
+      "purpose": "壓降恰好 3.00%，評估 within-3，功率損失 11.115 進位為 11.12",
+      "input": {
+        "circuitType": "dc",
+        "sourceVoltageV": "74.10",
+        "loadCurrentA": "5",
+        "oneWayLengthM": "30",
+        "conductorMaterial": "copper",
+        "wireSizeMm2": "2.5",
+        "conductorTempC": "20",
+        "powerFactor": "",
+        "reactanceOhmPerKm": ""
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "circuitType": "dc",
+          "sourceVoltageV": "74.10",
+          "loadCurrentA": "5.00",
+          "oneWayLengthM": "30.00",
+          "conductorMaterial": "copper",
+          "wireSizeMm2": "2.5",
+          "conductorTempC": 20,
+          "powerFactor": null,
+          "reactanceOhmPerKm": null,
+          "resistance20OhmPerKm": "7.4100",
+          "resistanceAtTempOhmPerKm": "7.4100",
+          "sinPhi": null,
+          "effectiveImpedanceOhmPerKm": "7.4100",
+          "voltageDropV": "2.22",
+          "voltageDropPercent": "3.00",
+          "loadVoltageV": "71.88",
+          "powerLossW": "11.12",
+          "maxLengthFor3PercentM": "30.0",
+          "maxLengthFor5PercentM": "50.0",
+          "assessment": "within-3",
+          "assessmentLabelZh": "符合 3% 建議",
+          "assessmentLabelEn": "Within the 3% recommendation",
+          "recommendedSizeMm2": "2.5",
+          "disclaimerZh": "本工具以 IEC 60228 Class 2 最大直流電阻與所填電抗估算電壓降，未計入集膚效應、鄰近效應、接點電阻與安裝方式影響，結果僅供初步估算，不取代合格電氣人員依適用法規進行的設計與驗證。",
+          "disclaimerEn": "This tool estimates voltage drop from IEC 60228 Class 2 maximum DC resistance and the reactance you enter; it excludes skin effect, proximity effect, contact resistance, and installation-method effects. Results are preliminary estimates only and do not replace design and verification by a qualified electrician under the applicable code."
+        }
+      }
+    },
+    {
+      "id": "exceeds-source-no-size",
+      "kind": "core",
+      "purpose": "壓降超過電源電壓，負載電壓為負，無尺寸符合 3%（null）",
+      "input": {
+        "circuitType": "dc",
+        "sourceVoltageV": "12",
+        "loadCurrentA": "90",
+        "oneWayLengthM": "100",
+        "conductorMaterial": "copper",
+        "wireSizeMm2": "0.5",
+        "conductorTempC": "20",
+        "powerFactor": "",
+        "reactanceOhmPerKm": ""
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "circuitType": "dc",
+          "sourceVoltageV": "12.00",
+          "loadCurrentA": "90.00",
+          "oneWayLengthM": "100.00",
+          "conductorMaterial": "copper",
+          "wireSizeMm2": "0.5",
+          "conductorTempC": 20,
+          "powerFactor": null,
+          "reactanceOhmPerKm": null,
+          "resistance20OhmPerKm": "36.0000",
+          "resistanceAtTempOhmPerKm": "36.0000",
+          "sinPhi": null,
+          "effectiveImpedanceOhmPerKm": "36.0000",
+          "voltageDropV": "648.00",
+          "voltageDropPercent": "5400.00",
+          "loadVoltageV": "-636.00",
+          "powerLossW": "58320.00",
+          "maxLengthFor3PercentM": "0.1",
+          "maxLengthFor5PercentM": "0.1",
+          "assessment": "exceeds-5",
+          "assessmentLabelZh": "超過 5% 合計預算",
+          "assessmentLabelEn": "Exceeds the 5% combined budget",
+          "recommendedSizeMm2": null,
+          "disclaimerZh": "本工具以 IEC 60228 Class 2 最大直流電阻與所填電抗估算電壓降，未計入集膚效應、鄰近效應、接點電阻與安裝方式影響，結果僅供初步估算，不取代合格電氣人員依適用法規進行的設計與驗證。",
+          "disclaimerEn": "This tool estimates voltage drop from IEC 60228 Class 2 maximum DC resistance and the reactance you enter; it excludes skin effect, proximity effect, contact resistance, and installation-method effects. Results are preliminary estimates only and do not replace design and verification by a qualified electrician under the applicable code."
+        }
+      }
+    },
+    {
+      "id": "zero-reactance-pf",
+      "kind": "core",
+      "purpose": "電抗 0 時功率因數仍以 cosφ 投影電阻項",
+      "input": {
+        "circuitType": "single-phase",
+        "sourceVoltageV": "220",
+        "loadCurrentA": "20",
+        "oneWayLengthM": "40",
+        "conductorMaterial": "copper",
+        "wireSizeMm2": "6",
+        "conductorTempC": "20",
+        "powerFactor": "0.60",
+        "reactanceOhmPerKm": "0.000"
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "circuitType": "single-phase",
+          "sourceVoltageV": "220.00",
+          "loadCurrentA": "20.00",
+          "oneWayLengthM": "40.00",
+          "conductorMaterial": "copper",
+          "wireSizeMm2": "6",
+          "conductorTempC": 20,
+          "powerFactor": "0.60",
+          "reactanceOhmPerKm": "0.000",
+          "resistance20OhmPerKm": "3.0800",
+          "resistanceAtTempOhmPerKm": "3.0800",
+          "sinPhi": "0.8000",
+          "effectiveImpedanceOhmPerKm": "1.8480",
+          "voltageDropV": "2.96",
+          "voltageDropPercent": "1.34",
+          "loadVoltageV": "217.04",
+          "powerLossW": "98.56",
+          "maxLengthFor3PercentM": "89.3",
+          "maxLengthFor5PercentM": "148.8",
+          "assessment": "within-3",
+          "assessmentLabelZh": "符合 3% 建議",
+          "assessmentLabelEn": "Within the 3% recommendation",
+          "recommendedSizeMm2": "4",
+          "disclaimerZh": "本工具以 IEC 60228 Class 2 最大直流電阻與所填電抗估算電壓降，未計入集膚效應、鄰近效應、接點電阻與安裝方式影響，結果僅供初步估算，不取代合格電氣人員依適用法規進行的設計與驗證。",
+          "disclaimerEn": "This tool estimates voltage drop from IEC 60228 Class 2 maximum DC resistance and the reactance you enter; it excludes skin effect, proximity effect, contact resistance, and installation-method effects. Results are preliminary estimates only and do not replace design and verification by a qualified electrician under the applicable code."
+        }
+      }
+    },
+    {
+      "id": "reactance-dominant",
+      "kind": "core",
+      "purpose": "大截面三相，電抗項大於電阻投影項，建議 185 mm²",
+      "input": {
+        "circuitType": "three-phase",
+        "sourceVoltageV": "380",
+        "loadCurrentA": "200",
+        "oneWayLengthM": "200",
+        "conductorMaterial": "copper",
+        "wireSizeMm2": "240",
+        "conductorTempC": "75",
+        "powerFactor": "0.80",
+        "reactanceOhmPerKm": "0.080"
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "circuitType": "three-phase",
+          "sourceVoltageV": "380.00",
+          "loadCurrentA": "200.00",
+          "oneWayLengthM": "200.00",
+          "conductorMaterial": "copper",
+          "wireSizeMm2": "240",
+          "conductorTempC": 75,
+          "powerFactor": "0.80",
+          "reactanceOhmPerKm": "0.080",
+          "resistance20OhmPerKm": "0.0754",
+          "resistanceAtTempOhmPerKm": "0.0917",
+          "sinPhi": "0.6000",
+          "effectiveImpedanceOhmPerKm": "0.1214",
+          "voltageDropV": "8.41",
+          "voltageDropPercent": "2.21",
+          "loadVoltageV": "371.59",
+          "powerLossW": "2200.75",
+          "maxLengthFor3PercentM": "271.2",
+          "maxLengthFor5PercentM": "452.0",
+          "assessment": "within-3",
+          "assessmentLabelZh": "符合 3% 建議",
+          "assessmentLabelEn": "Within the 3% recommendation",
+          "recommendedSizeMm2": "185",
+          "disclaimerZh": "本工具以 IEC 60228 Class 2 最大直流電阻與所填電抗估算電壓降，未計入集膚效應、鄰近效應、接點電阻與安裝方式影響，結果僅供初步估算，不取代合格電氣人員依適用法規進行的設計與驗證。",
+          "disclaimerEn": "This tool estimates voltage drop from IEC 60228 Class 2 maximum DC resistance and the reactance you enter; it excludes skin effect, proximity effect, contact resistance, and installation-method effects. Results are preliminary estimates only and do not replace design and verification by a qualified electrician under the applicable code."
+        }
+      }
+    },
+    {
+      "id": "cold-minus-20",
+      "kind": "core",
+      "purpose": "−20°C 低溫修正（倍率 0.8428），建議 0.75 mm²",
+      "input": {
+        "circuitType": "dc",
+        "sourceVoltageV": "24",
+        "loadCurrentA": "3",
+        "oneWayLengthM": "5",
+        "conductorMaterial": "copper",
+        "wireSizeMm2": "1.5",
+        "conductorTempC": "-20",
+        "powerFactor": "",
+        "reactanceOhmPerKm": ""
+      },
+      "expected": {
+        "ok": true,
+        "result": {
+          "circuitType": "dc",
+          "sourceVoltageV": "24.00",
+          "loadCurrentA": "3.00",
+          "oneWayLengthM": "5.00",
+          "conductorMaterial": "copper",
+          "wireSizeMm2": "1.5",
+          "conductorTempC": -20,
+          "powerFactor": null,
+          "reactanceOhmPerKm": null,
+          "resistance20OhmPerKm": "12.1000",
+          "resistanceAtTempOhmPerKm": "10.1979",
+          "sinPhi": null,
+          "effectiveImpedanceOhmPerKm": "10.1979",
+          "voltageDropV": "0.31",
+          "voltageDropPercent": "1.27",
+          "loadVoltageV": "23.69",
+          "powerLossW": "0.92",
+          "maxLengthFor3PercentM": "11.8",
+          "maxLengthFor5PercentM": "19.6",
+          "assessment": "within-3",
+          "assessmentLabelZh": "符合 3% 建議",
+          "assessmentLabelEn": "Within the 3% recommendation",
+          "recommendedSizeMm2": "0.75",
+          "disclaimerZh": "本工具以 IEC 60228 Class 2 最大直流電阻與所填電抗估算電壓降，未計入集膚效應、鄰近效應、接點電阻與安裝方式影響，結果僅供初步估算，不取代合格電氣人員依適用法規進行的設計與驗證。",
+          "disclaimerEn": "This tool estimates voltage drop from IEC 60228 Class 2 maximum DC resistance and the reactance you enter; it excludes skin effect, proximity effect, contact resistance, and installation-method effects. Results are preliminary estimates only and do not replace design and verification by a qualified electrician under the applicable code."
+        }
+      }
+    },
+    {
+      "id": "voltage-range-low",
+      "kind": "core",
+      "purpose": "電壓 0.99 低於下限 RANGE",
+      "input": {
+        "circuitType": "dc",
+        "sourceVoltageV": "0.99",
+        "loadCurrentA": "5",
+        "oneWayLengthM": "10",
+        "conductorMaterial": "copper",
+        "wireSizeMm2": "2.5",
+        "conductorTempC": "20",
+        "powerFactor": "",
+        "reactanceOhmPerKm": ""
+      },
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "RANGE",
+          "field": "sourceVoltageV",
+          "row": null
+        }
+      }
+    },
+    {
+      "id": "current-format-comma",
+      "kind": "core",
+      "purpose": "電流含逗號 FORMAT",
+      "input": {
+        "circuitType": "dc",
+        "sourceVoltageV": "12",
+        "loadCurrentA": "1,000",
+        "oneWayLengthM": "10",
+        "conductorMaterial": "copper",
+        "wireSizeMm2": "2.5",
+        "conductorTempC": "20",
+        "powerFactor": "",
+        "reactanceOhmPerKm": ""
+      },
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "FORMAT",
+          "field": "loadCurrentA",
+          "row": null
+        }
+      }
+    },
+    {
+      "id": "length-empty",
+      "kind": "core",
+      "purpose": "長度空白 EMPTY",
+      "input": {
+        "circuitType": "dc",
+        "sourceVoltageV": "12",
+        "loadCurrentA": "5",
+        "oneWayLengthM": "",
+        "conductorMaterial": "copper",
+        "wireSizeMm2": "2.5",
+        "conductorTempC": "20",
+        "powerFactor": "",
+        "reactanceOhmPerKm": ""
+      },
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "EMPTY",
+          "field": "oneWayLengthM",
+          "row": null
+        }
+      }
+    },
+    {
+      "id": "aluminum-small-size",
+      "kind": "core",
+      "purpose": "鋁 2.5 mm² 無表列值 SIZE_UNAVAILABLE",
+      "input": {
+        "circuitType": "dc",
+        "sourceVoltageV": "12",
+        "loadCurrentA": "5",
+        "oneWayLengthM": "10",
+        "conductorMaterial": "aluminum",
+        "wireSizeMm2": "2.5",
+        "conductorTempC": "20",
+        "powerFactor": "",
+        "reactanceOhmPerKm": ""
+      },
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "SIZE_UNAVAILABLE",
+          "field": "wireSizeMm2",
+          "row": null
+        }
+      }
+    },
+    {
+      "id": "dc-pf-not-applicable",
+      "kind": "core",
+      "purpose": "直流填功率因數 NOT_APPLICABLE",
+      "input": {
+        "circuitType": "dc",
+        "sourceVoltageV": "12",
+        "loadCurrentA": "5",
+        "oneWayLengthM": "10",
+        "conductorMaterial": "copper",
+        "wireSizeMm2": "2.5",
+        "conductorTempC": "20",
+        "powerFactor": "0.90",
+        "reactanceOhmPerKm": ""
+      },
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "NOT_APPLICABLE",
+          "field": "powerFactor",
+          "row": null
+        }
+      }
+    },
+    {
+      "id": "ac-pf-range",
+      "kind": "core",
+      "purpose": "功率因數 1.01 超界 RANGE",
+      "input": {
+        "circuitType": "single-phase",
+        "sourceVoltageV": "220",
+        "loadCurrentA": "16",
+        "oneWayLengthM": "30",
+        "conductorMaterial": "copper",
+        "wireSizeMm2": "2.5",
+        "conductorTempC": "75",
+        "powerFactor": "1.01",
+        "reactanceOhmPerKm": "0.080"
+      },
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "RANGE",
+          "field": "powerFactor",
+          "row": null
+        }
+      }
+    },
+    {
+      "id": "reactance-format",
+      "kind": "core",
+      "purpose": "電抗小數 4 位 FORMAT",
+      "input": {
+        "circuitType": "single-phase",
+        "sourceVoltageV": "220",
+        "loadCurrentA": "16",
+        "oneWayLengthM": "30",
+        "conductorMaterial": "copper",
+        "wireSizeMm2": "2.5",
+        "conductorTempC": "75",
+        "powerFactor": "0.90",
+        "reactanceOhmPerKm": "0.08a"
+      },
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "FORMAT",
+          "field": "reactanceOhmPerKm",
+          "row": null
+        }
+      }
+    },
+    {
+      "id": "temp-minus-zero",
+      "kind": "core",
+      "purpose": "溫度 −0 不合文法 FORMAT",
+      "input": {
+        "circuitType": "dc",
+        "sourceVoltageV": "12",
+        "loadCurrentA": "5",
+        "oneWayLengthM": "10",
+        "conductorMaterial": "copper",
+        "wireSizeMm2": "2.5",
+        "conductorTempC": "-0",
+        "powerFactor": "",
+        "reactanceOhmPerKm": ""
+      },
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "FORMAT",
+          "field": "conductorTempC",
+          "row": null
+        }
+      }
+    },
+    {
+      "id": "first-error-order",
+      "kind": "core",
+      "purpose": "多欄錯誤只報第一欄",
+      "input": {
+        "circuitType": "dc",
+        "sourceVoltageV": "abc",
+        "loadCurrentA": "0",
+        "oneWayLengthM": "10",
+        "conductorMaterial": "copper",
+        "wireSizeMm2": "2.5",
+        "conductorTempC": "20",
+        "powerFactor": "",
+        "reactanceOhmPerKm": ""
+      },
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "FORMAT",
+          "field": "sourceVoltageV",
+          "row": null
+        }
+      }
+    },
+    {
+      "id": "input-limit",
+      "kind": "core",
+      "purpose": "raw 13 字元 INPUT_LIMIT",
+      "input": {
+        "circuitType": "dc",
+        "sourceVoltageV": "12",
+        "loadCurrentA": "5",
+        "oneWayLengthM": "1234567890123",
+        "conductorMaterial": "copper",
+        "wireSizeMm2": "2.5",
+        "conductorTempC": "20",
+        "powerFactor": "",
+        "reactanceOhmPerKm": ""
+      },
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "INPUT_LIMIT",
+          "field": "oneWayLengthM",
+          "row": null
+        }
+      }
+    },
+    {
+      "id": "state-dirty-error",
+      "kind": "controller",
+      "purpose": "先產出真結果，再改為無效輸入，舊結果及所有下載立即失效。",
+      "input": {
+        "initial": {
+          "circuitType": "dc",
+          "sourceVoltageV": "12",
+          "loadCurrentA": "5",
+          "oneWayLengthM": "10",
+          "conductorMaterial": "copper",
+          "wireSizeMm2": "2.5",
+          "conductorTempC": "20",
+          "powerFactor": "",
+          "reactanceOhmPerKm": ""
+        },
+        "edit": {
+          "circuitType": "dc",
+          "sourceVoltageV": "0.99",
+          "loadCurrentA": "5",
+          "oneWayLengthM": "10",
+          "conductorMaterial": "copper",
+          "wireSizeMm2": "2.5",
+          "conductorTempC": "20",
+          "powerFactor": "",
+          "reactanceOhmPerKm": ""
+        }
+      },
+      "expected": {
+        "afterRun": {
+          "state": "success",
+          "reportAvailable": true
+        },
+        "afterEdit": {
+          "state": "dirty",
+          "reportAvailable": false
+        },
+        "afterRerun": {
+          "state": "error",
+          "reportAvailable": false,
+          "error": {
+            "code": "RANGE",
+            "field": "sourceVoltageV",
+            "row": null
+          }
+        }
+      }
+    },
+    {
+      "id": "state-cancel-late",
+      "kind": "controller",
+      "purpose": "延遲成功後取消，舊回傳不能復活，重設回預設值。",
+      "input": {
+        "draft": {
+          "circuitType": "dc",
+          "sourceVoltageV": "12",
+          "loadCurrentA": "5",
+          "oneWayLengthM": "10",
+          "conductorMaterial": "copper",
+          "wireSizeMm2": "2.5",
+          "conductorTempC": "20",
+          "powerFactor": "",
+          "reactanceOhmPerKm": ""
+        },
+        "lateResult": {
+          "circuitType": "dc",
+          "sourceVoltageV": "12.00",
+          "loadCurrentA": "5.00",
+          "oneWayLengthM": "10.00",
+          "conductorMaterial": "copper",
+          "wireSizeMm2": "2.5",
+          "conductorTempC": 20,
+          "powerFactor": null,
+          "reactanceOhmPerKm": null,
+          "resistance20OhmPerKm": "7.4100",
+          "resistanceAtTempOhmPerKm": "7.4100",
+          "sinPhi": null,
+          "effectiveImpedanceOhmPerKm": "7.4100",
+          "voltageDropV": "0.74",
+          "voltageDropPercent": "6.18",
+          "loadVoltageV": "11.26",
+          "powerLossW": "3.71",
+          "maxLengthFor3PercentM": "4.9",
+          "maxLengthFor5PercentM": "8.1",
+          "assessment": "exceeds-5",
+          "assessmentLabelZh": "超過 5% 合計預算",
+          "assessmentLabelEn": "Exceeds the 5% combined budget",
+          "recommendedSizeMm2": "6",
+          "disclaimerZh": "本工具以 IEC 60228 Class 2 最大直流電阻與所填電抗估算電壓降，未計入集膚效應、鄰近效應、接點電阻與安裝方式影響，結果僅供初步估算，不取代合格電氣人員依適用法規進行的設計與驗證。",
+          "disclaimerEn": "This tool estimates voltage drop from IEC 60228 Class 2 maximum DC resistance and the reactance you enter; it excludes skin effect, proximity effect, contact resistance, and installation-method effects. Results are preliminary estimates only and do not replace design and verification by a qualified electrician under the applicable code."
+        }
+      },
+      "expected": {
+        "whilePending": {
+          "state": "busy",
+          "reportAvailable": false
+        },
+        "afterCancel": {
+          "state": "cancelled",
+          "reportAvailable": false,
+          "draft": {
+            "circuitType": "dc",
+            "sourceVoltageV": "12",
+            "loadCurrentA": "5",
+            "oneWayLengthM": "10",
+            "conductorMaterial": "copper",
+            "wireSizeMm2": "2.5",
+            "conductorTempC": "20",
+            "powerFactor": "",
+            "reactanceOhmPerKm": ""
+          }
+        },
+        "afterLateResult": {
+          "state": "cancelled",
+          "reportAvailable": false
+        },
+        "afterReset": {
+          "state": "empty",
+          "reportAvailable": false,
+          "draft": {
+            "circuitType": "single-phase",
+            "sourceVoltageV": "220",
+            "loadCurrentA": "16",
+            "oneWayLengthM": "30",
+            "conductorMaterial": "copper",
+            "wireSizeMm2": "2.5",
+            "conductorTempC": "75",
+            "powerFactor": "0.90",
+            "reactanceOhmPerKm": "0.080"
+          }
+        }
+      }
+    },
+    {
+      "id": "state-replace-late",
+      "kind": "controller",
+      "purpose": "新工作失敗後收到上一份工作的成功，保留目前錯誤。",
+      "input": {
+        "olderDraft": {
+          "circuitType": "dc",
+          "sourceVoltageV": "12",
+          "loadCurrentA": "5",
+          "oneWayLengthM": "10",
+          "conductorMaterial": "copper",
+          "wireSizeMm2": "2.5",
+          "conductorTempC": "20",
+          "powerFactor": "",
+          "reactanceOhmPerKm": ""
+        },
+        "newerDraft": {
+          "circuitType": "dc",
+          "sourceVoltageV": "0.99",
+          "loadCurrentA": "5",
+          "oneWayLengthM": "10",
+          "conductorMaterial": "copper",
+          "wireSizeMm2": "2.5",
+          "conductorTempC": "20",
+          "powerFactor": "",
+          "reactanceOhmPerKm": ""
+        },
+        "olderLateResult": {
+          "circuitType": "dc",
+          "sourceVoltageV": "12.00",
+          "loadCurrentA": "5.00",
+          "oneWayLengthM": "10.00",
+          "conductorMaterial": "copper",
+          "wireSizeMm2": "2.5",
+          "conductorTempC": 20,
+          "powerFactor": null,
+          "reactanceOhmPerKm": null,
+          "resistance20OhmPerKm": "7.4100",
+          "resistanceAtTempOhmPerKm": "7.4100",
+          "sinPhi": null,
+          "effectiveImpedanceOhmPerKm": "7.4100",
+          "voltageDropV": "0.74",
+          "voltageDropPercent": "6.18",
+          "loadVoltageV": "11.26",
+          "powerLossW": "3.71",
+          "maxLengthFor3PercentM": "4.9",
+          "maxLengthFor5PercentM": "8.1",
+          "assessment": "exceeds-5",
+          "assessmentLabelZh": "超過 5% 合計預算",
+          "assessmentLabelEn": "Exceeds the 5% combined budget",
+          "recommendedSizeMm2": "6",
+          "disclaimerZh": "本工具以 IEC 60228 Class 2 最大直流電阻與所填電抗估算電壓降，未計入集膚效應、鄰近效應、接點電阻與安裝方式影響，結果僅供初步估算，不取代合格電氣人員依適用法規進行的設計與驗證。",
+          "disclaimerEn": "This tool estimates voltage drop from IEC 60228 Class 2 maximum DC resistance and the reactance you enter; it excludes skin effect, proximity effect, contact resistance, and installation-method effects. Results are preliminary estimates only and do not replace design and verification by a qualified electrician under the applicable code."
+        }
+      },
+      "expected": {
+        "afterNewerResult": {
+          "state": "error",
+          "reportAvailable": false,
+          "error": {
+            "code": "RANGE",
+            "field": "sourceVoltageV",
+            "row": null
+          }
+        },
+        "afterOlderLateResult": {
+          "state": "error",
+          "reportAvailable": false,
+          "error": {
+            "code": "RANGE",
+            "field": "sourceVoltageV",
+            "row": null
+          }
+        }
+      }
+    }
+  ]
+}
